@@ -134,5 +134,5 @@ Makes an outgoing call to given phone number (actual phone device, connected to 
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
 infobipRTC.connect();
-let call = infobipRTC.callPhoneNumber('41793026727', {from: '41793026731'});
+let call = infobipRTC.callPhoneNumber('41793026727', {from: '33755531044'});
 ``
