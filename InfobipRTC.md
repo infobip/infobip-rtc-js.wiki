@@ -69,14 +69,13 @@ infobipRTC.disconnect();
 Configures event handler for RTC events. There are 2 event types in Infobip RTC API, ones that are configured globally, per connection basis (RTC events), and ones that are configured per call basis (call events). This one handles RTC events.
 
 ### Arguments
-* `eventName`: *string* - Name of RTC event. Allowed values are: `connected`, `disconnected`, `reconnecting`, `reconnected`, `incoming-call`, `missed-call`.
+* `eventName`: *string* - Name of RTC event. Allowed values are: `connected`, `disconnected`, `reconnecting`, `reconnected`, `incoming-call`.
 * `eventHandler`: *any* - Function that will be called when event occurs. Exactly one parameter is passed to function, when event occurs. For every event, there is set of fields that parameter will contain:  
 ** `connected` - Contains identity field (identity set by Infobip client's app, when generating token via Infobip's HTTP [/webrtc/token](https://dev.infobip.com/webrtc/generate-token) API method).  
 ** `disconnected` - Contains `reason` field (string field with description why connection was disconnected).  
 ** `reconnecting` - Contains no fields.  
 ** `reconnected` - Contains no fields.  
 ** `incoming-call` - Is instance of [`IncomingCall`](./IncomingCall) class.  
-** `missed-call` - Contains `caller` field (object with `displayName` and `identity` fields, describing user who initiated call that was missed).  
 
 ### Returns
 none
