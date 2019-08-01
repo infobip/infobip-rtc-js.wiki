@@ -133,7 +133,7 @@ infobipRTC.on('incoming-call', function(incomingCall) {
   incomingCall.on('established', function() {});
   incomingCall.on('hangup', function() {});
  
-  incomingCall.answer(); // or incomingCall.decline();
+  incomingCall.accept(); // or incomingCall.decline();
 });
 ```
 

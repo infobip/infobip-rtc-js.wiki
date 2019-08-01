@@ -101,7 +101,7 @@ Makes an outgoing call to another user of Infobip's WebRTC platform. Returns ins
 
 ### Arguments
 * `identity`: *string* - Identity of called user, used to sign in to Infobip's WebRTC platform. If user does not exist on platform, call is hang up with proper reason. Must contain only alphanumeric signs.
-* `[options={}]`: *any* - Object that contains options used to configure outgoing call. Currently, only `from` is supported. It is *string*, configures what should appear as caller to calling party, when incoming call is received.
+* `[options={}]`: *any* - Object that contains options used to configure outgoing call. Currently, there is no supported options.
 
 ### Returns
 
@@ -111,7 +111,7 @@ Makes an outgoing call to another user of Infobip's WebRTC platform. Returns ins
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
 infobipRTC.connect();
-let call = infobipRTC.call('Alice', {video: true, from: 'Bob'});
+let call = infobipRTC.call('Alice', {});
 ```
 
 <a name="callPhoneNumber"></a>

@@ -2,6 +2,7 @@
 
 * [`accept()`](#accept)
 * [`decline()`](#decline)
+* [`source()`](#source)
 
 <a name="accept"></a>
 ## `accept()`
@@ -40,5 +41,25 @@ none
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
 infobipRTC.on('incoming-call', function(call) {
  call.decline();
+});
+```
+
+<a name="source"></a>
+## `source()`
+
+### Description
+Returns identity of user who originated incoming call.
+
+### Arguments
+none
+
+### Returns
+string - Caller's identity.
+
+### Example
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
+infobipRTC.on('incoming-call', function(call) {
+ console.log('Incoming call from: ' + call.source());
 });
 ```

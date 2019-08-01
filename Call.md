@@ -1,7 +1,9 @@
 * [`hangup()`](#hangup)
 * [`on(event: string, eventHandler: any)`](#on)
 * [`mute(shouldMute: boolean)`](#mute)
-* [`sendDTMF(tone: string)`](#sendDTMF)
+* [`sendDTMF(dtmf: string)`](#sendDTMF)
+* [`status()`](#status)
+* [`muted()`](#muted)
 
 <a name="hangup"></a>
 ## `hangup()`
@@ -73,13 +75,13 @@ call.mute(true);
 
 
 <a name="sendDTMF"></a>
-## `sendDTMF(tone)`
+## `sendDTMF(dtmf)`
 
 ### Description
 Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 
 ### Arguments
-* `tone`: *string* - One of the allowed DTMF characters (digits from `0` to `9`, `*` and `#`).
+* `dtmf`: *string* - One of the allowed DTMF characters (digits from `0` to `9`, `*` and `#`).
 
 ### Returns
 none
@@ -90,5 +92,47 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'p
 let call = infobipRTC.call('Alice');
 call.on('established', function() {
  call.sendDTMF('1');
+});
+```
+
+<a name="status"></a>
+## `status()`
+
+### Description
+Returns current call status.
+
+### Arguments
+none
+
+### Returns
+[`CallStatus`](./CallStatus) - Call status.
+
+### Example
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
+let call = infobipRTC.call('Alice');
+console.log('Call status: ' + call.status());
+```
+
+<a name="muted"></a>
+## `muted()`
+
+### Description
+Returns information whether audio is muted or not.
+
+### Arguments
+none
+
+### Returns
+boolean - Is audio muted
+
+### Example
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
+let call = infobipRTC.call('Alice');
+call.on('established', function() {
+call.mute(true);
+let muted = call.muted() ? "muted" : "not muted";
+console.log('Audio is ' + muted);
 });
 ```
