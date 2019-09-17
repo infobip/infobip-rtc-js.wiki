@@ -43,9 +43,21 @@ Status description. Sentence that tells exactly what caused hangup.
         </tr>
         <tr>
             <td>5050</td>
-            <td>WEBRTC_ERROR</td>
+            <td>EC_CONNECTION_ERROR</td>
+            <td>See note.</td>
+            <td>Happens if there are problems with internet connection.</td>            
+        </tr>
+        <tr>
+            <td>5051</td>
+            <td>EC_WEBRTC_ERROR</td>
             <td>See note.</td>
             <td>Happens if something bad happened inside SDK during call that caused hangup. Description will contain error message or Unknown error. if message is not available.</td>
+        </tr>
+        <tr>
+            <td>5052</td>
+            <td>EC_CALL_ANSWERED_ON_ANOTHER_DEVICE</td>
+            <td>See note.</td>
+            <td>Call answered on another device.</td>
         </tr>
         <tr>
             <td>5403</td>
