@@ -48,18 +48,18 @@ infobipRTC.on('incoming-call', function(call) {
 ## `source()`
 
 ### Description
-Returns identity of user who originated incoming call.
+Returns User who originated incoming call.
 
 ### Arguments
 none
 
 ### Returns
-string - Caller's identity.
+[`User`](./User) - User who originated incoming call.
 
 ### Example
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
 infobipRTC.on('incoming-call', function(call) {
- console.log('Incoming call from: ' + call.source());
+ console.log('Incoming call from: ' + call.source().identity());
 });
 ```
