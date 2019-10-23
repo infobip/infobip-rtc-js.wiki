@@ -19,7 +19,7 @@ none
 
 ### Example
 ```
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let call = infobipRTC.call('Alice');
 call.on('established', function() {
  call.hangup();
@@ -45,7 +45,7 @@ none
 
 ### Example
 ```
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let call = infobipRTC.call('Alice');
 call.on('established', function() {
  console.log('Established!')
@@ -66,7 +66,7 @@ none
 
 ### Example
 ```
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let call = infobipRTC.call('Alice');
 call.on('established', function() {
 call.mute(true);
@@ -88,7 +88,7 @@ none
 
 ### Example
 ```
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let call = infobipRTC.call('Alice');
 call.on('established', function() {
  call.sendDTMF('1');
@@ -109,7 +109,7 @@ none
 
 ### Example
 ```
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let call = infobipRTC.call('Alice');
 console.log('Call status: ' + call.status());
 ```
@@ -128,7 +128,7 @@ boolean - Is audio muted
 
 ### Example
 ```
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let call = infobipRTC.call('Alice');
 call.on('established', function() {
 call.mute(true);

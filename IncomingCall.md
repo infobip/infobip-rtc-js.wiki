@@ -18,7 +18,7 @@ none
 
 ### Example
 ```
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.on('incoming-call', function(call) {
  call.accept();
 });
@@ -38,7 +38,7 @@ none
 
 ### Example
 ```
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.on('incoming-call', function(call) {
  call.decline();
 });
@@ -58,7 +58,7 @@ none
 
 ### Example
 ```
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {url: 'portunus.infobip.com'});
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.on('incoming-call', function(call) {
  console.log('Incoming call from: ' + call.source().identity());
 });
