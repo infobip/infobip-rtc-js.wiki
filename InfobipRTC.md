@@ -4,6 +4,7 @@
 * [on(eventName: string, eventHandler: any)](#on)
 * [call(identity: string, [options: any])](#call)
 * [callPhoneNumber(phoneNumber: string, [options: any])](#callPhoneNumber)
+* _BETA_ [callDynamicDestination(customData: any)](#callDynamicDestination)
 
 <a name="constructor"></a>
 ## `constructor(token, [options])`
@@ -134,4 +135,58 @@ Makes an outgoing call to given phone number (actual phone device, connected to 
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
 let call = infobipRTC.callPhoneNumber('41793026727', {from: '33755531044'});
-``
+```
+
+<a name="callDynamicDestination"></a>
+## `callDynamicDestination(customData)`
+### `BETA - This method is currently in beta phase, do not use it in production.`
+
+### Description
+Makes an outgoing call to destination specified by client-defined API. Pre-requisite is setting up your API URL on our platform (contact your account manager for this). After setup is completed, you can use this method. Before actual call is made, we will call your API to resolve destination (and source number to be sent to destination). Also, you can control whether call will be placed to another WebRTC user or to actual phone number.  
+  
+Request that is being sent to your API will have JSON body with two fields, `source` - original identity of user that is making call and `customData` - JSON serialized object that is passed as parameter to this function. Also, `Authorization` header will be sent, if Basic auth is configured with your account manager.  
+Request example:  
+```
+POST example.com/webrtc HTTP/1.1
+Authorization:  Basic QWxpY2U6QWxpY2U=
+
+{
+  "source": "Alice",
+  "customData": {
+    "myUserId": "MyAlice"
+  }
+}
+```
+  
+In response, we expect `Content-Type` header to be present with `application/json` value, and JSON body with `action`, `source` and `destination` fields present as `string`s.  
+`action` should contain one of two values; `call` meaning we should place call to another WebRTC user, `call_phone_number` meaning we should place call to actual phone number.  
+`source` should contain value that we will display as caller when placing a call.
+`destination` should contain actual destination where you want call to be placed.  
+Response example:  
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=utf-8
+
+{
+  "action": "call_phone_number",
+  "source": "33755531044",
+  "destination": "41793026727"
+}
+```
+  
+Returns instance of `OutgoingCall` class, which can be used to configure call events, and track status of call.
+
+### Arguments
+
+* `customData`: *any* - Object that we will pass to your HTTP API when dynamically resolving destination.
+
+### Returns
+[`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call events, and track status of call.
+
+### Example
+
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+let call = infobipRTC.callDynamicDestination({myUserId: 'MyAlice'});
+```
