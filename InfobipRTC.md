@@ -1,10 +1,11 @@
-* [constructor(token: string, [options: any])](#constructor)
-* [connect()](#connect)
-* [disconnect()](#disconnect)
-* [on(eventName: string, eventHandler: any)](#on)
-* [call(identity: string, [options: any])](#call)
-* [callPhoneNumber(phoneNumber: string, [options: any])](#callPhoneNumber)
-* _BETA_ [callDynamicDestination(customData: any)](#callDynamicDestination)
+* [`constructor(token: string, [options: any])`](#constructor)
+* [`connect()`](#connect)
+* [`disconnect()`](#disconnect)
+* [`on(eventName: string, eventHandler: any)`](#on)
+* [`call(identity: string, [options: any])`](#call)
+* [`callPhoneNumber(phoneNumber: string, [options: any])`](#callPhoneNumber)
+* _BETA_ [`callSIP(destination: string, host: string, [options: any])`](#callSIP)
+* _BETA_ [`callDynamicDestination(customData: any)`](#callDynamicDestination)
 
 <a name="constructor"></a>
 ## `constructor(token, [options])`
@@ -135,6 +136,30 @@ Makes an outgoing call to given phone number (actual phone device, connected to 
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
 let call = infobipRTC.callPhoneNumber('41793026727', {from: '33755531044'});
+```
+
+<a name="callSIP"></a>
+## `callSIP(destination, host, [options])`
+### `BETA - This method is currently in beta phase, do not use it in production.`
+
+### Description
+Makes an outgoing call to SIP server located on given host address.
+
+### Arguments
+
+* `destination`: *string* - Destination to call (will be in Request-URI of SIP call).  
+* `host`: *string* - SIP server host that we should forward call to. Can contain port, separated with `:` sign.  
+* `[options={}]`: *any* - Object that contains options used to configure outgoing call. Currently, only `from` is supported. It is *string*, configures what should appear as caller to calling party, when incoming call is received.
+
+### Returns
+[`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call events, and track status of call.
+
+### Example
+
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+let call = infobipRTC.callSIP('Alice', '1.2.3.4:5060', {from: '33755531044'});
 ```
 
 <a name="callDynamicDestination"></a>
