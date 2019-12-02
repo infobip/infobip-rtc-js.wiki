@@ -4,6 +4,10 @@
 * [`sendDTMF(dtmf: string)`](#sendDTMF)
 * [`status()`](#status)
 * [`muted()`](#muted)
+* [`duration()`](#duration)
+* [`startTime()`](#startTime)
+* [`endTime()`](#endTime)
+* [`establishTime()`](#establishTime)
 
 <a name="hangup"></a>
 ## `hangup()`
@@ -22,7 +26,7 @@ none
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let call = infobipRTC.call('Alice');
 call.on('established', function() {
- call.hangup();
+    call.hangup();
 });
 ```
 
@@ -48,7 +52,7 @@ none
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let call = infobipRTC.call('Alice');
 call.on('established', function() {
- console.log('Established!')
+    console.log('Established!')
 });
 ```
 
@@ -69,10 +73,9 @@ none
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let call = infobipRTC.call('Alice');
 call.on('established', function() {
-call.mute(true);
+    call.mute(true);
 });
 ```
-
 
 <a name="sendDTMF"></a>
 ## `sendDTMF(dtmf)`
@@ -91,7 +94,7 @@ none
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let call = infobipRTC.call('Alice');
 call.on('established', function() {
- call.sendDTMF('1');
+    call.sendDTMF('1');
 });
 ```
 
@@ -131,8 +134,99 @@ boolean - Is audio muted
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let call = infobipRTC.call('Alice');
 call.on('established', function() {
-call.mute(true);
-let muted = call.muted() ? "muted" : "not muted";
-console.log('Audio is ' + muted);
+    call.mute(true);
+    let muted = call.muted() ? "muted" : "not muted";
+    console.log('Audio is ' + muted);
+});
+```
+
+<a name="duration"></a>
+## `duration()`
+
+### Description
+Returns call duration in seconds calculated from the time call was established. Initially, duration is 0.
+
+### Arguments
+none
+
+### Returns
+number - Call duration
+
+### Example
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let call = infobipRTC.call('Alice');
+call.on('hangup', function() {
+    let durationInSeconds = call.duration();
+    let seconds = ('0' + Math.floor(durationInSeconds % 60)).slice(-2);
+    let minutes = ('0' + (Math.floor(durationInSeconds / 60) % 60)).slice(-2);
+    let hours = ('0' + Math.floor(durationInSeconds / 3600)).slice(-2);
+    console.log('Duration: ' + hours + ':' + minutes + ':' + seconds);
+});
+```
+
+<a name="startTime"></a>
+## `startTime()`
+
+### Description
+Returns time when the call started (but not yet established). Initially, startTime is undefined.
+
+### Arguments
+none
+
+### Returns
+Date - Time when the call started
+
+### Example
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let call = infobipRTC.call('Alice');
+console.log('Start time: ' + call.startTime());
+```
+
+<a name="endTime"></a>
+## `endTime()`
+
+### Description
+Returns time when the call finished. Initially, endTime is undefined.
+
+### Arguments
+none
+
+### Returns
+Date - Time when the call finished
+
+### Example
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let call = infobipRTC.call('Alice');
+
+call.on('established', function() {
+    call.hangup();
+});
+
+call.on('hangup', function() {
+    console.log('End time: ' + call.endTime());
+});
+```
+
+<a name="establishTime"></a>
+## `establishTime()`
+
+### Description
+Returns time when the call was established. Initially, establishTime is undefined.
+
+### Arguments
+none
+
+### Returns
+Date - Time when the call was established
+
+### Example
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let call = infobipRTC.call('Alice');
+call.on('established', function() {
+    console.log('Establish time: ' + call.establishTime());
 });
 ```
