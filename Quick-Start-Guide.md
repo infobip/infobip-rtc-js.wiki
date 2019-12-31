@@ -95,13 +95,27 @@ outgoingCall.on('error', function(event) {
 });
 ```
 
-Most important part of call is definitively media that travels across subscribers. It can be handled in `established` event, there you have both local and remote media streams. Example how you can use them:
+Most important part of call is definitively media that travels across subscribers. It can be handled in `established` event, there you have both local and remote media streams. 
+
+In case of audio call, you should set the stream that you got to your audio HTML element. Example of how you can use it:
 
 ```
 outgoingCall.on('established', function(event) {
   console.log('Alice answered call!');
   $('#remote').srcObject = event.remoteStream;
-  $('#local').srcObject = event.localStream;
+});
+```
+
+In case of video call, you should set to your video HTML elements both the stream from your camera and the stream that you got. Example of how you can use it:
+
+```
+<video id="localVideo" autoplay />
+<video id="remoteVideo" autoplay />
+
+outgoingCall.on('established', function(event) {
+  console.log('Alice answered video call!');
+  $('#localVideo').srcObject = event.localStream;
+  $('#remoteVideo').srcObject = event.remoteStream;
 });
 ```
 

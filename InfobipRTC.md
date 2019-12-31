@@ -103,17 +103,29 @@ Makes an outgoing call to another user of Infobip's WebRTC platform. Returns ins
 
 ### Arguments
 * `identity`: *string* - Identity of called user, used to sign in to Infobip's WebRTC platform. If user does not exist on platform, call is hang up with proper reason. Must contain only alphanumeric signs.
-* `[options={}]`: *any* - Object that contains options used to configure outgoing call. Currently, there is no supported options.
+* `[options={}]`: *any* - Object that contains options used to configure outgoing call. Following options are supported currently:
+    * `video`: *boolean* - true if we should enable video for this call. This option is not mandatory. If not set, we consider that video is not enabled.
 
 ### Returns
 
 [`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call events, and track status of call.
 
-### Example
+### Examples
+
+* Example of initiating audio call: 
+
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
-let call = infobipRTC.call('Alice', {});
+let call = infobipRTC.call('Alice');
+```
+
+* Example of initiating video call: 
+
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+let call = infobipRTC.call('Alice', {video: true});
 ```
 
 <a name="callPhoneNumber"></a>
