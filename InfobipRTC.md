@@ -5,7 +5,7 @@
 * [`call(identity: string, [options: any])`](#call)
 * [`callPhoneNumber(phoneNumber: string, [options: any])`](#callPhoneNumber)
 * _BETA_ [`callSIP(destination: string, host: string, [options: any])`](#callSIP)
-* _BETA_ [`callDynamicDestination(customData: any)`](#callDynamicDestination)
+* _BETA_ [`callDynamicDestination(customData: any,  [options: any])`](#callDynamicDestination)
 
 <a name="constructor"></a>
 ## `constructor(token, [options])`
@@ -175,13 +175,13 @@ let call = infobipRTC.callSIP('Alice', '1.2.3.4:5060', {from: '33755531044'});
 ```
 
 <a name="callDynamicDestination"></a>
-## `callDynamicDestination(customData)`
+## `callDynamicDestination(customData, [options])`
 ### `BETA - This method is currently in beta phase, do not use it in production.`
 
 ### Description
 Makes an outgoing call to destination specified by client-defined API. Pre-requisite is setting up your API URL on our platform (contact your account manager for this). After setup is completed, you can use this method. Before actual call is made, we will call your API to resolve destination (and source number to be sent to destination). Also, you can control whether call will be placed to another WebRTC user or to actual phone number.  
   
-Request that is being sent to your API will have JSON body with two fields, `source` - original identity of user that is making call and `customData` - JSON serialized object that is passed as parameter to this function. Also, `Authorization` header will be sent, if Basic auth is configured with your account manager.  
+Request that is being sent to your API will have JSON body with three fields, `source` - original identity of user that is making call, `hasVideo` - whether call contains video and `customData` - JSON serialized object that is passed as parameter to this function. Also, `Authorization` header will be sent, if Basic auth is configured with your account manager.  
 Request example:  
 ```
 POST example.com/webrtc HTTP/1.1
@@ -216,6 +216,8 @@ Returns instance of `OutgoingCall` class, which can be used to configure call ev
 ### Arguments
 
 * `customData`: *any* - Object that we will pass to your HTTP API when dynamically resolving destination.
+* `[options={}]`: *any* - Object that contains options used to configure outgoing call. Following options are supported currently:
+    * `video`: *boolean* - true if we should enable video for this call. This option is not mandatory. If not set, we consider that video is not enabled.
 
 ### Returns
 [`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call events, and track status of call.
