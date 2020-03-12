@@ -18,5 +18,5 @@ none
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let outgoingCall = infobipRTC.call('Alice');
-console.log('Calling ' + outgoingCall.destination().identity() + ' ' + outgoingCall.destination().displayName());
+console.log('Calling ' + outgoingCall.destination().identity + ' ' + outgoingCall.destination().displayName);
 ```

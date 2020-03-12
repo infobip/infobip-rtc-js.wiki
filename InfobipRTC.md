@@ -2,10 +2,10 @@
 * [`connect()`](#connect)
 * [`disconnect()`](#disconnect)
 * [`on(eventName: string, eventHandler: any)`](#on)
-* [`call(identity: string, [options: any])`](#call)
-* [`callPhoneNumber(phoneNumber: string, [options: any])`](#callPhoneNumber)
-* _BETA_ [`callSIP(destination: string, host: string, [options: any])`](#callSIP)
-* _BETA_ [`callDynamicDestination(customData: any,  [options: any])`](#callDynamicDestination)
+* [`call(identity: string, [options: CallOptions])`](#call)
+* [`callPhoneNumber(phoneNumber: string, [options: CallPhoneNumberOptions])`](#callPhoneNumber)
+* _BETA_ [`callSIP(destination: string, host: string)`](#callSIP)
+* _BETA_ [`callDynamicDestination([options: CallOptions])`](#callDynamicDestination)
 
 <a name="constructor"></a>
 ## `constructor(token, [options])`
@@ -77,7 +77,7 @@ Configures event handler for RTC events. There are 2 event types in Infobip RTC 
 ** `disconnected` - Contains `reason` field (string field with description why connection was disconnected).  
 ** `reconnecting` - Contains no fields.  
 ** `reconnected` - Contains no fields.  
-** `incoming-call` - Is instance of [`IncomingCall`](./IncomingCall) class.  
+** `incoming-call` - Is instance of [`IncomingCallEvent`](./IncomingCallEvent.md) class.  
 
 ### Returns
 none
@@ -91,7 +91,7 @@ infobipRTC.on('connected', function(event) {
  console.log('Connected with identity: ' + event.identity);
 });
 infobipRTC.on('incoming-call', function(event) {
- console.log('Incoming call from: ' + event.source().identity);
+ console.log('Incoming call from: ' + event.incomingCall.source().identity);
 });
 ```
 
@@ -103,8 +103,7 @@ Makes an outgoing call to another user of Infobip's WebRTC platform. Returns ins
 
 ### Arguments
 * `identity`: *string* - Identity of called user, used to sign in to Infobip's WebRTC platform. If user does not exist on platform, call is hang up with proper reason. Must contain only alphanumeric signs.
-* `[options={}]`: *any* - Object that contains options used to configure outgoing call. Following options are supported currently:
-    * `video`: *boolean* - true if we should enable video for this call. This option is not mandatory. If not set, we consider that video is not enabled.
+* `[options=new CallOptions()]`: [*CallOptions*](./CallOptions.md) - Call options used to configure outgoing call.
 
 ### Returns
 
@@ -125,7 +124,7 @@ let call = infobipRTC.call('Alice');
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
-let call = infobipRTC.call('Alice', {video: true});
+let call = infobipRTC.call('Alice', new CallOptions(true));
 ```
 
 <a name="callPhoneNumber"></a>
@@ -137,7 +136,7 @@ Makes an outgoing call to given phone number (actual phone device, connected to 
 ### Arguments
 
 * `phoneNumber`: *string* - Phone number in standard international format of called device. If phone number does not exist, call is hang up with proper reason.
-* `[options={}]`: *any* - Object that contains options used to configure outgoing call. Currently, only `from` is supported. It is *string*, configures what should appear as caller to calling party, when incoming call is received.
+* `[options=new CallPhoneNumberOptions()]`: [*CallPhoneNumberOptions*](./CallPhoneNumberOptions.md) - Call options used to configure outgoing call.
 
 ### Returns
 [`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call events, and track status of call.
@@ -147,11 +146,11 @@ Makes an outgoing call to given phone number (actual phone device, connected to 
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
-let call = infobipRTC.callPhoneNumber('41793026727', {from: '33755531044'});
+let call = infobipRTC.callPhoneNumber('41793026727', new CallPhoneNumberOptions('33712345678'));
 ```
 
 <a name="callSIP"></a>
-## `callSIP(destination, host, [options])`
+## `callSIP(destination, host)`
 ### `BETA - This method is currently in beta phase, do not use it in production.`
 
 ### Description
@@ -161,27 +160,25 @@ Makes an outgoing call to SIP server located on given host address.
 
 * `destination`: *string* - Destination to call (will be in Request-URI of SIP call).  
 * `host`: *string* - SIP server host that we should forward call to. Can contain port, separated with `:` sign.  
-* `[options={}]`: *any* - Object that contains options used to configure outgoing call. Currently, only `from` is supported. It is *string*, configures what should appear as caller to calling party, when incoming call is received.
 
 ### Returns
 [`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call events, and track status of call.
 
 ### Example
-
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
-let call = infobipRTC.callSIP('Alice', '1.2.3.4:5060', {from: '33755531044'});
+let call = infobipRTC.callSIP('Alice', '1.2.3.4:5060');
 ```
 
 <a name="callDynamicDestination"></a>
-## `callDynamicDestination(customData, [options])`
+## `callDynamicDestination([options])`
 ### `BETA - This method is currently in beta phase, do not use it in production.`
 
 ### Description
 Makes an outgoing call to destination specified by client-defined API. Pre-requisite is setting up your API URL on our platform (contact your account manager for this). After setup is completed, you can use this method. Before actual call is made, we will call your API to resolve destination (and source number to be sent to destination). Also, you can control whether call will be placed to another WebRTC user or to actual phone number.  
   
-Request that is being sent to your API will have JSON body with three fields, `source` - original identity of user that is making call, `hasVideo` - whether call contains video and `customData` - JSON serialized object that is passed as parameter to this function. Also, `Authorization` header will be sent, if Basic auth is configured with your account manager.  
+Request that is being sent to your API will have JSON body with three fields, `source` - original identity of user that is making call, `hasVideo` - whether call contains video and `customData` - JSON serialized object that is set in optional parameter in this function. Also, `Authorization` header will be sent, if Basic auth is configured with your account manager.  
 Request example:  
 ```
 POST example.com/webrtc HTTP/1.1
@@ -206,7 +203,7 @@ Content-Type: application/json;charset=utf-8
 
 {
   "action": "call_phone_number",
-  "source": "33755531044",
+  "source": "33712345678",
   "destination": "41793026727"
 }
 ```
@@ -215,9 +212,7 @@ Returns instance of `OutgoingCall` class, which can be used to configure call ev
 
 ### Arguments
 
-* `customData`: *any* - Object that we will pass to your HTTP API when dynamically resolving destination.
-* `[options={}]`: *any* - Object that contains options used to configure outgoing call. Following options are supported currently:
-    * `video`: *boolean* - true if we should enable video for this call. This option is not mandatory. If not set, we consider that video is not enabled.
+* `[options=new CallOptions()]`: [*CallOptions*](./CallOptions.md) - Call options used to configure outgoing call.
 
 ### Returns
 [`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call events, and track status of call.
@@ -227,5 +222,5 @@ Returns instance of `OutgoingCall` class, which can be used to configure call ev
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
-let call = infobipRTC.callDynamicDestination({myUserId: 'MyAlice'});
+let call = infobipRTC.callDynamicDestination(new CallOptions(false, {myUserId: 'MyAlice'}));
 ```

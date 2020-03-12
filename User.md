@@ -1,6 +1,6 @@
 * [`constructor(private _identity: string, private _displayName: string)`](#constructor)
-* [`identity()`](./User.md/identity)
-* [`displayName()`](./User.md/displayName)
+* [`identity()`](#identity)
+* [`displayName()`](#displayName)
 
 <a name="constructor"></a>
 ## `constructor(identity, displayName)`
@@ -9,8 +9,8 @@
 Creates new instance using given parameters.
 
 ### Arguments
-* `identity`: [*String*](https://developer.android.com/reference/java/lang/String) - Representing identity of the registered User.
-* `displayName`: [*String*](https://developer.android.com/reference/java/lang/String) - Representing what should be displayed on device at call receiving end.
+* `identity`: *string* - Representing identity of the registered User.
+* `displayName`: *string* - Representing what should be displayed on device at call receiving end.
 
 ### Returns
 [`User`](./User.md) - Created instance.
@@ -21,7 +21,7 @@ let identity = obtainIdentity();
 let displayName = obtainDisplayName();
 
 let registeredUser = new User(identity, displayName);
-Log.d("WebRTC", "User with identity: " + registeredUser.identity() + " and displayName: " + registeredUser.displayName());
+Log.d("WebRTC", "User with identity: " + registeredUser.identity + " and displayName: " + registeredUser.displayName);
 ```
 
 <a name="identity"></a>
@@ -42,7 +42,7 @@ String identity = obtainIdentity();
 String displayName = obtainDisplayName();
 
 User registeredUser = new User(identity, displayName);
-Log.d("WebRTC", "User with identity: " + registeredUser.identity());
+Log.d("WebRTC", "User with identity: " + registeredUser.identity);
 ```
 
 <a name="displayName"></a>
@@ -63,5 +63,5 @@ String identity = obtainIdentity();
 String displayName = obtainDisplayName();
 
 User registeredUser = new User(identity, displayName);
-Log.d("WebRTC", "User with displayName: " + registeredUser.displayName());
+Log.d("WebRTC", "User with displayName: " + registeredUser.displayName);
 ```
