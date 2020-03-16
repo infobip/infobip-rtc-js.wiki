@@ -77,7 +77,7 @@ Configures event handler for RTC events. There are 2 event types in Infobip RTC 
 ** `disconnected` - Contains `reason` field (string field with description why connection was disconnected).  
 ** `reconnecting` - Contains no fields.  
 ** `reconnected` - Contains no fields.  
-** `incoming-call` - Is instance of [`IncomingCallEvent`](./IncomingCallEvent.md) class.  
+** `incoming-call` - Is instance of [`IncomingCallEvent`](./IncomingCallEvent) class.  
 
 ### Returns
 none
@@ -103,7 +103,7 @@ Makes an outgoing call to another user of Infobip's WebRTC platform. Returns ins
 
 ### Arguments
 * `identity`: *string* - Identity of called user, used to sign in to Infobip's WebRTC platform. If user does not exist on platform, call is hang up with proper reason. Must contain only alphanumeric signs.
-* `[options=new CallOptions()]`: [*CallOptions*](./CallOptions.md) - Call options used to configure outgoing call.
+* `[options=CallOptions.builder().build()]`: [*CallOptions*](./CallOptions) - Call options used to configure outgoing call.
 
 ### Returns
 
@@ -124,7 +124,7 @@ let call = infobipRTC.call('Alice');
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
-let call = infobipRTC.call('Alice', new CallOptions(true));
+let call = infobipRTC.call('Alice', CallOptions.builder().setVideo(true).build());
 ```
 
 <a name="callPhoneNumber"></a>
@@ -136,7 +136,7 @@ Makes an outgoing call to given phone number (actual phone device, connected to 
 ### Arguments
 
 * `phoneNumber`: *string* - Phone number in standard international format of called device. If phone number does not exist, call is hang up with proper reason.
-* `[options=new CallPhoneNumberOptions()]`: [*CallPhoneNumberOptions*](./CallPhoneNumberOptions.md) - Call options used to configure outgoing call.
+* `[options=new CallPhoneNumberOptions()]`: [*CallPhoneNumberOptions*](./CallPhoneNumberOptions) - Call options used to configure outgoing call.
 
 ### Returns
 [`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call events, and track status of call.
@@ -206,12 +206,12 @@ Content-Type: application/json;charset=utf-8
   "destination": "41793026727"
 }
 ```
-  
+
 Returns instance of `OutgoingCall` class, which can be used to configure call events, and track status of call.
 
 ### Arguments
 
-* `[options=new CallOptions()]`: [*CallOptions*](./CallOptions.md) - Call options used to configure outgoing call.
+* `[options=CallOptions.builder().build()]`: [*CallOptions*](./CallOptions) - Call options used to configure outgoing call.
 
 ### Returns
 [`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call events, and track status of call.
@@ -221,5 +221,5 @@ Returns instance of `OutgoingCall` class, which can be used to configure call ev
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
-let call = infobipRTC.callDynamicDestination(new CallOptions(false, {myUserId: 'MyAlice'}));
+let call = infobipRTC.callDynamicDestination(CallOptions.builder().setCustomData({myUserId: 'MyAlice'}).build());
 ```

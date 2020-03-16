@@ -1,30 +1,30 @@
-* [`constructor([private _video: boolean], [private _customData?: any])`](#constructor)
+* [`static builder()`](#builder)
 * [`video()`](#video)
 * [`customData()`](#customData)
 
-<a name="constructor"></a>
-## `constructor([video], [customData])`
+<a name="builder"></a>
+## `static builder()`
 
 ### Description
-Creates new instance using given parameters.
+Creates builder instance used to build new instance of `CallOptions`.
 
 ### Arguments
-* `[video=true]`: *boolean* - true if we should enable video for this call. This option is not mandatory. If not set, we consider that video is not enabled.
-* `[customData=undefined]`: *any* - object containing custom data. This option is not mandatory. If not set, we consider that there are no custom data. This object will be forwarded to the other peer in [`IncomingCallEvent`](./IncomingCallEvent.md). In case of [`callDynamicDestination`](./InfobipRTC#callDynamicDestination) method this is object that we will pass to your HTTP API when dynamically resolving destination.
+none
 
 ### Returns
-[`CallOptions`](./CallOptions.md) - Created instance.
+[`CallOptionsBuilder`](./CallOptionsBuilder) - instance of builder.
 
 ### Example
 ```
-let callOptions = new CallOptions(true, {city: "New York"}});
+let callOptionsBuilder = CallOptions.builder();
+let callOptions = callOptionsBuilder.build();
 ```
 
 <a name="video"></a>
 ## `video()`
 
 ### Description
-Getter for `video` field.
+Getter for `video` field. 
 
 ### Arguments
 none
@@ -34,7 +34,7 @@ none
 
 ### Example
 ```
-let callOptions = new CallOptions(true);
+let callOptions = CallOptions.builder().setVideo(true).build();
 Log.d("WebRTC", "Call with video=" + callOptions.video);
 ```
 
@@ -52,6 +52,7 @@ none
 
 ### Example
 ```
-let callOptions = new CallOptions(false, {city: "New York"}});
+let callOptions = CallOptions.builder().setCustomData({city: "New York"}).build();
 Log.d("WebRTC", "Call with call options: customData=" + JSON.stringify(callOptions.customData));
 ```
+

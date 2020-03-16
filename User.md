@@ -13,7 +13,7 @@ Creates new instance using given parameters.
 * `displayName`: *string* - Representing what should be displayed on device at call receiving end.
 
 ### Returns
-[`User`](./User.md) - Created instance.
+[`User`](./User) - Created instance.
 
 ### Example
 ```

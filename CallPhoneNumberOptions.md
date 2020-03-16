@@ -11,7 +11,7 @@ Creates new instance using given parameters.
 * `[from=undefined]`: *string* - configures what should appear as caller to calling party, when incoming call is received.
 
 ### Returns
-[`CallPhoneNumberOptions`](./CallPhoneNumberOptions.md) - Created instance.
+[`CallPhoneNumberOptions`](./CallPhoneNumberOptions) - Created instance.
 
 ### Example
 ```

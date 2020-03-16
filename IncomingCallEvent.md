@@ -11,7 +11,7 @@ Getter for `incomingCall` field.
 none
 
 ### Returns
-[`Call`](./Call.md) - Value of `incomingCall` field that represents received incoming call.
+[`Call`](./Call) - Value of `incomingCall` field that represents received incoming call.
 
 ### Example
 ```
