@@ -1,21 +1,23 @@
-* [`constructor([private _from: string])`](#constructor)
+* [`static builder()`](#builder)
 * [`from()`](#from)
 
-<a name="constructor"></a>
-## `constructor([from])`
+
+<a name="builder"></a>
+## `static builder()`
 
 ### Description
-Creates new instance using given parameters.
+Creates builder instance used to build new instance of `CallPhoneNumberOptions`.
 
 ### Arguments
-* `[from=undefined]`: *string* - configures what should appear as caller to calling party, when incoming call is received.
+none
 
 ### Returns
-[`CallPhoneNumberOptions`](./CallPhoneNumberOptions) - Created instance.
+[`CallPhoneNumberOptionsBuilder`](./CallPhoneNumberOptionsBuilder) - instance of builder.
 
 ### Example
 ```
-let callPhoneNumberOptions = new CallPhoneNumberOptions('33712345678');
+let callPhoneNumberOptionsBuilder = CallPhoneNumberOptions.builder();
+let callPhoneNumberOptions = callPhoneNumberOptionsBuilder.build();
 ```
 
 <a name="from"></a>
@@ -32,6 +34,6 @@ none
 
 ### Example
 ```
-let callPhoneNumberOptions = new CallPhoneNumberOptions('33712345678');
+let callPhoneNumberOptions = CallPhoneNumberOptions.builder().setFrom('33712345678').build();
 Log.d("WebRTC", "Call from number " + callPhoneNumberOptions.from);
 ```

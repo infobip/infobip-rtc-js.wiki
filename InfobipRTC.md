@@ -136,7 +136,7 @@ Makes an outgoing call to given phone number (actual phone device, connected to 
 ### Arguments
 
 * `phoneNumber`: *string* - Phone number in standard international format of called device. If phone number does not exist, call is hang up with proper reason.
-* `[options=new CallPhoneNumberOptions()]`: [*CallPhoneNumberOptions*](./CallPhoneNumberOptions) - Call options used to configure outgoing call.
+* `[options=CallPhoneNumberOptions.builder().build()]`: [*CallPhoneNumberOptions*](./CallPhoneNumberOptions) - Call options used to configure outgoing call.
 
 ### Returns
 [`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call events, and track status of call.
@@ -146,7 +146,7 @@ Makes an outgoing call to given phone number (actual phone device, connected to 
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
-let call = infobipRTC.callPhoneNumber('41793026727', new CallPhoneNumberOptions('33712345678'));
+let call = infobipRTC.callPhoneNumber('41793026727', CallPhoneNumberOptions.builder().setFrom('33712345678').build());
 ```
 
 <a name="callSIP"></a>
