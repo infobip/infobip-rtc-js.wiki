@@ -8,6 +8,10 @@
 * [`startTime()`](#startTime)
 * [`endTime()`](#endTime)
 * [`establishTime()`](#establishTime)
+* [`source()`](#source)
+* [`destination()`](#destination)
+* [`hasLocalVideo()`](#hasLocalVideo)
+* [`hasRemoteVideo()`](#hasRemoteVideo)
 
 <a name="hangup"></a>
 ## `hangup()`
@@ -127,7 +131,7 @@ Returns information whether audio is muted or not.
 none
 
 ### Returns
-boolean - Is audio muted
+*boolean* - Is audio muted
 
 ### Example
 ```
@@ -150,7 +154,7 @@ Returns call duration in seconds calculated from the time call was established. 
 none
 
 ### Returns
-number - Call duration
+*number* - Call duration
 
 ### Example
 ```
@@ -175,7 +179,7 @@ Returns time when the call started (but not yet established). Initially, startTi
 none
 
 ### Returns
-Date - Time when the call started
+*Date* - Time when the call started
 
 ### Example
 ```
@@ -194,7 +198,7 @@ Returns time when the call finished. Initially, endTime is undefined.
 none
 
 ### Returns
-Date - Time when the call finished
+*Date* - Time when the call finished
 
 ### Example
 ```
@@ -220,7 +224,7 @@ Returns time when the call was established. Initially, establishTime is undefine
 none
 
 ### Returns
-Date - Time when the call was established
+*Date* - Time when the call was established
 
 ### Example
 ```
@@ -228,5 +232,88 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 let call = infobipRTC.call('Alice');
 call.on('established', function() {
     console.log('Establish time: ' + call.establishTime());
+});
+```
+
+<a name="source"></a>
+## `source()`
+
+### Description
+Returns User who originated call.
+
+### Arguments
+none
+
+### Returns
+[`User`](./User) - User who originated call.
+
+### Example
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.on('incoming-call', function(incomingCallEvent) {
+    const incomingCall = incomingCallEvent.incomingCall;
+    console.log(incomingCall.destination().identity + ' received incoming call from:  ' + incomingCall.source().identity);
+});
+```
+
+<a name="destination"></a>
+## `destination()`
+
+### Description
+Returns destination User which was called.
+
+### Arguments
+none
+
+### Returns
+[`User`](./User) - Destination to which call was placed.
+
+### Example
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let outgoingCall = infobipRTC.call('Alice');
+console.log(outgoingCall.source().identity + ' is calling  ' + outgoingCall.destination().identity);
+```
+
+<a name="hasLocalVideo"></a>
+## `hasLocalVideo()`
+
+### Description
+Returns information whether the current call has local video or not.
+
+### Arguments
+none
+
+### Returns
+*boolean* - Call has local video
+
+### Example
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let callOptions = CallOptions.builder().setVideo(true).build();
+let outgoingCall = infobipRTC.call('Alice', callOptions);
+let callType = outgoingCall.hasLocalVideo() ? 'video' : 'audio';
+console.log('Making ' + callType + ' outgoing call.');
+```
+
+<a name="hasRemoteVideo"></a>
+## `hasRemoteVideo()`
+
+### Description
+Returns information whether the current call has remote video or not.
+
+### Arguments
+none
+
+### Returns
+*boolean* - Call has remote video
+
+### Example
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.on('incoming-call', function(incomingCallEvent) {
+    let incomingCall = incomingCallEvent.incomingCall;
+    let callType = incomingCall.hasRemoteVideo() ? 'video' : 'audio';
+    console.log('Received ' + callType + ' incoming call.');
 });
 ```

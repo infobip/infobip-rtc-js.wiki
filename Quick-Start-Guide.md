@@ -33,7 +33,7 @@ import {InfobipRTC} from "infobip-rtc";
 You can include our distribution file in your JavaScript from our CDN:
 
 ```
-<script src="//rtc.cdn.infobip.com/0.0.14/infobip.rtc.js"></script>
+<script src="//rtc.cdn.infobip.com/0.2.7/infobip.rtc.js"></script>
 ```
 
 The latest tag is also available:
@@ -178,16 +178,33 @@ infobipRTC.on('incoming-call', function(incomingCallEvent) {
 ```
 
 ### Calling phone number
-It is similar to calling the regular WebRTC user, you just use the [`callPhoneNumber`](https://github.com/infobip/infobip-rtc-js/wiki/InfobipRTC#callPhoneNumber) method instead of [`call`](https://github.com/infobip/infobip-rtc-js/wiki/InfobipRTC#call). This method accepts an optional second parameter, where you define the “from” parameter. Its value will be displayed on the calling phone device as the Caller ID. The result of the [`callPhoneNumber`](https://github.com/infobip/infobip-rtc-js/wiki/InfobipRTC#callPhoneNumber) is the [`OutgoingCall`](https://github.com/infobip/infobip-rtc-js/wiki/OutgoingCall) with which you can do everything as when using the [`call`](https://github.com/infobip/infobip-rtc-js/wiki/InfobipRTC#call) method:
+It is similar to calling the regular WebRTC user, you just use the [`callPhoneNumber`](https://github.com/infobip/infobip-rtc-js/wiki/InfobipRTC#callPhoneNumber) method instead of [`call`](https://github.com/infobip/infobip-rtc-js/wiki/InfobipRTC#call). This method accepts an optional second parameter, where you define the `from` parameter. Its value will be displayed on the calling phone device as the Caller ID. The result of the [`callPhoneNumber`](https://github.com/infobip/infobip-rtc-js/wiki/InfobipRTC#callPhoneNumber) is the [`OutgoingCall`](https://github.com/infobip/infobip-rtc-js/wiki/OutgoingCall) with which you can do everything as when using the [`call`](https://github.com/infobip/infobip-rtc-js/wiki/InfobipRTC#call) method:
 
-* Example of calling phone number with "from" defined: 
+* Example of calling phone number with `from` defined: 
 
 ```
 let outgoingCall = infobipRTC.callPhoneNumber('41793026727', CallPhoneNumberOptions.builder().setFrom('33712345678').build());
 ```
 
-* Example of calling phone number without "from" defined: 
+* Example of calling phone number without `from` defined: 
 
 ```
 let outgoingCall = infobipRTC.callPhoneNumber('41793026727');
 ```
+
+### Browser Compatibility
+We support up to 5 most recent versions of these browsers (unless otherwise indicated):
+
+|                         |                               | ![chrome](icons/chrome.png)  | ![firefox](icons/firefox.png) | ![safari](icons/safari.png)  | ![edge](icons/edge.png)      | ![opera](icons/opera.png)  | ![opera](icons/explorer.png) |
+|------------------------:|------------------------------:|:----------------------------:|:-----------------------------:|:----------------------------:|:----------------------------:|:--------------------------:|:----------------------------:|
+|                         |                               | **Google Chrome**            | **Mozilla Firefox**           | **Safari***                  | **Microsoft Edge**           | **Opera**                  | **Internet Explorer**        |
+| **Android**             | ![android](icons/android.png) | ![chrome](icons/yes.png)     | ![chrome](icons/yes.png)      | ![chrome](icons/no.png)      | ![chrome](icons/no.png)      | ![chrome](icons/yes.png)   | ![chrome](icons/no.png)      |
+| **iOS**                 | ![ios](icons/ios.png)         | ![chrome](icons/no.png)      | ![chrome](icons/no.png)       | ![chrome](icons/yes.png)     | ![chrome](icons/no.png)      | ![chrome](icons/no.png)    | ![chrome](icons/no.png)      |
+| **Linux**               | ![linux](icons/linux.png)     | ![chrome](icons/yes.png)     | ![chrome](icons/yes.png)      | ![chrome](icons/no.png)      | ![chrome](icons/no.png)      | ![chrome](icons/yes.png)   | ![chrome](icons/no.png)      |
+| **macOS**               | ![macOs](icons/mac.png)       | ![chrome](icons/yes.png)     | ![chrome](icons/yes.png)      | ![chrome](icons/yes.png)     | ![chrome](icons/no.png)      | ![chrome](icons/yes.png)   | ![chrome](icons/no.png)      |
+| **Windows**             | ![windows](icons/windows.png) | ![chrome](icons/yes.png)     | ![chrome](icons/yes.png)      | ![chrome](icons/no.png)      | ![chrome](icons/yes.png)     | ![chrome](icons/yes.png)   | ![chrome](icons/no.png)      |
+
+\* WebRTC support in Safari started with version 11.
+
+> **Note**: Mobile browsers are not able to receive calls and maintain call connectivity in the background. 
+> We recommend using [iOS](https://github.com/infobip/infobip-rtc-ios) and [Android](https://github.com/infobip/infobip-rtc-android) SDKs for creating mobile WebRTC Applications.
