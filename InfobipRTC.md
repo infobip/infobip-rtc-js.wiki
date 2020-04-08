@@ -167,7 +167,7 @@ Makes an outgoing call to a SIP server. Pre-requisite is setting up your SIP hos
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
-let call = infobipRTC.callSIP('Alice', '1.2.3.4:5060');
+let call = infobipRTC.callSIP('Alice');
 ```
 
 <a name="callDynamicDestination"></a>
