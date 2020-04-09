@@ -6,6 +6,7 @@
 * [`callPhoneNumber(phoneNumber: string, [options: CallPhoneNumberOptions])`](#callPhoneNumber)
 * _BETA_ [`callSIP(destination: string)`](#callSIP)
 * _BETA_ [`callDynamicDestination([options: CallOptions])`](#callDynamicDestination)
+* [`callConversations([options: CallOptions])`](#callConversations)
 
 <a name="constructor"></a>
 ## `constructor(token, [options])`
@@ -222,4 +223,35 @@ Returns instance of `OutgoingCall` class, which can be used to configure call ev
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
 let call = infobipRTC.callDynamicDestination(CallOptions.builder().setCustomData({myUserId: 'MyAlice'}).build());
+```
+
+<a name="callConversations"></a>
+## `callConversations([options])`
+
+### Description
+Makes an outgoing call to Infobip Conversations platform. 
+
+### Arguments
+* `[options=CallOptions.builder().build()]`: [*CallOptions*](./CallOptions) - Call options used to configure outgoing call.
+
+### Returns
+
+[`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call events, and track status of call.
+
+### Examples
+
+* Example of initiating audio call: 
+
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+let call = infobipRTC.callConversations();
+```
+
+* Example of initiating video call: 
+
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+let call = infobipRTC.callConversations(CallOptions.builder().setVideo(true).build());
 ```
