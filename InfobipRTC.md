@@ -4,7 +4,7 @@
 * [`on(eventName: string, eventHandler: any)`](#on)
 * [`call(identity: string, [options: CallOptions])`](#call)
 * [`callPhoneNumber(phoneNumber: string, [options: CallPhoneNumberOptions])`](#callPhoneNumber)
-* _BETA_ [`callSIP(destination: string)`](#callSIP)
+* _BETA_ [`callSIP(destination: string, [options: CallOptions])`](#callSIP)
 * _BETA_ [`callDynamicDestination([options: CallOptions])`](#callDynamicDestination)
 * [`callConversations([options: CallOptions])`](#callConversations)
 
@@ -151,7 +151,7 @@ let call = infobipRTC.callPhoneNumber('41793026727', CallPhoneNumberOptions.buil
 ```
 
 <a name="callSIP"></a>
-## `callSIP(destination)`
+## `callSIP(destination, [options])`
 ### `BETA - This method is currently in beta phase, do not use it in production.`
 
 ### Description
@@ -160,6 +160,7 @@ Makes an outgoing call to a SIP server. Pre-requisite is setting up your SIP hos
 ### Arguments
 
 * `destination`: *string* - Destination to call (will be in Request-URI of SIP call).  
+* `[options=CallOptions.builder().build()]`: [*CallOptions*](./CallOptions) - Call options used to configure outgoing call.
 
 ### Returns
 [`OutgoingCall`](./OutgoingCall) - Instance of `OutgoingCall`, used to configure call events, and track status of call.
