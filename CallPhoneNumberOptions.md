@@ -35,5 +35,5 @@ none
 ### Example
 ```
 let callPhoneNumberOptions = CallPhoneNumberOptions.builder().setFrom('33712345678').build();
-Log.d("WebRTC", "Call from number " + callPhoneNumberOptions.from);
+console.log('Call from number %s', callPhoneNumberOptions.from);
 ```

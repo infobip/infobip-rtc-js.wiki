@@ -35,7 +35,7 @@ none
 ### Example
 ```
 let callOptions = CallOptions.builder().setVideo(true).build();
-Log.d("WebRTC", "Call with video=" + callOptions.video);
+console.log('Call with video: %s', callOptions.video);
 ```
 
 <a name="customData"></a>
@@ -53,6 +53,6 @@ none
 ### Example
 ```
 let callOptions = CallOptions.builder().setCustomData({city: "New York"}).build();
-Log.d("WebRTC", "Call with call options: customData=" + JSON.stringify(callOptions.customData));
+console.log('Call with customData options: %s', JSON.stringify(callOptions.customData));
 ```
 

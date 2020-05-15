@@ -21,7 +21,7 @@ let identity = obtainIdentity();
 let displayName = obtainDisplayName();
 
 let registeredUser = new User(identity, displayName);
-Log.d("WebRTC", "User with identity: " + registeredUser.identity + " and displayName: " + registeredUser.displayName);
+console.log('User with identity: %s and displayName: %s', registeredUser.identity, registeredUser.displayName);
 ```
 
 <a name="identity"></a>
@@ -42,7 +42,7 @@ String identity = obtainIdentity();
 String displayName = obtainDisplayName();
 
 User registeredUser = new User(identity, displayName);
-Log.d("WebRTC", "User with identity: " + registeredUser.identity);
+console.log('User with identity: %s', registeredUser.identity);
 ```
 
 <a name="displayName"></a>
@@ -63,5 +63,5 @@ String identity = obtainIdentity();
 String displayName = obtainDisplayName();
 
 User registeredUser = new User(identity, displayName);
-Log.d("WebRTC", "User with displayName: " + registeredUser.displayName);
+console.log('User with displayName: %s', registeredUser.displayName);
 ```
