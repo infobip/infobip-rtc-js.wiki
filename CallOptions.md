@@ -1,4 +1,5 @@
 * [`static builder()`](#builder)
+* [`audio()`](#audio)
 * [`video()`](#video)
 * [`customData()`](#customData)
 
@@ -20,6 +21,23 @@ let callOptionsBuilder = CallOptions.builder();
 let callOptions = callOptionsBuilder.build();
 ```
 
+<a name="audio"></a>
+## `audio()`
+
+### Description
+Getter for `audio` field. 
+
+### Arguments
+none
+
+### Returns
+`boolean` - Value of `audio` field.
+
+### Example
+```
+let callOptions = CallOptions.builder().setAudio(false).build();
+console.log('Call with muted audio: %s', callOptions.audio);
+```
 <a name="video"></a>
 ## `video()`
 

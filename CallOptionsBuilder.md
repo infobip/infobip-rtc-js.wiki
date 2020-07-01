@@ -1,4 +1,5 @@
 * [`setVideo(_video: boolean)`](#setVideo)
+* [`setAudio(_audio: boolean)`](#setAudio)
 * [`setCustomData(_customData: any)`](#setCustomData)
 * [`build()`](#build)
 
@@ -18,6 +19,24 @@ Setter for `video` field.
 ```
 let callOptionsBuilder = CallOptions.builder();
 callOptionsBuilder.setVideo(true);
+```
+
+<a name="setAudio"></a>
+## `setAudio(audio)`
+
+### Description
+Setter for `audio` field. 
+
+### Arguments
+`audio`: *boolean* - `true` if the user's microphone should be enabled at the start of the call, `false` if it should be muted. Default value is `true`. Note, access to the microphone will still be requested even if audio is `false`.
+
+### Returns
+[`CallOptionsBuilder`](./CallOptionsBuilder) - instance of builder.
+
+### Example
+```
+let callOptionsBuilder = CallOptions.builder();
+callOptionsBuilder.setAudio(false);
 ```
 
 <a name="setCustomData"></a>
