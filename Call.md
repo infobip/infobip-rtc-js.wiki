@@ -1,6 +1,7 @@
 * [`hangup()`](#hangup)
 * [`on(event: string, eventHandler: any)`](#on)
 * [`mute(shouldMute: boolean)`](#mute)
+* [`screenShare(screenShare: boolean)`](#shareScreen)
 * [`sendDTMF(dtmf: string)`](#sendDTMF)
 * [`status()`](#status)
 * [`muted()`](#muted)
@@ -41,9 +42,10 @@ call.on('established', function() {
 Configures event handler for call events. There are 2 event types in Infobip RTC API, ones that are configured globally, per connection basis (RTC events), and ones that are configured per call basis (call events). This one handles call events.
 
 ### Arguments
-* `eventName`: *string* - Name of call event. Allowed values are: `established`, `hangup`, `error`, `ringing`. `ringing` is for `OutgoingCall` only.
+* `eventName`: *string* - Name of call event. Allowed values are: `established`, `hangup`, `updated`, `error`, `ringing`. `ringing` is for `OutgoingCall` only.
 * `eventHandler`: *any* - Function that will be called when event occurs. Exactly one parameter is passed to function, when event occurs. For every event, there is set of fields that parameter will contain.  
 ** `established` - Contains localStream and remoteStream fields (media streams of both parties of the call).  
+** `updated` - Contains localStream and remoteStream fields (media streams of both parties of the call).  
 ** `hangup` - Contains status field (instance of HangupStatus class, describing reason why call was hang up).  
 ** `error` - One of the ErrorCode, enum that helps you identify which error occurred.  
 ** `ringing` - Contains no fields.  
@@ -57,6 +59,39 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 let call = infobipRTC.call('Alice');
 call.on('established', function() {
     console.log('Established!')
+});
+```
+
+<a name="onUpdated"></a>
+## `on("updated", eventHandler)`
+
+### Description
+This is one of the call event handlers explained above. 
+This event might fire only during the call, when some change on local or remote stream, video or audio, occurs.
+In that case, both call participants should be informed. 
+
+The second parameter, eventHandler, is a function that will be called when the event is fired. 
+It has exactly one parameter, event, with two fields, localStream and remoteStream. These are media streams of both parties of the call. 
+
+For example, when someone toggles video or toggles sharing the screen:
+* In an audio call, when a local participant starts sending video or starts sharing the screen, he should display the localStream received in this event, and a remote participant should start displaying the remoteStream received in this event.  
+* In a video call, in case of starting to share the screen, the local participant should display the localStream received in this event, while remote participant should not adjust anything, as it was already displaying remoteStream. 
+
+### Arguments
+* `eventName`: *string* - This parametar is always name of this call event, "updated".
+* `eventHandler`: *any* - Function that will be called when event occurs. Its parameter contains localStream and remoteStream fields (media streams of both parties of the call).
+
+### Returns
+none
+
+### Example
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let call = infobipRTC.call('Alice');
+
+call.on('updated', function onUpdated(event) {
+    console.log('Remote stream:' + event.remoteStream);
+    console.log('Local stream:' + event.localStream);
 });
 ```
 
@@ -78,6 +113,33 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 let call = infobipRTC.call('Alice');
 call.on('established', function() {
     call.mute(true);
+});
+```
+
+<a name="shareScreen"></a>
+## `screenShare(screenShare)`
+
+### Description
+
+Toggles sharing the screen during the call.
+
+At the moment when one call participant toggle sharing his screen, 
+['updated' call event](#onUpdated) is triggered on both call participants.
+
+This method is not available in mobile versions of browsers.
+
+### Arguments
+* `screenShare`: *boolean* - If you want to start sharing screen, you should pass `true`. If you want to stop sharing the screen, use `false`.
+
+### Returns
+none
+
+### Example
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let call = infobipRTC.call('Alice');
+call.on('established', function() {
+    call.screenShare(true);
 });
 ```
 
@@ -317,3 +379,6 @@ infobipRTC.on('incoming-call', function(incomingCallEvent) {
     console.log('Received ' + callType + ' incoming call.');
 });
 ```
+
+
+[#on]: #on
