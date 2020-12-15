@@ -4,8 +4,8 @@
 * [`on(eventName: string, eventHandler: any)`](#on)
 * [`call(identity: string, [options: CallOptions])`](#call)
 * [`callPhoneNumber(phoneNumber: string, [options: CallPhoneNumberOptions])`](#callPhoneNumber)
-* _BETA_ [`callSIP(destination: string, [options: CallOptions])`](#callSIP)
-* _BETA_ [`callDynamicDestination([options: CallOptions])`](#callDynamicDestination)
+* [`callSIP(destination: string, [options: CallOptions])`](#callSIP)
+* [`callDynamicDestination([options: CallOptions])`](#callDynamicDestination)
 * [`callConversations([options: CallOptions])`](#callConversations)
 
 <a name="constructor"></a>
@@ -152,7 +152,6 @@ let call = infobipRTC.callPhoneNumber('41793026727', CallPhoneNumberOptions.buil
 
 <a name="callSIP"></a>
 ## `callSIP(destination, [options])`
-### `BETA - This method is currently in beta phase, do not use it in production.`
 
 ### Description
 Makes an outgoing call to a SIP server. Pre-requisite is setting up your SIP host on our platform (contact your account manager for this). After setup is completed, you can use this method.  
@@ -174,7 +173,6 @@ let call = infobipRTC.callSIP('Alice');
 
 <a name="callDynamicDestination"></a>
 ## `callDynamicDestination([options])`
-### `BETA - This method is currently in beta phase, do not use it in production.`
 
 ### Description
 Makes an outgoing call to destination specified by client-defined API. Pre-requisite is setting up your API URL on our platform (contact your account manager for this). After setup is completed, you can use this method. Before actual call is made, we will call your API to resolve destination (and source number to be sent to destination). Also, you can control whether call will be placed to another WebRTC user or to actual phone number.  
