@@ -1,6 +1,8 @@
 * [`static builder()`](#builder)
 * [`audio()`](#audio)
 * [`video()`](#video)
+* [`recording()`](#recording)
+* [`videoOptions()`](#videoOptions)
 * [`customData()`](#customData)
 
 <a name="builder"></a>
@@ -54,6 +56,42 @@ none
 ```
 let callOptions = CallOptions.builder().setVideo(true).build();
 console.log('Call with video: %s', callOptions.video);
+```
+
+<a name="recording"></a>
+## `recording()`
+
+### Description
+Getter for `recording` field. 
+
+### Arguments
+none
+
+### Returns
+[`RecordingOptions`](./RecordingOptions) - instance of RecordingOptions object.
+
+### Example
+```
+let recordingOptions = RecordingOptions.builder().setAudio(true).setVideo(true).build();
+let callOptions = CallOptions.builder().setVideo(true).setRecording(recordingOptions).build();
+```
+
+<a name="videoOptions"></a>
+## `videoOptions()`
+
+### Description
+Getter for `videoOptions` field. 
+
+### Arguments
+none
+
+### Returns
+[`VideoOptions`](./VideoOptions) - instance of VideoOptions object.
+
+### Example
+```
+let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
+let callOptions = CallOptions.builder().setVideo(true).setVideoOptions(videoOptions).build();
 ```
 
 <a name="customData"></a>

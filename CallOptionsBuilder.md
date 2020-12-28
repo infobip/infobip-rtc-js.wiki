@@ -1,5 +1,7 @@
 * [`setVideo(_video: boolean)`](#setVideo)
 * [`setAudio(_audio: boolean)`](#setAudio)
+* [`setRecording(_recording: RecordingOptions)`](#setRecording)
+* [`setVideoOptions(_videoOptions: VideoOptions)`](#setVideoOptions)
 * [`setCustomData(_customData: any)`](#setCustomData)
 * [`build()`](#build)
 
@@ -10,7 +12,7 @@
 Setter for `video` field. 
 
 ### Arguments
-`video`: *boolean* - true if we should enable video for this call. If not set by this method, we consider that video is not enabled.
+`video`: *boolean* - `true` if we should enable video for this call. If not set by this method, we consider that video is not enabled.
 
 ### Returns
 [`CallOptionsBuilder`](./CallOptionsBuilder) - instance of builder.
@@ -37,6 +39,44 @@ Setter for `audio` field.
 ```
 let callOptionsBuilder = CallOptions.builder();
 callOptionsBuilder.setAudio(false);
+```
+
+<a name="setRecording"></a>
+## `setRecording(recording)`
+
+### Description
+Setter for `recording` field. 
+
+### Arguments
+`recording`: *RecordingOptions* - an object built with the [`RecordingOptionsBuilder`](./RecordingOptionsBuilder).
+
+### Returns
+[`CallOptionsBuilder`](./CallOptionsBuilder) - instance of builder.
+
+### Example
+```
+let recording = RecordingOptions.builder().setAudio(true).build();
+let callOptionsBuilder = CallOptions.builder();
+callOptionsBuilder.setRecording(recording);
+```
+
+<a name="setVideoOptions"></a>
+## `setVideoOptions(videoOptions)`
+
+### Description
+Setter for `videoOptions` field. 
+
+### Arguments
+`videoOptions`: *VideoOptions* - an object built with the [`VideoOptionsBuilder`](./VideoOptionsBuilder).
+
+### Returns
+[`CallOptionsBuilder`](./CallOptionsBuilder) - instance of builder.
+
+### Example
+```
+let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build()
+let callOptionsBuilder = CallOptions.builder();
+callOptionsBuilder.setVideoOptions(videoOptions);
 ```
 
 <a name="setCustomData"></a>
