@@ -1,7 +1,8 @@
 * [`constructor(private _identity: string, private _displayName: string)`](#constructor)
 * [`identity()`](#identity)
 * [`displayName()`](#displayName)
-
+\
+\
 <a name="constructor"></a>
 ## `constructor(identity, displayName)`
 
@@ -23,7 +24,8 @@ let displayName = obtainDisplayName();
 let registeredUser = new User(identity, displayName);
 console.log('User with identity: %s and displayName: %s', registeredUser.identity, registeredUser.displayName);
 ```
-
+\
+\
 <a name="identity"></a>
 ## `identity()`
 
@@ -44,7 +46,8 @@ String displayName = obtainDisplayName();
 User registeredUser = new User(identity, displayName);
 console.log('User with identity: %s', registeredUser.identity);
 ```
-
+\
+\
 <a name="displayName"></a>
 ## `displayName()`
 

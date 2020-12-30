@@ -3,14 +3,19 @@
 * [`id`](#id)
 * [`name`](#name)
 * [`description`](#description)
-
+\
+\
 <a name="id"></a>
 ## `id`: *int*
 Status ID, every status has it's unique identifier.
-
+\
+\
+<a name="name"></a>
 ## `name`: *string*
 Status name. Name conforms programming languages's enum notation.
-
+\
+\
+<a name="description"></a>
 ## `description`: *string*
 Status description. Sentence that tells exactly what caused hangup.
 

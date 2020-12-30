@@ -7,7 +7,15 @@
 * [`callSIP(destination: string, [options: CallOptions])`](#callSIP)
 * [`callDynamicDestination([options: CallOptions])`](#callDynamicDestination)
 * [`callConversations([options: CallOptions])`](#callConversations)
-
+* [`getAudioInputDevices(): Promise<MediaDeviceInfo[]>`](#getAudioInputDevices)
+* [`getAudioOutputDevices(): Promise<MediaDeviceInfo[]>`](#getAudioOutputDevices)
+* [`getVideoInputDevices(): Promise<MediaDeviceInfo[]>`](#getVideoInputDevices)
+* [`setAudioInputDevice(deviceId: string)`](#setAudioInputDevice)
+* [`setVideoInputDevice(deviceId: string)`](#setVideoInputDevice)
+* [`unsetAudioInputDevice(deviceId: string)`](#unsetAudioInputDevice)
+* [`unsetVideoInputDevice(deviceId: string)`](#unsetVideoInputDevice)
+\
+\
 <a name="constructor"></a>
 ## `constructor(token, [options])`
 
@@ -25,7 +33,8 @@ none
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 ```
-
+\
+\
 <a name="connect"></a>
 ## `connect()`
 
@@ -44,7 +53,8 @@ none
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
 ```
-
+\
+\
 <a name="disconnect"></a>
 ## `disconnect()`
 
@@ -64,7 +74,8 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 infobipRTC.connect();
 infobipRTC.disconnect();
 ```
-
+\
+\
 <a name="on"></a>
 ## `on(eventName, eventHandler)`
 
@@ -95,7 +106,8 @@ infobipRTC.on('incoming-call', function(event) {
  console.log('Incoming call from: ' + event.incomingCall.source().identity);
 });
 ```
-
+\
+\
 <a name="call"></a>
 ## `call(identity, [options])`
 
@@ -127,7 +139,8 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 infobipRTC.connect();
 let call = infobipRTC.call('Alice', CallOptions.builder().setVideo(true).build());
 ```
-
+\
+\
 <a name="callPhoneNumber"></a>
 ## `callPhoneNumber(phoneNumber, [options])`
 
@@ -149,7 +162,8 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 infobipRTC.connect();
 let call = infobipRTC.callPhoneNumber('41793026727', CallPhoneNumberOptions.builder().setFrom('33712345678').build());
 ```
-
+\
+\
 <a name="callSIP"></a>
 ## `callSIP(destination, [options])`
 
@@ -170,7 +184,8 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 infobipRTC.connect();
 let call = infobipRTC.callSIP('Alice');
 ```
-
+\
+\
 <a name="callDynamicDestination"></a>
 ## `callDynamicDestination([options])`
 
@@ -223,7 +238,8 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 infobipRTC.connect();
 let call = infobipRTC.callDynamicDestination(CallOptions.builder().setCustomData({myUserId: 'MyAlice'}).build());
 ```
-
+\
+\
 <a name="callConversations"></a>
 ## `callConversations([options])`
 
@@ -253,4 +269,152 @@ let call = infobipRTC.callConversations();
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
 let call = infobipRTC.callConversations(CallOptions.builder().setVideo(true).build());
+```
+\
+\
+<a name="getAudioInputDevices"></a>
+## `getAudioInputDevices(): Promise<MediaDeviceInfo[]>`
+
+### Description
+Returns available audio input devices. 
+
+### Arguments
+none
+
+### Returns
+
+[`Promise<MediaDeviceInfo[]>`](https://developer.mozilla.org/en-US/docs/Web/API/MediaDeviceInfo) - Promise that resolves to array containing available audio input devices info
+
+### Examples
+
+```
+infobipRTC.getAudioInputDevices()
+    .then(devices => {
+    	devices.forEach(device => console.log(device.label));
+	})
+    .catch(error => console.error(error.message));
+```
+\
+\
+<a name="getAudioOutputDevices"></a>
+## `getAudioOutputDevices(): Promise<MediaDeviceInfo[]>`
+
+### Description
+Returns available audio outpu devices. 
+
+### Arguments
+none
+
+### Returns
+
+[`Promise<MediaDeviceInfo[]>`](https://developer.mozilla.org/en-US/docs/Web/API/MediaDeviceInfo) - Promise that resolves to array containing available audio output devices info
+
+### Examples
+
+```
+infobipRTC.getAudioOutputDevices()
+    .then(devices => {
+    	devices.forEach(device => console.log(device.label));
+	})
+    .catch(error => console.error(error.message));
+```
+\
+\
+<a name="getVideoInputDevices"></a>
+## `getVideoInputDevices(): Promise<MediaDeviceInfo[]>`
+
+### Description
+Returns available video input devices. 
+
+### Arguments
+none
+
+### Returns
+
+[`Promise<MediaDeviceInfo[]>`](https://developer.mozilla.org/en-US/docs/Web/API/MediaDeviceInfo) - Promise that resolves to array containing available video input devices info
+
+### Examples
+
+```
+infobipRTC.getVideoInputDevices()
+    .then(devices => {
+    	devices.forEach(device => console.log(device.label));
+	})
+    .catch(error => console.error(error.message));
+```
+\
+\
+<a name="setAudioInputDevice"></a>
+## `setAudioInputDevice(deviceId: string)`
+
+### Description
+Sets audio input device with given id as default. Selected device will be used for all subsequent calls.
+
+### Arguments
+* deviceId: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Audio input device identifier
+
+### Returns
+none
+
+### Examples
+
+```
+infobipRTC.setAudioInputDevice('audioDeviceId');
+```
+\
+\
+<a name="setVideoInputDevice"></a>
+## `setVideoInputDevice(deviceId: string)`
+
+### Description
+Sets video input device with given id as default. Selected device will be used for all subsequent calls.
+
+### Arguments
+* deviceId: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Video input device identifier
+
+### Returns
+none
+
+### Examples
+
+```
+infobipRTC.setVideoInputDevice('videoDeviceId');
+```
+\
+\
+<a name="unsetAudioInputDevice"></a>
+## `unsetAudioInputDevice(deviceId: string)`
+
+### Description
+Removes audio input device with given id from defaults. System default will be used for subsequent calls.
+
+### Arguments
+* deviceId: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Audio input device identifier
+
+### Returns
+none
+
+### Examples
+
+```
+infobipRTC.unsetAudioInputDevice('audioDeviceId');
+```
+\
+\
+<a name="unsetVideoInputDevice"></a>
+## `unsetVideoInputDevice(deviceId: string)`
+
+### Description
+Removes video input device with given id from defaults. System default will be used for subsequent calls.
+
+### Arguments
+* deviceId: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Video input device identifier
+
+### Returns
+none
+
+### Examples
+
+```
+infobipRTC.unsetVideoInputDevice('videoDeviceId');
 ```

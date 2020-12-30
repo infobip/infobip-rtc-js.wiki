@@ -1,7 +1,8 @@
 * [`setVideo(_video: boolean)`](#setVideo)
 * [`setAudio(_audio: boolean)`](#setAudio)
 * [`build()`](#build)
-
+\
+\
 <a name="setVideo"></a>
 ## `setVideo(video)`
 
@@ -19,7 +20,8 @@ Setter for `video` field.
 let recordingOptionsBuilder = RecordingOptions.builder();
 recordingOptionsBuilder.setVideo(true);
 ```
-
+\
+\
 <a name="setAudio"></a>
 ## `setAudio(audio)`
 
@@ -37,7 +39,8 @@ Setter for `audio` field.
 let recordingOptionsBuilder = RecordingOptions.builder();
 recordingOptionsBuilder.setAudio(false);
 ```
-
+\
+\
 <a name="build"></a>
 ## `build()`
 

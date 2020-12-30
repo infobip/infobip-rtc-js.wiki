@@ -4,7 +4,8 @@
 * [`recording()`](#recording)
 * [`videoOptions()`](#videoOptions)
 * [`customData()`](#customData)
-
+\
+\
 <a name="builder"></a>
 ## `static builder()`
 
@@ -22,7 +23,8 @@ none
 let callOptionsBuilder = CallOptions.builder();
 let callOptions = callOptionsBuilder.build();
 ```
-
+\
+\
 <a name="audio"></a>
 ## `audio()`
 
@@ -40,6 +42,8 @@ none
 let callOptions = CallOptions.builder().setAudio(false).build();
 console.log('Call with muted audio: %s', callOptions.audio);
 ```
+\
+\
 <a name="video"></a>
 ## `video()`
 
@@ -57,7 +61,8 @@ none
 let callOptions = CallOptions.builder().setVideo(true).build();
 console.log('Call with video: %s', callOptions.video);
 ```
-
+\
+\
 <a name="recording"></a>
 ## `recording()`
 
@@ -75,7 +80,8 @@ none
 let recordingOptions = RecordingOptions.builder().setAudio(true).setVideo(true).build();
 let callOptions = CallOptions.builder().setVideo(true).setRecording(recordingOptions).build();
 ```
-
+\
+\
 <a name="videoOptions"></a>
 ## `videoOptions()`
 
@@ -93,7 +99,8 @@ none
 let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
 let callOptions = CallOptions.builder().setVideo(true).setVideoOptions(videoOptions).build();
 ```
-
+\
+\
 <a name="customData"></a>
 ## `customData()`
 
@@ -111,4 +118,3 @@ none
 let callOptions = CallOptions.builder().setCustomData({city: "New York"}).build();
 console.log('Call with customData options: %s', JSON.stringify(callOptions.customData));
 ```
-

@@ -1,6 +1,7 @@
 * [`setCameraOrientation(_cameraOrientation: CameraOrientation)`](#setCameraOrientation)
 * [`build()`](#build)
-
+\
+\
 <a name="setCameraOrientation"></a>
 ## `setCameraOrientation(cameraOrientation)`
 
@@ -18,7 +19,8 @@ Setter for `cameraOrientation` field.
 let videoOptionsBuilder = VideoOptions.builder();
 videoOptionsBuilder.setCameraOrientation(CameraOrientation.BACK);
 ```
-
+\
+\
 <a name="build"></a>
 ## `build()`
 

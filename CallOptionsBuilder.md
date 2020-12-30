@@ -4,7 +4,8 @@
 * [`setVideoOptions(_videoOptions: VideoOptions)`](#setVideoOptions)
 * [`setCustomData(_customData: any)`](#setCustomData)
 * [`build()`](#build)
-
+\
+\
 <a name="setVideo"></a>
 ## `setVideo(video)`
 
@@ -22,7 +23,8 @@ Setter for `video` field.
 let callOptionsBuilder = CallOptions.builder();
 callOptionsBuilder.setVideo(true);
 ```
-
+\
+\
 <a name="setAudio"></a>
 ## `setAudio(audio)`
 
@@ -40,7 +42,8 @@ Setter for `audio` field.
 let callOptionsBuilder = CallOptions.builder();
 callOptionsBuilder.setAudio(false);
 ```
-
+\
+\
 <a name="setRecording"></a>
 ## `setRecording(recording)`
 
@@ -59,7 +62,8 @@ let recording = RecordingOptions.builder().setAudio(true).build();
 let callOptionsBuilder = CallOptions.builder();
 callOptionsBuilder.setRecording(recording);
 ```
-
+\
+\
 <a name="setVideoOptions"></a>
 ## `setVideoOptions(videoOptions)`
 
@@ -78,7 +82,8 @@ let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation
 let callOptionsBuilder = CallOptions.builder();
 callOptionsBuilder.setVideoOptions(videoOptions);
 ```
-
+\
+\
 <a name="setCustomData"></a>
 ## `setCustomData(customData)`
 
@@ -96,7 +101,8 @@ Setter for `customdata` field.
 let callOptionsBuilder = CallOptions.builder();
 callOptionsBuilder.setCustomData({city: "New York"});
 ```
-
+\
+\
 <a name="build"></a>
 ## `build()`
 

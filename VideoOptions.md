@@ -1,6 +1,7 @@
 * [`static builder()`](#builder)
 * [`cameraOrientation()`](#cameraOrientation)
-
+\
+\
 <a name="builder"></a>
 ## `static builder()`
 
@@ -18,7 +19,8 @@ none
 let videoOptionsBuilder = VideoOptions.builder();
 let videoOptions = videoOptionsBuilder.build();
 ```
-
+\
+\
 <a name="cameraOrientation"></a>
 ## `cameraOrientation()`
 

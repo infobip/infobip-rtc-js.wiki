@@ -1,6 +1,7 @@
 * [`incomingCall()`](#incomingCall)
 * [`customData()`](#customData)
-
+\
+\
 <a name="incomingCall"></a>
 ## `incomingCall()`
 
@@ -20,7 +21,8 @@ infobipRTC.on('incoming-call', function(incomingCallEvent) {
     incomingCallEvent.incomingCall.accept();
 });
 ```
-
+\
+\
 <a name="customData"></a>
 ## `customData()`
 

@@ -1,7 +1,8 @@
 * [`static builder()`](#builder)
 * [`audio()`](#audio)
 * [`video()`](#video)
-
+\
+\
 <a name="builder"></a>
 ## `static builder()`
 
@@ -19,7 +20,8 @@ none
 let recordingOptionsBuilder = RecordingOptions.builder();
 let recordingOptions = recordingOptionsBuilder.build();
 ```
-
+\
+\
 <a name="audio"></a>
 ## `audio()`
 
@@ -37,6 +39,8 @@ none
 let recordingOptions = RecordingOptions.builder().setAudio(true).build();
 console.log('Call with recorded audio: %s', recordingOptions.audio);
 ```
+\
+\
 <a name="video"></a>
 ## `video()`
 

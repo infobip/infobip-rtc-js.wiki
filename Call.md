@@ -1,8 +1,10 @@
 * [`id()`](#id)
+* [`correlationId()`](#correlationId)
 * [`hangup()`](#hangup)
 * [`on(event: string, eventHandler: any)`](#on)
 * [`mute(shouldMute: boolean)`](#mute)
 * [`screenShare(screenShare: boolean)`](#shareScreen)
+* [`hasScreenShare(): boolean`](#hasScreenShare)
 * [`sendDTMF(dtmf: string)`](#sendDTMF)
 * [`status()`](#status)
 * [`muted()`](#muted)
@@ -12,9 +14,14 @@
 * [`establishTime()`](#establishTime)
 * [`source()`](#source)
 * [`destination()`](#destination)
+* [`localVideo(localVideo: boolean)`](#localVideo)
 * [`hasLocalVideo()`](#hasLocalVideo)
 * [`hasRemoteVideo()`](#hasRemoteVideo)
-
+* [`getRecordingOptions(): RecordingOptions`](#getRecordingOptions)
+* [`setAudioInputDevice(deviceId: string)`](#setAudioInputDevice)
+* [`setVideoInputDevice(deviceId: string)`](#setVideoInputDevice)
+\
+\
 <a name="id"></a>
 ## `id()`
 
@@ -33,7 +40,28 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 let call = infobipRTC.call('Alice');
 console.log('Call ID: ' + call.id());
 ```
+\
+\
+<a name="correlationId"></a>
+## `correlationId(): string`
 
+### Description
+Returns unique conversation identifier shared for every call leg included in single conversation.
+
+
+### Arguments
+none
+
+### Returns
+*string* - Correlation ID.
+
+### Example
+```
+let call = infobipRTC.call('Alice');
+console.log('Correlation ID: ' + call.correlationId());
+```
+\
+\
 <a name="hangup"></a>
 ## `hangup()`
 
@@ -54,7 +82,8 @@ call.on('established', function() {
     call.hangup();
 });
 ```
-
+\
+\
 <a name="on"></a>
 ## `on(eventName, eventHandler)`
 
@@ -68,7 +97,7 @@ Configures event handler for call events. There are 2 event types in Infobip RTC
 
 ** `established` - Contains localStream and remoteStream fields (media streams of both parties of the call).  
 ** `updated` - Contains localStream and remoteStream fields (media streams of both parties of the call).  
-** `hangup` - Contains status field (instance of HangupStatus class, describing reason why call was hang up).  
+** `hangup` - Contains status field (instance of HangupStatus class, describing reason why call was hung up).  
 ** `error` - One of the ErrorCode, enum that helps you identify which error occurred.  
 ** `ringing` - Contains no fields.  
 ** `early-media` - Contains localStream and remoteStream fields (media streams of both parties of the call).  
@@ -84,7 +113,8 @@ call.on('established', function() {
     console.log('Established!')
 });
 ```
-
+\
+\
 <a name="onUpdated"></a>
 ## `on("updated", eventHandler)`
 
@@ -117,7 +147,8 @@ call.on('updated', function onUpdated(event) {
     console.log('Local stream:' + event.localStream);
 });
 ```
-
+\
+\
 <a name="mute"></a>
 ## `mute(shouldMute)`
 
@@ -138,7 +169,8 @@ call.on('established', function() {
     call.mute(true);
 });
 ```
-
+\
+\
 <a name="shareScreen"></a>
 ## `screenShare(screenShare)`
 
@@ -165,7 +197,30 @@ call.on('established', function() {
     call.screenShare(true);
 });
 ```
+\
+\
+<a name="hasScreenShare"></a>
+## `hasScreenShare(): boolean`
 
+### Description
+Returns true if screen is being shared with remote peer, else false.
+
+
+### Arguments
+none
+
+### Returns
+*boolean* - Whether screen is being shared with remote peer or not
+
+### Example
+```
+let call = infobipRTC.call('alice');
+call.on('established', _ => {
+    console.log(`Screen is being shared: ${call.hasScreenShare()}`);
+});
+```
+\
+\
 <a name="sendDTMF"></a>
 ## `sendDTMF(dtmf)`
 
@@ -186,7 +241,8 @@ call.on('established', function() {
     call.sendDTMF('1');
 });
 ```
-
+\
+\
 <a name="status"></a>
 ## `status()`
 
@@ -205,7 +261,8 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 let call = infobipRTC.call('Alice');
 console.log('Call status: ' + call.status());
 ```
-
+\
+\
 <a name="muted"></a>
 ## `muted()`
 
@@ -228,7 +285,8 @@ call.on('established', function() {
     console.log('Audio is ' + muted);
 });
 ```
-
+\
+\
 <a name="duration"></a>
 ## `duration()`
 
@@ -253,7 +311,8 @@ call.on('hangup', function() {
     console.log('Duration: ' + hours + ':' + minutes + ':' + seconds);
 });
 ```
-
+\
+\
 <a name="startTime"></a>
 ## `startTime()`
 
@@ -272,7 +331,8 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 let call = infobipRTC.call('Alice');
 console.log('Start time: ' + call.startTime());
 ```
-
+\
+\
 <a name="endTime"></a>
 ## `endTime()`
 
@@ -298,7 +358,8 @@ call.on('hangup', function() {
     console.log('End time: ' + call.endTime());
 });
 ```
-
+\
+\
 <a name="establishTime"></a>
 ## `establishTime()`
 
@@ -319,7 +380,8 @@ call.on('established', function() {
     console.log('Establish time: ' + call.establishTime());
 });
 ```
-
+\
+\
 <a name="source"></a>
 ## `source()`
 
@@ -340,7 +402,8 @@ infobipRTC.on('incoming-call', function(incomingCallEvent) {
     console.log(incomingCall.destination().identity + ' received incoming call from:  ' + incomingCall.source().identity);
 });
 ```
-
+\
+\
 <a name="destination"></a>
 ## `destination()`
 
@@ -359,7 +422,30 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 let outgoingCall = infobipRTC.call('Alice');
 console.log(outgoingCall.source().identity + ' is calling  ' + outgoingCall.destination().identity);
 ```
+\
+\
+<a name="localVideo"></a>
+## `localVideo(localVideo: boolean)`
 
+### Description
+Toggles whether local video should be enabled or not. For video calls it is enabled by default.
+
+
+### Arguments
+*boolean* - Whether local video should be enabled or not.
+
+### Returns
+none
+
+### Example
+```
+let call = infobipRTC.call('alice');
+call.on('established', _ => {
+    call.localVideo(true);
+});
+```
+\
+\
 <a name="hasLocalVideo"></a>
 ## `hasLocalVideo()`
 
@@ -380,7 +466,8 @@ let outgoingCall = infobipRTC.call('Alice', callOptions);
 let callType = outgoingCall.hasLocalVideo() ? 'video' : 'audio';
 console.log('Making ' + callType + ' outgoing call.');
 ```
-
+\
+\
 <a name="hasRemoteVideo"></a>
 ## `hasRemoteVideo()`
 
@@ -402,6 +489,69 @@ infobipRTC.on('incoming-call', function(incomingCallEvent) {
     console.log('Received ' + callType + ' incoming call.');
 });
 ```
+\
+\
+<a name="getRecordingOptions"></a>
+## `getRecordingOptions(): RecordingOptions`
+
+### Description
+Returns call recording options indicating whether audio and / or video stream is being recorded.
 
 
-[#on]: #on
+### Arguments
+none
+
+### Returns
+[`RecordingOptions`](./RecordingOptions) - Recording options.
+
+### Example
+```
+let call = infobipRTC.call('alice');
+call.on('established', _ => {
+    console.log(`Call audio is being recorded: ${call.getRecordingOptions().audio()}`);
+});
+```
+\
+\
+<a name="setAudioInputDevice"></a>
+## `setAudioInputDevice(deviceId: string)`
+
+### Description
+Sets audio input device with given id to be used during the call.
+
+### Arguments
+* deviceId: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Audio input device identifier
+
+### Returns
+none
+
+### Examples
+
+```
+let call = infobipRTC.call('alice');
+call.on('established', _ => {
+    call.setAudioInputDevice('audioDeviceId');
+});
+```
+\
+\
+<a name="setVideoInputDevice"></a>
+## `setVideoInputDevice(deviceId: string)`
+
+### Description
+Sets video input device with given id to be used during the call.
+
+### Arguments
+* deviceId: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Video input device identifier
+
+### Returns
+none
+
+### Examples
+
+```
+let call = infobipRTC.call('alice', CallOptions.Builder.setVideo(true).build());
+call.on('established', _ => {
+    call.setVideoInputDevice('videoDeviceId');
+});
+```
