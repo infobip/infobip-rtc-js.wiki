@@ -16,7 +16,7 @@
 * [`unsetAudioInputDevice(deviceId: string)`](#unsetAudioInputDevice)
 * [`unsetVideoInputDevice(deviceId: string)`](#unsetVideoInputDevice)
 #### Conference:
-* [`joinConference(conferenceId: string, options?: ConferenceOptions)`](#joinConference)
+* _BETA_ [`joinConference(conferenceId: string, options?: ConferenceOptions)`](#joinConference)
 
 #### Event handlers:
 There are three types of events in Infobip RTC API:
@@ -435,7 +435,8 @@ infobipRTC.unsetVideoInputDevice('videoDeviceId');
 \
 \
 <a name="joinConference"></a>
-## `joinConference(conferenceId: string, options?: ConferenceOptions))`
+## `joinConference(conferenceId: string, options?: ConferenceOptions)`
+### `BETA - This method is currently in beta phase.`
 
 ### Description
 

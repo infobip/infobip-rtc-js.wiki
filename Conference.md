@@ -199,7 +199,7 @@ Toggles the video option.
 * `localVideo`: *boolean* - Whether video should be shown or not.
 
 ### Returns
-[`Promise<void>>`] - Promise that resolves to void.
+[`Promise<void>`] - Promise that resolves to void.
 
 ### Example
 ```
@@ -247,7 +247,7 @@ Toggles screenShare option.
 * `screenShare`: *boolean* - Whether screen should be shared or not.
 
 ### Returns
-[`Promise<void>>`] - Promise that resolves to void.
+[`Promise<void>`] - Promise that resolves to void.
 
 ### Example
 ```

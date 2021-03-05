@@ -26,3 +26,6 @@ Reference documentation is also available:
 - [HangupStatus](HangupStatus)
 - [User](User)
 - [IncomingCallEvent](IncomingCallEvent)
+- [Conference](Conference)
+- [ConferenceOptions](ConferenceOptions)
+- [ConferenceOptionsBuilder](ConferenceOptionsBuilder)
