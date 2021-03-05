@@ -84,23 +84,23 @@ call.on('established', function() {
 ```
 \
 \
-<a name="on"></a>
+<a name="on-call"></a>
 ## `on(eventName, eventHandler)`
 
 ### Description
-Configures event handler for call events. There are 2 event types in Infobip RTC API, ones that are configured globally, per connection basis (RTC events), and ones that are configured per call basis (call events). This one handles call events.
+Here you can see how to configure event handler for call events.
 
 ### Arguments
 * `eventName`: *string* - Name of call event. Allowed values are: `established`, `hangup`, `updated`, `error`, `ringing`, `early-media`. `ringing` and `early-media` are for `OutgoingCall` only.
 `early-media` is used for phone number calls only. It is emitted when other side is sending ringback tone.
-* `eventHandler`: *any* - Function that will be called when event occurs. Exactly one parameter is passed to function, when event occurs. For every event, there is set of fields that parameter will contain.  
-
-** `established` - Contains localStream and remoteStream fields (media streams of both parties of the call).  
-** `updated` - Contains localStream and remoteStream fields (media streams of both parties of the call).  
-** `hangup` - Contains status field (instance of HangupStatus class, describing reason why call was hung up).  
-** `error` - One of the ErrorCode, enum that helps you identify which error occurred.  
-** `ringing` - Contains no fields.  
-** `early-media` - Contains localStream and remoteStream fields (media streams of both parties of the call).  
+* `eventHandler`: *any* - Function that will be called when event occurs. Exactly one parameter, `event`,  is passed to function, when event occurs.
+  For every event, there is set of fields that parameter will contain.
+  * `established` - Contains localStream and remoteStream fields (media streams of both parties of the call).
+  * `updated` - Contains localStream and remoteStream fields (media streams of both parties of the call).
+  * `hangup` - Contains status field (instance of HangupStatus class, describing reason why call was hung up).
+  * `error` - One of the ErrorCode, enum that helps you identify which error occurred.
+  * `ringing` - Contains no fields.
+  * `early-media` - Contains localStream and remoteStream fields (media streams of both parties of the call).
 
 ### Returns
 none

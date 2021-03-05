@@ -2,6 +2,7 @@
 * [`connect()`](#connect)
 * [`disconnect()`](#disconnect)
 * [`on(eventName: string, eventHandler: any)`](#on)
+#### Call:
 * [`call(identity: string, [options: CallOptions])`](#call)
 * [`callPhoneNumber(phoneNumber: string, [options: CallPhoneNumberOptions])`](#callPhoneNumber)
 * [`callSIP(destination: string, [options: CallOptions])`](#callSIP)
@@ -14,6 +15,18 @@
 * [`setVideoInputDevice(deviceId: string)`](#setVideoInputDevice)
 * [`unsetAudioInputDevice(deviceId: string)`](#unsetAudioInputDevice)
 * [`unsetVideoInputDevice(deviceId: string)`](#unsetVideoInputDevice)
+#### Conference:
+* [`joinConference(conferenceId: string, options?: ConferenceOptions)`](#joinConference)
+
+#### Event handlers:
+There are three types of events in Infobip RTC API:
+* [RTC events](#on): ones that are configured globally, per connection basis. 
+  Allowed values are: `connected`, `disconnected`, `reconnecting`, `reconnected`, `incoming-call`.
+* [Call events](./Call#on-call): ones that are configured per call basis. 
+  Allowed values are: `established`, `hangup`, `updated`, `error`, `ringing`, `early-media`.
+* [Conference events](./Conference#on-conference): ones that are configured per conference basis.
+  Allowed values are: `joined`, `left`, `error`, `user-joined`, `user-left`, `user-muted`, `user-unmuted`,
+  `local-video-added`, `local-video-updated`, `local-video-removed`, `user-video-added`, `user-video-removed`.
 \
 \
 <a name="constructor"></a>
@@ -80,16 +93,17 @@ infobipRTC.disconnect();
 ## `on(eventName, eventHandler)`
 
 ### Description
-Configures event handler for RTC events. There are 2 event types in Infobip RTC API, ones that are configured globally, per connection basis (RTC events), and ones that are configured per call basis (call events). This one handles RTC events.
+Here you can see how to configure event handler for RTC events, ones that are configured globally, per connection basis.
 
 ### Arguments
 * `eventName`: *string* - Name of RTC event. Allowed values are: `connected`, `disconnected`, `reconnecting`, `reconnected`, `incoming-call`.
-* `eventHandler`: *any* - Function that will be called when event occurs. Exactly one parameter is passed to function, when event occurs. For every event, there is set of fields that parameter will contain:  
-** `connected` - Contains identity field (identity set by Infobip client's app, when generating token via Infobip's HTTP [/webrtc/token](https://dev.infobip.com/webrtc/generate-token) API method).  
-** `disconnected` - Contains `reason` field (string field with description why connection was disconnected).  
-** `reconnecting` - Contains no fields.  
-** `reconnected` - Contains no fields.  
-** `incoming-call` - Is instance of [`IncomingCallEvent`](./IncomingCallEvent) class.  
+* `eventHandler`: *any* - Function that will be called when event occurs. Exactly one parameter, `event`, is passed to function, when event occurs.
+  For every event, there is set of fields that parameter will contain:
+  * `connected` - Contains identity field (identity set by Infobip client's app, when generating token via Infobip's HTTP [/webrtc/token](https://dev.infobip.com/webrtc/generate-token) API method).  
+  * `disconnected` - Contains `reason` field (string field with description why connection was disconnected).
+  * `reconnecting` - Contains no fields.
+  * `reconnected` - Contains no fields.
+  * `incoming-call` - Is instance of [`IncomingCallEvent`](./IncomingCallEvent) class.
 
 ### Returns
 none
@@ -115,7 +129,7 @@ infobipRTC.on('incoming-call', function(event) {
 Makes an outgoing call to another user of Infobip's WebRTC platform. Returns instance of `OutgoingCall` class, which can be used to configure call events, and track status of call.
 
 ### Arguments
-* `identity`: *string* - Identity of called user, used to sign in to Infobip's WebRTC platform. If user does not exist on platform, call is hang up with proper reason. Must contain only alphanumeric signs.
+* `identity`: *string* - Identity of called user, used to sign in to Infobip's WebRTC platform. If user does not exist on platform, call is hang up with proper reason. Must contain only alphanumeric characters.
 * `[options=CallOptions.builder().build()]`: [*CallOptions*](./CallOptions) - Call options used to configure outgoing call.
 
 ### Returns
@@ -168,11 +182,11 @@ let call = infobipRTC.callPhoneNumber('41793026727', CallPhoneNumberOptions.buil
 ## `callSIP(destination, [options])`
 
 ### Description
-Makes an outgoing call to a SIP server. Pre-requisite is setting up your SIP host on our platform (contact your account manager for this). After setup is completed, you can use this method.  
+Makes an outgoing call to a SIP server. Pre-requisite is setting up your SIP host on our platform (contact your account manager for this). After setup is completed, you can use this method.
 
 ### Arguments
 
-* `destination`: *string* - Destination to call (will be in Request-URI of SIP call).  
+* `destination`: *string* - Destination to call (will be in Request-URI of SIP call).
 * `[options=CallOptions.builder().build()]`: [*CallOptions*](./CallOptions) - Call options used to configure outgoing call.
 
 ### Returns
@@ -190,13 +204,13 @@ let call = infobipRTC.callSIP('Alice');
 ## `callDynamicDestination([options])`
 
 ### Description
-Makes an outgoing call to destination specified by client-defined API. Pre-requisite is setting up your API URL on our platform (contact your account manager for this). After setup is completed, you can use this method. Before actual call is made, we will call your API to resolve destination (and source number to be sent to destination). Also, you can control whether call will be placed to another WebRTC user or to actual phone number.  
-  
+Makes an outgoing call to destination specified by client-defined API. Pre-requisite is setting up your API URL on our platform (contact your account manager for this). After setup is completed, you can use this method. Before actual call is made, we will call your API to resolve destination (and source number to be sent to destination). Also, you can control whether call will be placed to another WebRTC user or to actual phone number.
+
 Request that is being sent to your API will have JSON body with three fields, `source` - original identity of user that is making call, `hasVideo` - whether call contains video and `customData` - JSON serialized object that is set in optional parameter in this function. Also, `Authorization` header will be sent, if Basic auth is configured with your account manager.  
-Request example:  
+Request example:
 ```
 POST example.com/webrtc HTTP/1.1
-Authorization:  Basic QWxpY2U6QWxpY2U=
+Authorization: Basic QWxpY2U6QWxpY2U=
 
 {
   "source": "Alice",
@@ -205,12 +219,12 @@ Authorization:  Basic QWxpY2U6QWxpY2U=
   }
 }
 ```
-  
+
 In response, we expect `Content-Type` header to be present with `application/json` value, and JSON body with `action`, `source` and `destination` fields present as `string`s.  
 `action` should contain one of two values; `call` meaning we should place call to another WebRTC user, `call_phone_number` meaning we should place call to actual phone number.  
 `source` should contain value that we will display as caller when placing a call.
 `destination` should contain actual destination where you want call to be placed.  
-Response example:  
+Response example:
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=utf-8
@@ -417,4 +431,31 @@ none
 
 ```
 infobipRTC.unsetVideoInputDevice('videoDeviceId');
+```
+\
+\
+<a name="joinConference"></a>
+## `joinConference(conferenceId: string, options?: ConferenceOptions))`
+
+### Description
+
+Joins a conference call, where user might be alone or with other participants that are in the same conference room. 
+The conference call will start as soon as at least one participant joins.
+
+### Arguments
+* `conferenceId`: *string* - a unique identifier for every conference room on Infobip RTC platform. Must contain only alphanumeric characters.
+* `options`: [*ConferenceOptions*](./ConferenceOptions) - Conference options used to configure the conference.
+
+### Returns
+
+[`Conference`](./Conference) - Instance of `Conference`, which can be used to configure conference events, track the status of your conference call, and do some actions (mute, share the screen, start sending video...).
+
+### Examples
+
+* Example of joining the conference:
+
+```
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+let conference = infobipRTC.joinConference('conference-demo', ConferenceOptions.builder().audio(true).video(true).build());
 ```
