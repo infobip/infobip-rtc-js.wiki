@@ -1,7 +1,7 @@
 * [`id()`](#id)
 * [`correlationId()`](#correlationId)
 * [`hangup()`](#hangup)
-* [`on(event: string, eventHandler: any)`](#on)
+* [`on(event: string, eventHandler: any)`](#on-call)
 * [`mute(shouldMute: boolean)`](#mute)
 * [`screenShare(screenShare: boolean)`](#shareScreen)
 * [`hasScreenShare(): boolean`](#hasScreenShare)
@@ -91,7 +91,7 @@ call.on('established', function() {
 Here you can see how to configure event handler for call events.
 
 ### Arguments
-* `eventName`: *string* - Name of call event. Allowed values are: `established`, `hangup`, `updated`, `error`, `ringing`, `early-media`. `ringing` and `early-media` are for `OutgoingCall` only.
+* `eventName`: *string* - Name of call event. Allowed values are: `established`, `hangup`, `updated`, `error`, `ringing`, `early-media`, `network-quality-changed` and `remote-network-quality-changed`. `ringing` and `early-media` are for `OutgoingCall` only.
 `early-media` is used for phone number calls only. It is emitted when other side is sending ringback tone.
 * `eventHandler`: *any* - Function that will be called when event occurs. Exactly one parameter, `event`,  is passed to function, when event occurs.
   For every event, there is set of fields that parameter will contain.
@@ -101,6 +101,8 @@ Here you can see how to configure event handler for call events.
   * `error` - One of the ErrorCode, enum that helps you identify which error occurred.
   * `ringing` - Contains no fields.
   * `early-media` - Contains localStream and remoteStream fields (media streams of both parties of the call).
+  * `network-quality-changed` - Contains a [`NetworkQuality`](./NetworkQuality) enum value which corresponds to the local network quality
+  * `remote-network-quality-changed` - Contains a [`NetworkQuality`](./NetworkQuality) enum value which corresponds to the remote network quality
 
 ### Returns
 none
