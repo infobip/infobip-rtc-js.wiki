@@ -3,6 +3,7 @@
 - [First-time setup](Setup)
 - [Getting SDK](Getting-SDK)
 - [Authentication](Authentication)
+- [Events](Events)
 
 ## Reference documentation
 - [InfobipRTC](InfobipRTC)

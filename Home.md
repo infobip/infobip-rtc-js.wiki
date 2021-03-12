@@ -5,7 +5,7 @@ We have prepared few tutorials for you to get you started:
 - [First-time setup](Setup)
 - [Getting SDK](Getting-SDK)
 - [Authentication](Authentication)
-- [Network quality events](NetworkQualityEvents)
+- [Events](Events)
 
 There is also one-stop [Quick Start Guide](https://github.com/infobip/infobip-rtc-js) that will give you everything you need to start building awesome RTC-enabled apps.
 
