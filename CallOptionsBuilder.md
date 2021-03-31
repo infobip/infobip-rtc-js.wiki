@@ -107,7 +107,7 @@ callOptionsBuilder.setCustomData({city: "New York"});
 ## `build()`
 
 ### Description
-Builds new instance of `CallOptions`.
+Builds a new instance of `CallOptions`.
 
 ### Arguments
 none

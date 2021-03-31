@@ -7,7 +7,7 @@
 ## `static builder()`
 
 ### Description
-Creates builder instance used to build new instance of `RecordingOptions`.
+Creates builder instance used to build a new instance of `RecordingOptions`.
 
 ### Arguments
 none

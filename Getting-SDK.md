@@ -6,7 +6,7 @@ If you want to add it as an NPM dependency, run the following:
 npm install infobip-rtc --save
 ```
 
-And then you use it in your project like this:
+After which you would use it in your project like this:
 
 ```
 let InfobipRTC = require('infobip-rtc');

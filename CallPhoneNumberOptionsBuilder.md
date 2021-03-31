@@ -65,7 +65,7 @@ callPhoneNumberOptionsBuilder.setRecording(RecordingOptions.builder().setAudio(t
 ## `build()`
 
 ### Description
-Builds new instance of `CallPhoneNumberOptions`.
+Builds a new instance of `CallPhoneNumberOptions`.
 
 ### Arguments
 none

@@ -1,5 +1,3 @@
-# `extends` [`Call`](./Call)
-
 * [`id`](#id)
 * [`name`](#name)
 * [`description`](#description)
@@ -12,7 +10,7 @@ Status ID, every status has it's unique identifier.
 \
 <a name="name"></a>
 ## `name`: *string*
-Status name. Name conforms programming languages's enum notation.
+Status name. Name conforms to the programming language's enum notation.
 \
 \
 <a name="description"></a>

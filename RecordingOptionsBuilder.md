@@ -45,7 +45,7 @@ recordingOptionsBuilder.setAudio(false);
 ## `build()`
 
 ### Description
-Builds new instance of `RecordingOptions`.
+Builds a new instance of `RecordingOptions`.
 
 ### Arguments
 none

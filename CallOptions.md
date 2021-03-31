@@ -10,7 +10,7 @@
 ## `static builder()`
 
 ### Description
-Creates builder instance used to build new instance of `CallOptions`.
+Creates builder instance used to build a new instance of `CallOptions`.
 
 ### Arguments
 none

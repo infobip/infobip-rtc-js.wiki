@@ -6,7 +6,7 @@
 ## `static builder()`
 
 ### Description
-Creates builder instance used to build new instance of `VideoOptions`.
+Creates builder instance used to build a new instance of `VideoOptions`.
 
 ### Arguments
 none

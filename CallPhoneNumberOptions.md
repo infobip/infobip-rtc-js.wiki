@@ -8,7 +8,7 @@
 ## `static builder()`
 
 ### Description
-Creates builder instance used to build new instance of `CallPhoneNumberOptions`.
+Creates builder instance used to build a new instance of `CallPhoneNumberOptions`.
 
 ### Arguments
 none

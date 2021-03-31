@@ -25,7 +25,7 @@ videoOptionsBuilder.setCameraOrientation(CameraOrientation.BACK);
 ## `build()`
 
 ### Description
-Builds new instance of `VideoOptions`.
+Builds a new instance of `VideoOptions`.
 
 ### Arguments
 none

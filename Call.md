@@ -66,7 +66,7 @@ console.log('Correlation ID: ' + call.correlationId());
 ## `hangup()`
 
 ### Description
-Hangs up call, which ends up in both parties receiving `hangup` event, after hangup is processed by Infobip WebRTC platform.
+Hangs up call, which ends up in both parties receiving `hangup` event, after the hangup is processed by Infobip WebRTC platform.
 
 ### Arguments
 none
@@ -133,7 +133,7 @@ For example, when someone toggles video or toggles sharing the screen:
 * In a video call, in case of starting to share the screen, the local participant should display the localStream received in this event, while remote participant should not adjust anything, as it was already displaying remoteStream. 
 
 ### Arguments
-* `eventName`: *string* - This parametar is always name of this call event, "updated".
+* `eventName`: *string* - This parameter is always the name of this call event, "updated".
 * `eventHandler`: *any* - Function that will be called when event occurs. Its parameter contains localStream and remoteStream fields (media streams of both parties of the call).
 
 ### Returns

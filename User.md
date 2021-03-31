@@ -7,11 +7,11 @@
 ## `constructor(identity, displayName)`
 
 ### Description
-Creates new instance using given parameters.
+Creates a new instance using given parameters.
 
 ### Arguments
 * `identity`: *string* - Representing identity of the registered User.
-* `displayName`: *string* - Representing what should be displayed on device at call receiving end.
+* `displayName`: *string* - Representing what should be displayed on the device at call receiving end.
 
 ### Returns
 [`User`](./User) - Created instance.

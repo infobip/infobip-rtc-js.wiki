@@ -25,14 +25,14 @@ Creating peer connection with remote user.
 ### `RINGING`
 
 #### Description
-Call is ringing on remote device.
+Call is ringing on a remote device.
 \
 \
 <a name="connecting"></a>
 ### `CONNECTING`
 
 #### Description
-Call is accepted by remote peer and is connecting.
+Call is accepted by the remote peer and is connecting.
 \
 \
 <a name="established"></a>
