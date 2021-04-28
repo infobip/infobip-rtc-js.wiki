@@ -3,8 +3,8 @@
 * [`on(eventName: string, eventHandler: any)`](#on-conference)
 * [`mute(shouldMute: boolean)`](#mute)
 * [`muted()`](#muted)
-* [`localVideo(localVideo: boolean): Promise<void>`](#localVideo)
-* [`hasLocalVideo(): boolean`](#hasLocalVideo)
+* [`cameraVideo(cameraVideo: boolean): Promise<void>`](#cameraVideo)
+* [`hasCameraVideo(): boolean`](#hasCameraVideo)
 * [`screenShare(screenShare: boolean): Promise<void>`](#screenShare)
 * [`hasScreenShare(): boolean`](#hasScreenShare)
 \
@@ -72,16 +72,22 @@ Here you can see how to configure event handler for conference events.
         + ```event = {identity:'Bob'}```
     * `user-unmuted` - Fires when another user unmuted himself. It contains user identity:
         + ```event = {identity:'Bob'}```
-    * `local-video-added` - Fires when user turns on video. Other conference participants receive `user-video-added` event in that case. It contains `stream` field with local video media stream:
+    * `local-camera-video-added` - Fires when user turns on camera video. Other conference participants receive `user-camera-video-added` event in that case. It contains `stream` field with local video media stream:
         + ```event = {stream: streamObject}```
-    * `local-video-updated` - Fires when user changes the camera or starts sharing the screen. It contains `stream` field with local video media stream:
-        + ```event = {stream: streamObject}```
-    * `local-video-removed` - Fires when user turns off video. Other conference participants receive `user-video-removed` events in that case. It contains no fields:
+    * `local-camera-video-removed` - Fires when user turns off camera video. Other conference participants receive `user-camera-video-removed` event in that case. It contains no fields:
         + ```event = {}```
-    * `user-video-added` - Fires when another user turns on video. It contains user identity and the `stream` with remote video media stream:
-        + ```event = {identity:'Bob', stream: streamObject}```
-    * `user-video-removed` - Fires when another user turns off video. It contains user identity:
-        + ```event = {identity:'Bob'}```
+    * `local-screenshare-added` - Fires when user starts sharing screen. Other conference participants receive `user-screenshare-added` event in that case. It contains `stream` field with local video media stream:
+        + ```event = {stream: streamObject}```
+    * `local-screenshare-removed` - Fires when user stops sharing screen. Other conference participants receive `user-screenshare-removed` event in that case. It contains no fields:
+        + ```event = {}```
+    * `user-camera-video-added` - Fires when another user turns on camera video. It contains user info and the `stream` with remote video media stream:
+        + ```event = {user: {identity: 'Bob', displayName: 'Uncle Bob', muted: false}, stream: streamObject}```
+    * `user-camera-video-removed` - Fires when another user turns off camera video. It contains user info:
+        + ```event = {user: {identity: 'Bob', displayName: 'Uncle Bob', muted: false}}```
+    * `user-screenshare-added` - Fires when another user starts sharing screen. It contains user identity and the `stream` with remote video media stream:
+        + ```event = {user: {identity: 'Bob', displayName: 'Uncle Bob', muted: false}, stream: streamObject}```
+    * `user-screenshare-removed` - Fires when another user stops sharing screen. It contains user identity:
+        + ```event = {user: {identity: 'Bob', displayName: 'Uncle Bob', muted: false}}```
 
 
 ### Returns
@@ -117,13 +123,10 @@ conference.on('user-muted', function(event) {
 conference.on('user-unmuted', function(event) {
   console.log(event.identity + ' user unmuted himself.');
 });
-conference.on('local-video-added', function (event) {
+conference.on('local-camera-video-added', function (event) {
   $('#localVideo').srcObject = event.stream;
 });
-conference.on('local-video-updated', function (event) {
-  $('#localVideo').srcObject = event.stream;
-}); 
-conference.on('local-video-removed', function (event) {
+conference.on('local-camera-video-removed', function (event) {
   $('#localVideo').srcObject = null;
 });
 ```
@@ -131,11 +134,11 @@ conference.on('local-video-removed', function (event) {
 The next two events are fired when another user adds or removes the video.
 You should implement these event handlers in order to add and/or remove an HTML video element with a media stream.
 ```
-conference.on('user-video-added', function (event) { 
+conference.on('user-camera-video-added', function (event) { 
   // add a new HTML video element with id remoteVideo-event.identity
   $('#remoteVideo-' + event.identity).srcObject = event.stream;
 });
-conference.on('user-video-removed', function (event) {
+conference.on('user-camera-video-removed', function (event) {
   // remove the HTML video element with id remoteVideo-event.identity
 });
 ```
@@ -189,14 +192,14 @@ conference.on('joined', function(event) {
 ```
 \
 \
-<a name="localVideo"></a>
-## `localVideo(localVideo: boolean): Promise<void>`
+<a name="cameraVideo"></a>
+## `cameraVideo(cameraVideo: boolean): Promise<void>`
 
 ### Description
 Toggles the video option.
 
 ### Arguments
-* `localVideo`: *boolean* - Whether video should be shown or not.
+* `cameraVideo`: *boolean* - Whether video should be shown or not.
 
 ### Returns
 [`Promise<void>`] - Promise that resolves to void.
@@ -204,16 +207,16 @@ Toggles the video option.
 ### Example
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let conference = infobipRTC.joinConference('conference-demo', ConferenceOptions.builder().audio(true).video(false).build());
+let conference = infobipRTC.joinConference('conference-demo', ConferenceOptions.builder().setAudio(true).build());
 
 conference.on('joined', function(event) {
-  conference.localVideo(true).then(() => resolve()).catch(() => reject());
+  conference.cameraVideo(true).then(() => resolve()).catch(() => reject());
 });
 ```
 \
 \
-<a name="hasLocalVideo"></a>
-## `hasLocalVideo()`
+<a name="hasCameraVideo"></a>
+## `hasCameraVideo()`
 
 ### Description
 Returns information whether the user turned on his video.
@@ -227,12 +230,12 @@ none
 ### Example
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let conference = infobipRTC.joinConference('conference-demo', ConferenceOptions.builder().audio(true).video(false).build());
+let conference = infobipRTC.joinConference('conference-demo', ConferenceOptions.builder().setAudio(true).build());
 
 conference.on('joined', function(event) {
-  conference.localVideo(true).then(() => resolve()).catch(() => reject());
-  let hasLocalVideo = conference.hasLocalVideo() ? "on" : "off";
-  console.log('Video is turned ' + hasLocalVideo);
+  conference.cameraVideo(true).then(() => resolve()).catch(() => reject());
+  let hasCameraVideo = conference.hasCameraVideo() ? "on" : "off";
+  console.log('Video is turned ' + hasCameraVideo);
 });
 ```
 \
