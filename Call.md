@@ -20,6 +20,8 @@
 * [`getRecordingOptions(): RecordingOptions`](#getRecordingOptions)
 * [`setAudioInputDevice(deviceId: string)`](#setAudioInputDevice)
 * [`setVideoInputDevice(deviceId: string)`](#setVideoInputDevice)
+* [`cameraOrientation(): CameraOrientation`](#cameraOrientation)
+* [`setCameraOrientation(cameraOrientation: CameraOrientation)`](#setCameraOrientation)
 \
 \
 <a name="id"></a>
@@ -555,5 +557,47 @@ none
 let call = infobipRTC.call('alice', CallOptions.Builder.setVideo(true).build());
 call.on('established', _ => {
     call.setVideoInputDevice('videoDeviceId');
+});
+```
+\
+\
+<a name="cameraOrientation"></a>
+## `cameraOrientation()`
+
+### Description
+Get current camera orientation. 
+
+### Arguments
+none
+
+### Returns
+[`CameraOrientation`](./CameraOrientation) - Camera Orientation
+
+### Example
+```
+let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
+let callOptions = CallOptions.builder().setVideo(true).setVideoOptions(videoOptions).build();
+let call = infobipRTC.call('alice', callOptions);
+console.log('Camera orientation is: %s', call.cameraOrientation());
+```
+\
+\
+<a name="setCameraOrientation"></a>
+## `setCameraOrientation(cameraOrientation)`
+
+### Description
+Change local camera video orientation.
+
+### Arguments
+[`CameraOrientation`](./CameraOrientation) - Camera orientation.
+
+### Returns
+none
+
+### Example
+```
+let call = infobipRTC.call('alice', CallOptions.Builder.setVideo(true).build());
+call.on('established', _ => {
+    call.setCameraOrientation(CameraOrientation.BACK);
 });
 ```
