@@ -26,4 +26,5 @@
 - [Conference](Conference)
 - [ConferenceOptions](ConferenceOptions)
 - [ConferenceOptionsBuilder](ConferenceOptionsBuilder)
+- [ConferenceUser](ConferenceUser)
 - [NetworkQuality](NetworkQuality)

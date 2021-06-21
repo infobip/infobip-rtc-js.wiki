@@ -59,23 +59,23 @@ Here you can see how to configure event handler for conference events.
 * `eventName`: *string* - Name of call event.
 * `eventHandler`: *any* - Function that will be called when an event occurs. Exactly one parameter `event` with a predefined set of fields is passed to function as parameter.
     * `joined` - Fires when user joins the conference room. Other conference participants receive `user-joined` events in that case. It contains `stream` with audio media stream and `users` list with already joined users in the conference room:
-        + ```event = {stream: streamObject, users: [{identity: 'Bob'}]}```
+        + event = {stream: streamObject, users: [[ConferenceUser](./ConferenceUser)]}
     * `left` - Fires when user leaves the conference room. Other conference participants receive `user-left` events in that case. It contains no fields:
-        + ```event = {}```
+        + event = {}
     * `error` - Fires whenever any error occurs. It contains no fields:
-        + ```event = {}```
+        + event = {}
     * `user-joined` - Fires when another user joins the conference room. It contains `user: ConferenceUser` field:
-        + event = {user: [ConferenceUser](.ConferenceUser)}
+        + event = {user: [ConferenceUser](./ConferenceUser)}
     * `user-left` - Fires when another user leaves the conference room. It contains `user: ConferenceUser` field:
-        + event = {user: [ConferenceUser](.ConferenceUser)}
+        + event = {user: [ConferenceUser](./ConferenceUser)}
     * `user-muted` - Fires when another user muted himself. It contains `user: ConferenceUser` field:
-        + event = {user: [ConferenceUser](.ConferenceUser)}
+        + event = {user: [ConferenceUser](./ConferenceUser)}
     * `user-unmuted` - Fires when another user unmuted himself. It contains `user: ConferenceUser` field:
-        + event = {user: [ConferenceUser](.ConferenceUser)}
+        + event = {user: [ConferenceUser](./ConferenceUser)}
     * `user-talking` - Fires when another user starts talking. It contains `user: ConferenceUser` field:
-        + event = {user: [ConferenceUser](.ConferenceUser)}
+        + event = {user: [ConferenceUser](./ConferenceUser)}
     * `user-stopped-talking` - Fires when another user stops talking. It contains `user: ConferenceUser` field:
-        + event = {user: [ConferenceUser](.ConferenceUser)}
+        + event = {user: [ConferenceUser](./ConferenceUser)}
     * `local-camera-video-added` - Fires when user turns on camera video. Other conference participants receive `user-camera-video-added` event in that case. It contains `stream` field with local video media stream:
         + event = {stream: streamObject}
     * `local-camera-video-removed` - Fires when user turns off camera video. Other conference participants receive `user-camera-video-removed` event in that case. It contains no fields:
@@ -85,13 +85,13 @@ Here you can see how to configure event handler for conference events.
     * `local-screenshare-removed` - Fires when user stops sharing screen. Other conference participants receive `user-screenshare-removed` event in that case. It contains no fields:
         + event = {}
     * `user-camera-video-added` - Fires when another user turns on camera video. It contains user info and the `stream` with remote video media stream:
-        + event = {user: [ConferenceUser](.ConferenceUser), stream: streamObject}
+        + event = {user: [ConferenceUser](./ConferenceUser), stream: streamObject}
     * `user-camera-video-removed` - Fires when another user turns off camera video. It contains user info:
-        + event = {user: [ConferenceUser](.ConferenceUser)}
+        + event = {user: [ConferenceUser](./ConferenceUser)}
     * `user-screenshare-added` - Fires when another user starts sharing screen. It contains user info and the `stream` with remote video media stream:
-        + event = {user: [ConferenceUser](.ConferenceUser), stream: streamObject}
+        + event = {user: [ConferenceUser](./ConferenceUser), stream: streamObject}
     * `user-screenshare-removed` - Fires when another user stops sharing screen. It contains user field:
-        + event = {user: [ConferenceUser](.ConferenceUser)}
+        + event = {user: [ConferenceUser](./ConferenceUser)}
 
 
 ### Returns
