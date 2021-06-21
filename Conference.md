@@ -64,37 +64,41 @@ Here you can see how to configure event handler for conference events.
         + ```event = {}```
     * `error` - Fires whenever any error occurs. It contains no fields:
         + ```event = {}```
-    * `user-joined` - Fires when another user joins the conference room. It contains `user` field with identity:
-        + ``` event = {user: [{identity: 'Bob'}]}```
-    * `user-left` - Fires when another user leaves the conference room. It contains user identity:
-        + ```event = {identity:'Bob'}```
-    * `user-muted` - Fires when another user muted himself. It contains user identity:
-        + ```event = {identity:'Bob'}```
-    * `user-unmuted` - Fires when another user unmuted himself. It contains user identity:
-        + ```event = {identity:'Bob'}```
+    * `user-joined` - Fires when another user joins the conference room. It contains `user: ConferenceUser` field:
+        + event = {user: [ConferenceUser](.ConferenceUser)}
+    * `user-left` - Fires when another user leaves the conference room. It contains `user: ConferenceUser` field:
+        + event = {user: [ConferenceUser](.ConferenceUser)}
+    * `user-muted` - Fires when another user muted himself. It contains `user: ConferenceUser` field:
+        + event = {user: [ConferenceUser](.ConferenceUser)}
+    * `user-unmuted` - Fires when another user unmuted himself. It contains `user: ConferenceUser` field:
+        + event = {user: [ConferenceUser](.ConferenceUser)}
+    * `user-talking` - Fires when another user starts talking. It contains `user: ConferenceUser` field:
+        + event = {user: [ConferenceUser](.ConferenceUser)}
+    * `user-stopped-talking` - Fires when another user stops talking. It contains `user: ConferenceUser` field:
+        + event = {user: [ConferenceUser](.ConferenceUser)}
     * `local-camera-video-added` - Fires when user turns on camera video. Other conference participants receive `user-camera-video-added` event in that case. It contains `stream` field with local video media stream:
-        + ```event = {stream: streamObject}```
+        + event = {stream: streamObject}
     * `local-camera-video-removed` - Fires when user turns off camera video. Other conference participants receive `user-camera-video-removed` event in that case. It contains no fields:
-        + ```event = {}```
+        + event = {}
     * `local-screenshare-added` - Fires when user starts sharing screen. Other conference participants receive `user-screenshare-added` event in that case. It contains `stream` field with local video media stream:
-        + ```event = {stream: streamObject}```
+        + event = {stream: streamObject}
     * `local-screenshare-removed` - Fires when user stops sharing screen. Other conference participants receive `user-screenshare-removed` event in that case. It contains no fields:
-        + ```event = {}```
+        + event = {}
     * `user-camera-video-added` - Fires when another user turns on camera video. It contains user info and the `stream` with remote video media stream:
-        + ```event = {user: {identity: 'Bob', displayName: 'Uncle Bob', muted: false}, stream: streamObject}```
+        + event = {user: [ConferenceUser](.ConferenceUser), stream: streamObject}
     * `user-camera-video-removed` - Fires when another user turns off camera video. It contains user info:
-        + ```event = {user: {identity: 'Bob', displayName: 'Uncle Bob', muted: false}}```
-    * `user-screenshare-added` - Fires when another user starts sharing screen. It contains user identity and the `stream` with remote video media stream:
-        + ```event = {user: {identity: 'Bob', displayName: 'Uncle Bob', muted: false}, stream: streamObject}```
-    * `user-screenshare-removed` - Fires when another user stops sharing screen. It contains user identity:
-        + ```event = {user: {identity: 'Bob', displayName: 'Uncle Bob', muted: false}}```
+        + event = {user: [ConferenceUser](.ConferenceUser)}
+    * `user-screenshare-added` - Fires when another user starts sharing screen. It contains user info and the `stream` with remote video media stream:
+        + event = {user: [ConferenceUser](.ConferenceUser), stream: streamObject}
+    * `user-screenshare-removed` - Fires when another user stops sharing screen. It contains user field:
+        + event = {user: [ConferenceUser](.ConferenceUser)}
 
 
 ### Returns
 none
 
 ### Example
-Let's assume that we do have an audio HTML element with an id `conferenceAudio` and a video HTML element with an id `localVideo`.
+Let's assume that we do have an audio HTML element with an id `conferenceAudio` and video HTML elements with ids `localVideo` and `localScreenShare`.
 
 ```
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
@@ -129,9 +133,15 @@ conference.on('local-camera-video-added', function (event) {
 conference.on('local-camera-video-removed', function (event) {
   $('#localVideo').srcObject = null;
 });
+conference.on('local-screenshare-added', function (event) {
+  $('#localScreenShare').srcObject = event.stream;
+});
+conference.on('local-screenshare-removed', function (event) {
+  $('#localScreenShare').srcObject = null;
+});
 ```
 
-The next two events are fired when another user adds or removes the video.
+The next four events are fired when another user adds or removes the video or starts or stops sharing screen.
 You should implement these event handlers in order to add and/or remove an HTML video element with a media stream.
 ```
 conference.on('user-camera-video-added', function (event) { 
@@ -140,6 +150,13 @@ conference.on('user-camera-video-added', function (event) {
 });
 conference.on('user-camera-video-removed', function (event) {
   // remove the HTML video element with id remoteVideo-event.identity
+});
+conference.on('user-screenshare-added', function (event) { 
+  // add a new HTML video element with id remoteScreenShare-event.identity
+  $('#remoteScreenShare-' + event.identity).srcObject = event.stream;
+});
+conference.on('user-screenshare-removed', function (event) {
+  // remove the HTML video element with id remoteScreenShare-event.identity
 });
 ```
 \
