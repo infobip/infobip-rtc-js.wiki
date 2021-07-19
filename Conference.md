@@ -7,6 +7,8 @@
 * [`hasCameraVideo(): boolean`](#hasCameraVideo)
 * [`screenShare(screenShare: boolean): Promise<void>`](#screenShare)
 * [`hasScreenShare(): boolean`](#hasScreenShare)
+* [`setAudioInputDevice(deviceId: string)`](#setAudioInputDevice)
+* [`setVideoInputDevice(deviceId: string)`](#setVideoInputDevice)
 \
 \
 <a name="id"></a>
@@ -77,6 +79,8 @@ Here you can see how to configure event handler for conference events.
     * `user-stopped-talking` - Fires when another user stops talking. It contains `user: ConferenceUser` field:
         + event = {user: [ConferenceUser](./ConferenceUser)}
     * `local-camera-video-added` - Fires when user turns on camera video. Other conference participants receive `user-camera-video-added` event in that case. It contains `stream` field with local video media stream:
+        + event = {stream: streamObject}
+    * `local-camera-video-updated` - Fires when user changes video input device. It contains `stream` field with local video media stream:
         + event = {stream: streamObject}
     * `local-camera-video-removed` - Fires when user turns off camera video. Other conference participants receive `user-camera-video-removed` event in that case. It contains no fields:
         + event = {}
@@ -301,5 +305,49 @@ conference.on('joined', function(event) {
   conference.screenShare(true).then(() => resolve()).catch(() => reject());;
   let hasScreenShare = conference.hasScreenShare() ? "shared." : "not shared.";
   console.log('Screen is ' + hasScreenShare);
+});
+```
+\
+\
+<a name="setAudioInputDevice"></a>
+## `setAudioInputDevice(deviceId: string)`
+
+### Description
+Sets audio input device with given id to be used during the conference.
+
+### Arguments
+* deviceId: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Audio input device identifier
+
+### Returns
+none
+
+### Examples
+
+```
+let conference = infobipRTC.joinConference('conference-demo', ConferenceOptions.builder().audio(true).video(false).build());
+conference.on('joined', _ => {
+    conference.setAudioInputDevice('audioDeviceId');
+});
+```
+\
+\
+<a name="setVideoInputDevice"></a>
+## `setVideoInputDevice(deviceId: string)`
+
+### Description
+Sets video input device with given id to be used during the conference.
+
+### Arguments
+* deviceId: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Video input device identifier
+
+### Returns
+none
+
+### Examples
+
+```
+let conference = infobipRTC.joinConference('conference-demo', ConferenceOptions.builder().audio(true).video(true).build());
+conference.on('joined', _ => {
+    conference.setVideoInputDevice('videoDeviceId');
 });
 ```
