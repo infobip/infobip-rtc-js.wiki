@@ -1,40 +1,50 @@
-* [`static builder()`](#builder)
-* [`cameraOrientation()`](#cameraOrientation)
+* [`static builder(): VideoOptionsBuilder`](#builder)
+* [`cameraOrientation(): CameraOrientation`](#cameraOrientation)
 \
 \
 <a name="builder"></a>
+
 ## `static builder()`
 
 ### Description
-Creates builder instance used to build a new instance of `VideoOptions`.
+
+Creates a builder instance used to build a new instance of `VideoOptions`.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-[`VideoOptionsBuilder`](./VideoOptionsBuilder) - instance of builder.
+
+* [`VideoOptionsBuilder`](./VideoOptionsBuilder) - Instance of the builder.
 
 ### Example
-```
+
+```javascript
 let videoOptionsBuilder = VideoOptions.builder();
 let videoOptions = videoOptionsBuilder.build();
 ```
 \
 \
 <a name="cameraOrientation"></a>
+
 ## `cameraOrientation()`
 
 ### Description
-Getter for `cameraOrientation` field. 
+
+Getter for the `cameraOrientation` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-[`CameraOrientation`](./CameraOrientation) - Camera Orientation
+
+* [`CameraOrientation`](./CameraOrientation) - Value of the `cameraOrientation` field representing camera facing mode.
 
 ### Example
-```
+
+```javascript
 let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
-console.log('Call with rear facing camera: %s', videoOptions.cameraOrientation);
+console.log(`Call with rear facing camera: ${videoOptions.cameraOrientation}`);
 ```

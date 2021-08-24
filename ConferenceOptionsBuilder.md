@@ -1,60 +1,76 @@
-* [`setAudio(_audio: boolean)`](#setAudio)
-* [`setVideo(_video: boolean)`](#setVideo)
+* [`setAudio(_audio: boolean): ConferenceOptionsBuilder`](#setAudio)
+* [`setVideo(_video: boolean): ConferenceOptionsBuilder`](#setVideo)
 * [`build()`](#build)
 \
 \
 <a name="setAudio"></a>
+
 ## `setAudio(audio)`
 
 ### Description
-Setter for `audio` field.
+
+Setter for the `audio` field.
 
 ### Arguments
-`audio`: *boolean* - `true` if the user's microphone should be enabled at the start of the conference, `false` if it should be muted. Default value is `true`. Note, access to the microphone will still be requested even if audio is `false`.
+
+* `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if the local audio should be enabled. Enabled by default. Note, access to the microphone
+  will still be requested even if audio is `false`.
 
 ### Returns
-[`ConferenceOptionsBuilder`](./ConferenceOptionsBuilder) - instance of builder.
+
+* [`ConferenceOptionsBuilder`](./ConferenceOptionsBuilder) - Instance of the builder.
 
 ### Example
-```
+
+```javascript
 let conferenceOptionsBuilder = ConferenceOptions.builder();
 conferenceOptionsBuilder.setAudio(false);
 ```
 \
 \
 <a name="setVideo"></a>
+
 ## `setVideo(video)`
 
 ### Description
-Setter for `video` field.
+
+Setter for the `video` field.
 
 ### Arguments
-`video`: *boolean* - `true` if the user's camera should be turned on at the start of the conference, `false` if it should not be turned on. The default value is `false`.
+
+* `video`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if the video should be enabled. Disabled by default.
 
 ### Returns
-[`ConferenceOptionsBuilder`](./ConferenceOptionsBuilder) - instance of builder.
+
+* [`ConferenceOptionsBuilder`](./ConferenceOptionsBuilder) - Instance of the builder.
 
 ### Example
-```
+
+```javascript
 let conferenceOptionsBuilder = ConferenceOptions.builder();
 conferenceOptionsBuilder.setVideo(false);
 ```
 \
 \
 <a name="build"></a>
+
 ## `build()`
 
 ### Description
-Builds a new instance of `ConferenceOptions`.
+
+Builds a new instance of the `ConferenceOptions`.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-[`ConferenceOptions`](./ConferenceOptions) - instance of `ConferenceOptions`.
+
+* [`ConferenceOptions`](./ConferenceOptions) - Instance of the `ConferenceOptions`.
 
 ### Example
-```
+
+```javascript
 let conferenceOptionsBuilder = ConferenceOptions.builder();
 let conferenceOptions = conferenceOptionsBuilder.build();
 ```

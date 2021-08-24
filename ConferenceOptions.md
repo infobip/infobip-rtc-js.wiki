@@ -1,61 +1,75 @@
-* [`static builder()`](#builder)
-* [`audio()`](#audio)
-* [`video()`](#video)
+* [`static builder(): ConferenceOptionsBuilder`](#builder)
+* [`audio(): boolean`](#audio)
+* [`video(): boolean`](#video)
 \
 \
 <a name="builder"></a>
+
 ## `static builder()`
 
 ### Description
-Creates builder instance used to build a new instance of `ConferenceOptions`.
+
+Creates a builder instance used to build a new instance of `ConferenceOptions`.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-[`ConferenceOptionsBuilder`](./ConferenceOptionsBuilder) - instance of builder.
+
+* [`ConferenceOptionsBuilder`](./ConferenceOptionsBuilder) - Instance of the builder.
 
 ### Example
-```
+
+```javascript
 let conferenceOptionsBuilder = ConferenceOptions.builder();
 let conferenceOptions = conferenceOptionsBuilder.build();
 ```
 \
 \
 <a name="audio"></a>
+
 ## `audio()`
 
 ### Description
-Getter for `audio` field. 
+
+Getter for the `audio` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-`boolean` - Value of `audio` field.
+
+* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of the `audio` field.
 
 ### Example
-```
-let conferenceOptions = ConferenceOptions.builder().setAudio(false).build();
-console.log('Conference call when audio is: %s', conferenceOptions.audio());
-```
 
+```javascript
+let conferenceOptions = ConferenceOptions.builder().setAudio(false).build();
+console.log(`Conference call when audio is: ${conferenceOptions.audio()}`);
+```
 \
 \
 <a name="video"></a>
+
 ## `video()`
 
 ### Description
-Getter for `video` field. 
+
+Getter for the `video` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-`boolean` - Value of `video` field.
+
+* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of the `video` field.
 
 ### Example
-```
+
+```javascript
 let conferenceOptions = ConferenceOptions.builder().setAudio(false).setVideo(false).build();
-console.log('Conference call when video is: %s', conferenceOptions.video());
+console.log(`Conference call when video is: ${conferenceOptions.video()}`);
 ```

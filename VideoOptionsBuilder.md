@@ -1,40 +1,51 @@
-* [`setCameraOrientation(_cameraOrientation: CameraOrientation)`](#setCameraOrientation)
+* [`setCameraOrientation(_cameraOrientation: CameraOrientation): VideoOptionsBuilder`](#setCameraOrientation)
 * [`build()`](#build)
 \
 \
 <a name="setCameraOrientation"></a>
+
 ## `setCameraOrientation(cameraOrientation)`
 
 ### Description
-Setter for `cameraOrientation` field. 
+
+Setter for the `cameraOrientation` field.
 
 ### Arguments
-`cameraOrientation`: *CameraOrientation* - set to [`CameraOrientation`](./CameraOrientation).BACK if the rear facing camera is preferred as a video source on a mobile device. If not set, then the default value is [`CameraOrientation`](./CameraOrientation).FRONT which will prefer the front facing camera
+
+* `cameraOrientation`: [`CameraOrientation`](./CameraOrientation) - Optional enum value representing camera facing mode
+  for local video. Default value is [`FRONT`](./CameraOrientation#front).
 
 ### Returns
-[`VideoOptionsBuilder`](./VideoOptionsBuilder) - instance of builder.
+
+* [`VideoOptionsBuilder`](./VideoOptionsBuilder) - Instance of the builder.
 
 ### Example
-```
+
+```javascript
 let videoOptionsBuilder = VideoOptions.builder();
 videoOptionsBuilder.setCameraOrientation(CameraOrientation.BACK);
 ```
 \
 \
 <a name="build"></a>
+
 ## `build()`
 
 ### Description
-Builds a new instance of `VideoOptions`.
+
+Builds a new instance of the `VideoOptions`.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-[`VideoOptions`](./VideoOptions) - instance of `VideoOptions`.
+
+* [`VideoOptions`](./VideoOptions) - Instance of the `VideoOptions`.
 
 ### Example
-```
+
+```javascript
 let videoOptionsBuilder = VideoOptions.builder();
 let videoOptions = videoOptionsBuilder.build();
 ```

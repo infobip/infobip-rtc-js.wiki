@@ -1,44 +1,54 @@
-* [`incomingCall()`](#incomingCall)
-* [`customData()`](#customData)
+* [`incomingCall(): Call`](#incomingCall)
+* [`customData(): any`](#customData)
 \
 \
 <a name="incomingCall"></a>
+
 ## `incomingCall()`
 
 ### Description
-Getter for `incomingCall` field.
+
+Getter for the `incomingCall` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-[`Call`](./Call) - Value of `incomingCall` field that represents received incoming call.
+
+* [`Call`](./Call) - Value of the `incomingCall` field that represents received incoming call.
 
 ### Example
-```
+
+```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-infobipRTC.on('incoming-call', function(incomingCallEvent) {
+infobipRTC.on('incoming-call', function (incomingCallEvent) {
     incomingCallEvent.incomingCall.accept();
 });
 ```
 \
 \
 <a name="customData"></a>
+
 ## `customData()`
 
 ### Description
-Getter for `customData` field.
+
+Getter for the `customData` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-`any` - Value of `customData` field that represents received custom data.
+
+* `any` - Value of the `customData` field that represents received additional information.
 
 ### Example
-```
+
+```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-infobipRTC.on('incoming-call', function(incomingCallEvent) {
-    console.log('Incoming call custom data: ' + JSON.stringify(incomingCallEvent.customData));
+infobipRTC.on('incoming-call', function (incomingCallEvent) {
+    console.log(`Incoming call custom data: ${JSON.stringify(incomingCallEvent.customData)}`);
 });
 ```

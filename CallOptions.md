@@ -1,120 +1,152 @@
-* [`static builder()`](#builder)
-* [`audio()`](#audio)
-* [`video()`](#video)
-* [`recording()`](#recording)
-* [`videoOptions()`](#videoOptions)
-* [`customData()`](#customData)
+* [`static builder(): CallOptionsBuilder`](#builder)
+* [`audio(): boolean`](#audio)
+* [`video(): boolean`](#video)
+* [`recording(): RecordingOptions`](#recording)
+* [`videoOptions(): VideoOptions`](#videoOptions)
+* [`customData(): any`](#customData)
 \
 \
 <a name="builder"></a>
+
 ## `static builder()`
 
 ### Description
-Creates builder instance used to build a new instance of `CallOptions`.
+
+Creates a builder instance used to build a new instance of `CallOptions`.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-[`CallOptionsBuilder`](./CallOptionsBuilder) - instance of builder.
+
+* [`CallOptionsBuilder`](./CallOptionsBuilder) - Instance of the builder.
 
 ### Example
-```
+
+```javascript
 let callOptionsBuilder = CallOptions.builder();
 let callOptions = callOptionsBuilder.build();
 ```
 \
 \
 <a name="audio"></a>
+
 ## `audio()`
 
 ### Description
-Getter for `audio` field. 
+
+Getter for the `audio` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-`boolean` - Value of `audio` field.
+
+* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of the `audio` field indicating whether the call should include local audio.
 
 ### Example
-```
+
+```javascript
 let callOptions = CallOptions.builder().setAudio(false).build();
-console.log('Call with muted audio: %s', callOptions.audio);
+console.log(`Call with muted audio: ${callOptions.audio}`);
 ```
 \
 \
 <a name="video"></a>
+
 ## `video()`
 
 ### Description
-Getter for `video` field. 
+
+Getter for the `video` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-`boolean` - Value of `video` field.
+
+* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of the `video` field indicating whether the call should include local video.
 
 ### Example
-```
+
+```javascript
 let callOptions = CallOptions.builder().setVideo(true).build();
-console.log('Call with video: %s', callOptions.video);
+console.log(`Call with video: ${callOptions.video}`);
 ```
 \
 \
 <a name="recording"></a>
+
 ## `recording()`
 
 ### Description
-Getter for `recording` field. 
+
+Getter for the `recording` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-[`RecordingOptions`](./RecordingOptions) - instance of RecordingOptions object.
+
+* [`RecordingOptions`](./RecordingOptions) - Value of the `RecordingOptions` field indicating what recording
+  configuration should be used for the call.
 
 ### Example
-```
+
+```javascript
 let recordingOptions = RecordingOptions.builder().setAudio(true).setVideo(true).build();
 let callOptions = CallOptions.builder().setVideo(true).setRecording(recordingOptions).build();
 ```
 \
 \
 <a name="videoOptions"></a>
+
 ## `videoOptions()`
 
 ### Description
-Getter for `videoOptions` field. 
+
+Getter for the `videoOptions` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-[`VideoOptions`](./VideoOptions) - instance of VideoOptions object.
+
+* [`VideoOptions`](./VideoOptions) - Value of the `VideoOptions` field indicating what configuration should be used for
+  the local video.
 
 ### Example
-```
+
+```javascript
 let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
 let callOptions = CallOptions.builder().setVideo(true).setVideoOptions(videoOptions).build();
 ```
 \
 \
 <a name="customData"></a>
+
 ## `customData()`
 
 ### Description
-Getter for `customData` field.
+
+Getter for the `customData` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-`any` - Value of `customData` field.
+
+* `any` - Value of the `customData` field containing custom additional information.
 
 ### Example
-```
+
+```javascript
 let callOptions = CallOptions.builder().setCustomData({city: "New York"}).build();
-console.log('Call with customData options: %s', JSON.stringify(callOptions.customData));
+console.log(`Call with customData options: ${JSON.stringify(callOptions.customData())}`);
 ```

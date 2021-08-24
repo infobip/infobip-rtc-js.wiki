@@ -1,60 +1,75 @@
-* [`setVideo(_video: boolean)`](#setVideo)
-* [`setAudio(_audio: boolean)`](#setAudio)
+* [`setVideo(_video: boolean):RecordingOptionsBuilder`](#setVideo)
+* [`setAudio(_audio: boolean):RecordingOptionsBuilder`](#setAudio)
 * [`build()`](#build)
 \
 \
 <a name="setVideo"></a>
+
 ## `setVideo(video)`
 
 ### Description
-Setter for `video` field. 
+
+Setter for the `video` field.
 
 ### Arguments
-`video`: *boolean* - `true` if we should enable video recording for this call. If not set by this method, we consider that video recording is not enabled and is set to `false`.
+
+* `video`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if video should be recorded. `false` by default.
 
 ### Returns
-[`RecordingOptionsBuilder`](./RecordingOptionsBuilder) - instance of builder.
+
+* [`RecordingOptionsBuilder`](./RecordingOptionsBuilder) - Instance of the builder.
 
 ### Example
-```
+
+```javascript
 let recordingOptionsBuilder = RecordingOptions.builder();
 recordingOptionsBuilder.setVideo(true);
 ```
 \
 \
 <a name="setAudio"></a>
+
 ## `setAudio(audio)`
 
 ### Description
-Setter for `audio` field. 
+
+Setter for the `audio` field.
 
 ### Arguments
-`audio`: *boolean* - `true` if we should enable audio recording for this call. If not set by this method, we consider that audio recording is not enabled and is set to `false`.
+
+* `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if audio should be recorded. `false` by default.
 
 ### Returns
-[`RecordingOptionsBuilder`](./RecordingOptionsBuilder) - instance of builder.
+
+* [`RecordingOptionsBuilder`](./RecordingOptionsBuilder) - Instance of the builder.
 
 ### Example
-```
+
+```javascript
 let recordingOptionsBuilder = RecordingOptions.builder();
 recordingOptionsBuilder.setAudio(false);
 ```
 \
 \
 <a name="build"></a>
+
 ## `build()`
 
 ### Description
-Builds a new instance of `RecordingOptions`.
+
+Builds a new instance of the `RecordingOptions`.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-[`RecordingOptions`](./RecordingOptions) - instance of `RecordingOptions`.
+
+* [`RecordingOptions`](./RecordingOptions) - Instance of the `RecordingOptions`.
 
 ### Example
-```
+
+```javascript
 let recordingOptionsBuilder = RecordingOptions.builder();
 let recordingOptions = recordingOptionsBuilder.build();
 ```

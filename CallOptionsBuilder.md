@@ -1,63 +1,79 @@
-* [`setVideo(_video: boolean)`](#setVideo)
-* [`setAudio(_audio: boolean)`](#setAudio)
-* [`setRecording(_recording: RecordingOptions)`](#setRecording)
-* [`setVideoOptions(_videoOptions: VideoOptions)`](#setVideoOptions)
-* [`setCustomData(_customData: any)`](#setCustomData)
+* [`setVideo(_video: boolean): CallOptionsBuilder`](#setVideo)
+* [`setAudio(_audio: boolean): CallOptionsBuilder`](#setAudio)
+* [`setRecording(_recording: RecordingOptions): CallOptionsBuilder`](#setRecording)
+* [`setVideoOptions(_videoOptions: VideoOptions): CallOptionsBuilder`](#setVideoOptions)
+* [`setCustomData(_customData: any): CallOptionsBuilder`](#setCustomData)
 * [`build()`](#build)
 \
 \
 <a name="setVideo"></a>
+
 ## `setVideo(video)`
 
 ### Description
-Setter for `video` field. 
+
+Setter for the `video` field.
 
 ### Arguments
-`video`: *boolean* - `true` if we should enable video for this call. If not set by this method, we consider that video is not enabled.
+
+* `video`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if the video should be enabled. Disabled by default.
 
 ### Returns
-[`CallOptionsBuilder`](./CallOptionsBuilder) - instance of builder.
+
+* [`CallOptionsBuilder`](./CallOptionsBuilder) - Instance of the builder.
 
 ### Example
-```
+
+```javascript
 let callOptionsBuilder = CallOptions.builder();
 callOptionsBuilder.setVideo(true);
 ```
 \
 \
 <a name="setAudio"></a>
+
 ## `setAudio(audio)`
 
 ### Description
-Setter for `audio` field. 
+
+Setter for the `audio` field.
 
 ### Arguments
-`audio`: *boolean* - `true` if the user's microphone should be enabled at the start of the call, `false` if it should be muted. Default value is `true`. Note, access to the microphone will still be requested even if audio is `false`.
+
+* `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if the local audio should be enabled. Enabled by default. Note, access to the microphone
+  will still be requested even if audio is `false`.
 
 ### Returns
-[`CallOptionsBuilder`](./CallOptionsBuilder) - instance of builder.
+
+* [`CallOptionsBuilder`](./CallOptionsBuilder) - Instance of the builder.
 
 ### Example
-```
+
+```javascript
 let callOptionsBuilder = CallOptions.builder();
 callOptionsBuilder.setAudio(false);
 ```
 \
 \
 <a name="setRecording"></a>
+
 ## `setRecording(recording)`
 
 ### Description
-Setter for `recording` field. 
+
+Setter for the `recording` field.
 
 ### Arguments
-`recording`: *RecordingOptions* - an object built with the [`RecordingOptionsBuilder`](./RecordingOptionsBuilder).
+
+* `recording`: [`RecordingOptions`](./RecordingOptions) - Recording configuration that should be used for the call.
 
 ### Returns
-[`CallOptionsBuilder`](./CallOptionsBuilder) - instance of builder.
+
+* [`CallOptionsBuilder`](./CallOptionsBuilder) - Instance of the builder.
 
 ### Example
-```
+
+```javascript
 let recording = RecordingOptions.builder().setAudio(true).build();
 let callOptionsBuilder = CallOptions.builder();
 callOptionsBuilder.setRecording(recording);
@@ -65,19 +81,24 @@ callOptionsBuilder.setRecording(recording);
 \
 \
 <a name="setVideoOptions"></a>
+
 ## `setVideoOptions(videoOptions)`
 
 ### Description
-Setter for `videoOptions` field. 
+
+Setter for the `videoOptions` field.
 
 ### Arguments
-`videoOptions`: *VideoOptions* - an object built with the [`VideoOptionsBuilder`](./VideoOptionsBuilder).
+
+* `videoOptions`: [`VideoOptions`](./VideoOptions) - Configuration used for the local video in the call.
 
 ### Returns
-[`CallOptionsBuilder`](./CallOptionsBuilder) - instance of builder.
+
+* [`CallOptionsBuilder`](./CallOptionsBuilder) - Instance of the builder.
 
 ### Example
-```
+
+```javascript
 let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build()
 let callOptionsBuilder = CallOptions.builder();
 callOptionsBuilder.setVideoOptions(videoOptions);
@@ -85,38 +106,51 @@ callOptionsBuilder.setVideoOptions(videoOptions);
 \
 \
 <a name="setCustomData"></a>
+
 ## `setCustomData(customData)`
 
 ### Description
-Setter for `customdata` field. 
+
+Setter for the `customdata` field.
 
 ### Arguments
-`customData`: *any* - object containing custom data. If not set by this method, we consider that there are no custom data. This object will be forwarded to the other peer in [`IncomingCallEvent`](./IncomingCallEvent). In case of [`callDynamicDestination`](./InfobipRTC#callDynamicDestination) method this is object that we will pass to your HTTP API when dynamically resolving destination.
+
+* `customData`: `any` - Object containing custom additional information. Empty by default. This object will be forwarded
+  to the other peer in the incoming call event. In case of using
+  the [`callDynamicDestination`](./InfobipRTC#callDynamicDestination) method this is the object that will be passed to
+  your HTTP API when dynamically resolving destination.
 
 ### Returns
-[`CallOptionsBuilder`](./CallOptionsBuilder) - instance of builder.
+
+* [`CallOptionsBuilder`](./CallOptionsBuilder) - Instance of the builder.
 
 ### Example
-```
+
+```javascript
 let callOptionsBuilder = CallOptions.builder();
 callOptionsBuilder.setCustomData({city: "New York"});
 ```
 \
 \
 <a name="build"></a>
+
 ## `build()`
 
 ### Description
-Builds a new instance of `CallOptions`.
+
+Builds a new instance of the `CallOptions`.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-[`CallOptions`](./CallOptions) - instance of `CallOptions`.
+
+* [`CallOptions`](./CallOptions) - Instance of the `CallOptions`.
 
 ### Example
-```
+
+```javascript
 let callOptionsBuilder = CallOptions.builder();
 let callOptions = callOptionsBuilder.build();
 ```

@@ -1,4 +1,3 @@
-## `enum CallStatus`
 * [`INITIALIZED`](#initialized)
 * [`CALLING`](#calling)
 * [`RINGING`](#ringing)
@@ -8,42 +7,54 @@
 \
 \
 <a name="initialized"></a>
-### `INITIALIZED`
 
-#### Description
-Call is created
+## `INITIALIZED`
+
+### Description
+
+Call is created.
 \
 \
 <a name="calling"></a>
-### `CALLING`
 
-#### Description
-Creating peer connection with remote user.
+## `CALLING`
+
+### Description
+
+Creating peer connection with the remote user.
 \
 \
 <a name="ringing"></a>
-### `RINGING`
 
-#### Description
+## `RINGING`
+
+### Description
+
 Call is ringing on a remote device.
 \
 \
 <a name="connecting"></a>
-### `CONNECTING`
 
-#### Description
+## `CONNECTING`
+
+### Description
+
 Call is accepted by the remote peer and is connecting.
 \
 \
 <a name="established"></a>
-### `ESTABLISHED`
 
-#### Description
-Call accepted and established.
+## `ESTABLISHED`
+
+### Description
+
+Call is accepted and established.
 \
 \
 <a name="finished"></a>
-### `FINISHED`
 
-#### Description
+## `FINISHED`
+
+### Description
+
 Call ended.

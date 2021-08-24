@@ -1,4 +1,5 @@
 ## Tutorials
+
 - [Prerequisites](Prerequisites)
 - [First-time setup](Setup)
 - [Getting SDK](Getting-SDK)
@@ -6,6 +7,7 @@
 - [Events](Events)
 
 ## Reference documentation
+
 - [InfobipRTC](InfobipRTC)
 - [Call](Call)
 - [IncomingCall](IncomingCall)

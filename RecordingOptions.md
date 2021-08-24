@@ -1,60 +1,75 @@
-* [`static builder()`](#builder)
-* [`audio()`](#audio)
-* [`video()`](#video)
+* [`static builder(): RecordingOptionsBuilder`](#builder)
+* [`audio(): boolean`](#audio)
+* [`video(): boolean`](#video)
 \
 \
 <a name="builder"></a>
+
 ## `static builder()`
 
 ### Description
-Creates builder instance used to build a new instance of `RecordingOptions`.
+
+Creates a builder instance used to build a new instance of `RecordingOptions`.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-[`RecordingOptionsBuilder`](./RecordingOptionsBuilder) - instance of builder.
+
+* [`RecordingOptionsBuilder`](./RecordingOptionsBuilder) - Instance of the builder.
 
 ### Example
-```
+
+```javascript
 let recordingOptionsBuilder = RecordingOptions.builder();
 let recordingOptions = recordingOptionsBuilder.build();
 ```
 \
 \
 <a name="audio"></a>
+
 ## `audio()`
 
 ### Description
-Getter for `audio` field. 
+
+Getter for the `audio` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-`boolean` - Value of `audio` field.
+
+* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of the `audio` field. `true` if audio stream should be recorded, otherwise `false`.
 
 ### Example
-```
+
+```javascript
 let recordingOptions = RecordingOptions.builder().setAudio(true).build();
-console.log('Call with recorded audio: %s', recordingOptions.audio);
+console.log(`Audio stream is being recorded: ${recordingOptions.audio}`);
 ```
 \
 \
 <a name="video"></a>
+
 ## `video()`
 
 ### Description
-Getter for `video` field. 
+
+Getter for the `video` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-`boolean` - Value of `video` field.
+
+* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of the `video` field. `true` if video stream should be recorded, otherwise `false`.
 
 ### Example
-```
+
+```javascript
 let recordingOptions = RecordingOptions.builder().setVideo(true).build();
-console.log('Call with recorded video: %s', recordingOptions.video);
+console.log(`Video stream is being recorded: ${recordingOptions.video}`);
 ```

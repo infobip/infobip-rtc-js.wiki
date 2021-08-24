@@ -1,70 +1,89 @@
 * [`constructor(private _identity: string, private _displayName: string)`](#constructor)
-* [`identity()`](#identity)
-* [`displayName()`](#displayName)
+* [`identity(): string`](#identity)
+* [`displayName(): string`](#displayName)
 \
 \
 <a name="constructor"></a>
+
 ## `constructor(identity, displayName)`
 
 ### Description
+
 Creates a new instance using given parameters.
 
 ### Arguments
-* `identity`: *string* - Representing identity of the registered User.
-* `displayName`: *string* - Representing what should be displayed on the device at call receiving end.
+
+* `identity`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+  Representing identity of the registered User.
+* `displayName`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+  Representing what should be displayed on the device at call receiving end.
 
 ### Returns
-[`User`](./User) - Created instance.
+
+* [`User`](./User) - Created instance.
 
 ### Example
-```
+
+```javascript
 let identity = obtainIdentity();
 let displayName = obtainDisplayName();
 
 let registeredUser = new User(identity, displayName);
-console.log('User with identity: %s and displayName: %s', registeredUser.identity, registeredUser.displayName);
+console.log(`User with identity: ${registeredUser.identity()} and displayName: ${registeredUser.displayName()}`);
 ```
 \
 \
 <a name="identity"></a>
-## `identity()`
+
+## `identity(): string`
 
 ### Description
+
 Getter for `identity` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-`String` - Value of `identity` field.
+
+* [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Value
+  of `identity` field.
 
 ### Example
-```
-String identity = obtainIdentity();
-String displayName = obtainDisplayName();
 
-User registeredUser = new User(identity, displayName);
-console.log('User with identity: %s', registeredUser.identity);
+```javascript
+let identity = obtainIdentity();
+let displayName = obtainDisplayName();
+
+let registeredUser = new User(identity, displayName);
+console.log(`User with identity: ${registeredUser.identity()}`);
 ```
 \
 \
 <a name="displayName"></a>
-## `displayName()`
+
+## `displayName(): string`
 
 ### Description
+
 Getter for `displayName` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-`String` - Value of `displayName` field.
+
+* [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Value
+  of `displayName` field.
 
 ### Example
-```
-String identity = obtainIdentity();
-String displayName = obtainDisplayName();
 
-User registeredUser = new User(identity, displayName);
-console.log('User with displayName: %s', registeredUser.displayName);
+```javascript
+let identity = obtainIdentity();
+let displayName = obtainDisplayName();
+
+let registeredUser = new User(identity, displayName);
+console.log(`User with displayName: ${registeredUser.displayName()}`);
 ```

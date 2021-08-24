@@ -5,76 +5,98 @@
 \
 \
 <a name="identity"></a>
+
 ## `identity`
 
 ### Description
+
 Getter for `identity` field. Represents unique identifier of WebRTC subscriber.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-`string` - Value of `identity` field.
+
+* [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Value
+  of `identity` field.
 
 ### Example
-```
+
+```javascript
 let conferenceUser = event.user;
-console.log('User with identity: %s', conferenceUser.identity);
+console.log(`User with identity: ${conferenceUser.identity}`);
 ```
 \
 \
 <a name="displayName"></a>
+
 ## `displayName`
 
 ### Description
+
 Getter for `displayName` field. Represents user-friendly name of WebRTC subscriber.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-`string` - Value of `displayName` field.
+
+* [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Value
+  of `displayName` field.
 
 ### Example
-```
+
+```javascript
 let conferenceUser = event.user;
-console.log('User with displayName: %s', conferenceUser.displayName);
+console.log(`User with displayName: ${conferenceUser.displayName}`);
 ```
 \
 \
 <a name="muted"></a>
+
 ## `muted`
 
 ### Description
+
 Getter for `muted` field.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-`boolean` - Value of `muted` field. True if user's audio is muted, false otherwise.
+
+* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of `muted` field. True if user's audio is muted, false otherwise.
 
 ### Example
-```
+
+```javascript
 let conferenceUser = event.user;
-console.log('User is muted: %s', conferenceUser.muted);
+console.log(`User is muted: ${conferenceUser.muted}`);
 ```
 \
 \
 <a name="talking"></a>
+
 ## `talking`
 
 ### Description
+
 Getter for `talking` field. True if user is talking, otherwise false.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-`boolean` - Value of `talking` field.
+
+* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of `talking` field.
 
 ### Example
-```
+
+```javascript
 let conferenceUser = event.user;
-console.log('User with talking: %s', conferenceUser.talking);
+console.log(`User is talking: ${conferenceUser.talking}`);
 ```

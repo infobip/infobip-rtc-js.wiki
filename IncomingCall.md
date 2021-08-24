@@ -1,48 +1,58 @@
 # `extends` [`Call`](./Call)
 
-* [`accept([options: CallOptions])`](#acceptWithOptions)
-* [`decline()`](#decline)
+* [`accept(options?: CallOptions): void`](#acceptWithOptions)
+* [`decline(): void`](#decline)
 \
 \
 <a name="acceptWithOptions"></a>
-## `accept([options: CallOptions])`
+
+## `accept(options?)`
 
 ### Description
-Accepts incoming call with custom call options as optional parameter, which ends up in both parties receiving `established` event, after accept is processed by Infobip WebRTC platform.
+
+Accepts the incoming call with additional call options, which ends up in both parties receiving the `established` event,
+after accept is processed by Infobip WebRTC platform.
 
 ### Arguments
-* `options`: [`CallOptions`](./CallOptions) - Call options to be used for accepting a call. If not provided default options will be used.
+
+* `options`: [`CallOptions`](./CallOptions) - Optional additional options to be used when accepting an incoming call.
 
 ### Returns
-none
+
+* `none`
 
 ### Example
-```
+
+```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.on('incoming-call', (incomingCallEvent) => {
-    incomingCallEvent.incomingCall.accept(CallOptions.builder().setVideo(false).build());
-    // or accept with default options
-    incomingCallEvent.incomingCall.accept();
+    incomingCallEvent.incomingCall.accept(CallOptions.builder().setVideo(true).build());
 });
 ```
 \
 \
 <a name="decline"></a>
+
 ## `decline()`
 
 ### Description
-Declines incoming call, which ends up in both parties receiving `hangup` event with proper status, after decline is processed by Infobip WebRTC platform.
+
+Declines the incoming call, which ends up in both parties receiving the `hangup` event, after decline is processed by
+Infobip WebRTC platform.
 
 ### Arguments
-none
+
+* `none`
 
 ### Returns
-none
+
+* `none`
 
 ### Example
-```
+
+```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-infobipRTC.on('incoming-call', function(incomingCallEvent) {
+infobipRTC.on('incoming-call', function (incomingCallEvent) {
     incomingCallEvent.incomingCall.decline();
 });
 ```
