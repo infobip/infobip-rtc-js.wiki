@@ -5,7 +5,7 @@
 
 #### Call:
 
-* [`call(identity: string, options?: CallOptions): OutgoingCall`](#call)
+* [`call(identity: string, options?: CallOptions): OutgoingCall`](#callWebRTC)
 * [`callPhoneNumber(phoneNumber: string, options?: CallPhoneNumberOptions): OutgoingCall`](#callPhoneNumber)
 * [`callSIP(destination: string, options?: CallOptions): OutgoingCall`](#callSIP)
 * [`callDynamicDestination(options?: CallOptions): OutgoingCall`](#callDynamicDestination)
@@ -168,7 +168,7 @@ infobipRTC.on('incoming-call', function (event) {
 ```
 \
 \
-<a name="call"></a>
+<a name="callWebRTC"></a>
 
 ## `call(identity, options?)`
 
@@ -203,6 +203,22 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 infobipRTC.connect();
 let call = infobipRTC.call('Alice', CallOptions.builder().setVideo(true).build());
 ```
+
+* Example of initiating call with video and recording turned on
+
+```javascript
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+let recordingOptions = RecordingOptions.builder()
+                        .setAudio(true)
+                        .setVideo(true)
+                        .build();
+let callOptions = CallOptions.builder()
+                        .setVideo(true)
+                        .setRecording(recordingOptions)
+                        .build();
+let call = infobipRTC.call('Alice', callOptions);
+```
 \
 \
 <a name="callPhoneNumber"></a>
@@ -227,10 +243,27 @@ or landline).
 
 ### Example
 
+* Example of initiating call to a phone number
+
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
 let call = infobipRTC.callPhoneNumber('41793026727', CallPhoneNumberOptions.builder().setFrom('33712345678').build());
+```
+
+* Example of initiating call to a phone number with recording turned on
+
+```javascript
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+let recordingOptions = RecordingOptions.builder()
+                        .setAudio(true)
+                        .build();
+let callPhoneNumberOptions = CallPhoneNumberOptions.builder()
+                        .setFrom('33712345678')
+                        .setRecording(recordingOptions)
+                        .build();
+let call = infobipRTC.callPhoneNumber('41793026727', callPhoneNumberOptions);
 ```
 \
 \
@@ -255,10 +288,26 @@ through the Infobip Portal (contact your account manager for this).
 
 ### Example
 
+* Example of initiating SIP call
+
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
 let call = infobipRTC.callSIP('Alice');
+```
+
+* Example of initiating a SIP call with recording turned on
+
+```javascript
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+let recordingOptions = RecordingOptions.builder()
+                        .setAudio(true)
+                        .build();
+let callOptions = CallOptions.builder()
+                        .setRecording(recordingOptions)
+                        .build();
+let call = infobipRTC.callSIP('Alice', callOptions);
 ```
 \
 \
@@ -366,6 +415,22 @@ let call = infobipRTC.callConversations();
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
 let call = infobipRTC.callConversations(CallOptions.builder().setVideo(true).build());
+```
+
+* Example of initiating video call with recording turned on
+
+```javascript
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+let recordingOptions = RecordingOptions.builder()
+                        .setAudio(true)
+                        .setVideo(true)
+                        .build();
+let callOptions = CallOptions.builder()
+                        .setVideo(true)
+                        .setRecording(recordingOptions)
+                        .build();
+let call = infobipRTC.callConversations(callOptions);
 ```
 \
 \
