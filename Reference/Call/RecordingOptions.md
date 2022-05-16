@@ -1,6 +1,6 @@
-* [`static builder(): RecordingOptionsBuilder`](#builder)
-* [`audio(): boolean`](#audio)
-* [`video(): boolean`](#video)
+- [`static builder(): RecordingOptionsBuilder`](#builder)
+- [`audio(): boolean`](#audio)
+- [`video(): boolean`](#video)
 \
 \
 <a name="builder"></a>
@@ -13,11 +13,11 @@ Creates a builder instance used to build a new instance of `RecordingOptions`.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`RecordingOptionsBuilder`](./RecordingOptionsBuilder) - Instance of the builder.
+- [`RecordingOptionsBuilder`](./RecordingOptionsBuilder) - Instance of the builder.
 
 ### Example
 
@@ -25,6 +25,7 @@ Creates a builder instance used to build a new instance of `RecordingOptions`.
 let recordingOptionsBuilder = RecordingOptions.builder();
 let recordingOptions = recordingOptionsBuilder.build();
 ```
+
 \
 \
 <a name="audio"></a>
@@ -37,11 +38,12 @@ Getter for the `audio` field.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of the `audio` field. `true` if audio stream should be recorded, otherwise `false`.
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+Value of the `audio` field. `true` if audio stream should be recorded, otherwise `false`.
 
 ### Example
 
@@ -49,6 +51,7 @@ Getter for the `audio` field.
 let recordingOptions = RecordingOptions.builder().setAudio(true).build();
 console.log(`Audio stream is being recorded: ${recordingOptions.audio}`);
 ```
+
 \
 \
 <a name="video"></a>
@@ -61,11 +64,12 @@ Getter for the `video` field.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of the `video` field. `true` if video stream should be recorded, otherwise `false`.
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+Value of the `video` field. `true` if video stream should be recorded, otherwise `false`.
 
 ### Example
 

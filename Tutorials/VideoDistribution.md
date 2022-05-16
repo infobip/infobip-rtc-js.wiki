@@ -18,22 +18,21 @@ There are three streaming modes currently available:
 The number of videos in each mode and their quality is determined by the SDK platform:
 
 - Presentation
-    - Displays 1 screen share in the highest quality
-    - Displays screen sharing user's camera in low quality and 3 (web) or 1 (mobile) additional users' cameras in low
-      quality
-    - Screen sharing user's screen share and camera are pinned
-    - If multiple users are screen sharing, only user that started screen sharing latest will be pinned
-    - Additional camera streams are ordered based on user activity
+  - Displays 1 screen share in the highest quality
+  - Displays screen sharing user's camera in low quality and 3 (web) or 1 (mobile) additional users' cameras in low quality
+  - Screen sharing user's screen share and camera are pinned
+  - If multiple users are screen sharing, only user that started screen sharing latest will be pinned
+  - Additional camera streams are ordered based on user activity
 - Focus
-    - Displays 3 (web) or 1 (mobile) users' cameras in high quality
-    - Displays additional 3 (web) or 0 (mobile) users' cameras in low quality
-    - All streams are ordered based on user activity
+  - Displays 3 (web) or 1 (mobile) users' cameras in high quality
+  - Displays additional 3 (web) or 0 (mobile) users' cameras in low quality
+  - All streams are ordered based on user activity
 - Grid
-    - Legacy mode - available only on demand, replaces Focus mode
-    - When number of videos is less than 2, displays all streams in high quality
-    - When number of videos is less than 4, displays all streams in medium quality
-    - Otherwise, displays all streams in low quality
-    - All streams are ordered based on user activity
+  - Legacy mode - available only on demand, replaces Focus mode
+  - When number of videos is less than 2, displays all streams in high quality
+  - When number of videos is less than 4, displays all streams in medium quality
+  - Otherwise, displays all streams in low quality
+  - All streams are ordered based on user activity
 
 Ordering streams based on user activity is done by using volume detection. If user's microphone volume exceeds certain
 threshold, the user is considered active/talking, thus user-talking event is sent and it's video feeds get prioritized (

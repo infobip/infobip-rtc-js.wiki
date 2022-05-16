@@ -1,5 +1,5 @@
-* [`static builder(): VideoOptionsBuilder`](#builder)
-* [`cameraOrientation(): CameraOrientation`](#cameraOrientation)
+- [`static builder(): VideoOptionsBuilder`](#builder)
+- [`cameraOrientation(): CameraOrientation`](#cameraOrientation)
 \
 \
 <a name="builder"></a>
@@ -12,11 +12,11 @@ Creates a builder instance used to build a new instance of `VideoOptions`.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`VideoOptionsBuilder`](./VideoOptionsBuilder) - Instance of the builder.
+- [`VideoOptionsBuilder`](./VideoOptionsBuilder) - Instance of the builder.
 
 ### Example
 
@@ -24,6 +24,7 @@ Creates a builder instance used to build a new instance of `VideoOptions`.
 let videoOptionsBuilder = VideoOptions.builder();
 let videoOptions = videoOptionsBuilder.build();
 ```
+
 \
 \
 <a name="cameraOrientation"></a>
@@ -36,11 +37,11 @@ Getter for the `cameraOrientation` field.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`CameraOrientation`](./CameraOrientation) - Value of the `cameraOrientation` field representing camera facing mode.
+- [`CameraOrientation`](./CameraOrientation) - Value of the `cameraOrientation` field representing camera facing mode.
 
 ### Example
 

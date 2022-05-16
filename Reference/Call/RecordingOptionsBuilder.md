@@ -1,6 +1,6 @@
-* [`setVideo(_video: boolean):RecordingOptionsBuilder`](#setVideo)
-* [`setAudio(_audio: boolean):RecordingOptionsBuilder`](#setAudio)
-* [`build()`](#build)
+- [`setVideo(_video: boolean):RecordingOptionsBuilder`](#setVideo)
+- [`setAudio(_audio: boolean):RecordingOptionsBuilder`](#setAudio)
+- [`build()`](#build)
 \
 \
 <a name="setVideo"></a>
@@ -13,11 +13,12 @@ Setter for the `video` field.
 
 ### Arguments
 
-* `video`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if video should be recorded. `false` by default.
+- `video`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+`true` if video should be recorded. `false` by default.
 
 ### Returns
 
-* [`RecordingOptionsBuilder`](./RecordingOptionsBuilder) - Instance of the builder.
+- [`RecordingOptionsBuilder`](./RecordingOptionsBuilder) - Instance of the builder.
 
 ### Example
 
@@ -25,6 +26,7 @@ Setter for the `video` field.
 let recordingOptionsBuilder = RecordingOptions.builder();
 recordingOptionsBuilder.setVideo(true);
 ```
+
 \
 \
 <a name="setAudio"></a>
@@ -37,11 +39,12 @@ Setter for the `audio` field.
 
 ### Arguments
 
-* `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if audio should be recorded. `false` by default.
+- `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+`true` if audio should be recorded. `false` by default.
 
 ### Returns
 
-* [`RecordingOptionsBuilder`](./RecordingOptionsBuilder) - Instance of the builder.
+- [`RecordingOptionsBuilder`](./RecordingOptionsBuilder) - Instance of the builder.
 
 ### Example
 
@@ -49,6 +52,7 @@ Setter for the `audio` field.
 let recordingOptionsBuilder = RecordingOptions.builder();
 recordingOptionsBuilder.setAudio(false);
 ```
+
 \
 \
 <a name="build"></a>
@@ -61,11 +65,11 @@ Builds a new instance of the `RecordingOptions`.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`RecordingOptions`](./RecordingOptions) - Instance of the `RecordingOptions`.
+- [`RecordingOptions`](./RecordingOptions) - Instance of the `RecordingOptions`.
 
 ### Example
 

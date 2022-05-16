@@ -1,7 +1,7 @@
-* [`identity`](#identity)
-* [`displayName`](#displayName)
-* [`muted`](#muted)
-* [`talking`](#talking)
+- [`identity`](#identity)
+- [`displayName`](#displayName)
+- [`muted`](#muted)
+- [`talking`](#talking)
 \
 \
 <a name="identity"></a>
@@ -14,11 +14,11 @@ Getter for `identity` field. Represents unique identifier of WebRTC subscriber.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Value
+- [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Value
   of `identity` field.
 
 ### Example
@@ -27,6 +27,7 @@ Getter for `identity` field. Represents unique identifier of WebRTC subscriber.
 let conferenceUser = event.user;
 console.log(`User with identity: ${conferenceUser.identity}`);
 ```
+
 \
 \
 <a name="displayName"></a>
@@ -39,11 +40,11 @@ Getter for `displayName` field. Represents user-friendly name of WebRTC subscrib
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Value
+- [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Value
   of `displayName` field.
 
 ### Example
@@ -52,6 +53,7 @@ Getter for `displayName` field. Represents user-friendly name of WebRTC subscrib
 let conferenceUser = event.user;
 console.log(`User with displayName: ${conferenceUser.displayName}`);
 ```
+
 \
 \
 <a name="muted"></a>
@@ -64,11 +66,12 @@ Getter for `muted` field.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of `muted` field. True if user's audio is muted, false otherwise.
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+Value of `muted` field. True if user's audio is muted, false otherwise.
 
 ### Example
 
@@ -76,6 +79,7 @@ Getter for `muted` field.
 let conferenceUser = event.user;
 console.log(`User is muted: ${conferenceUser.muted}`);
 ```
+
 \
 \
 <a name="talking"></a>
@@ -88,11 +92,12 @@ Getter for `talking` field. True if user is talking, otherwise false.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of `talking` field.
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+Value of `talking` field.
 
 ### Example
 

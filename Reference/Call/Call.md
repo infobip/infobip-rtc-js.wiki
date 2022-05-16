@@ -1,27 +1,27 @@
-* [`id(): string`](#id)
-* [`hangup(): void`](#hangup)
-* [`on(event: string, eventHandler: any): void`](#on-call)
-* [`mute(shouldMute: boolean): Promise<void>`](#mute)
-* [`sendDTMF(dtmf: string): Promise<void>`](#sendDTMF)
-* [`muted(): boolean`](#muted)
-* [`status(): CallStatus`](#status)
-* [`correlationId(): string`](#correlationId)
-* [`duration(): number`](#duration)
-* [`startTime(): Date`](#startTime)
-* [`establishTime(): Date`](#establishTime)
-* [`endTime(): Date`](#endTime)
-* [`localVideo(localVideo: boolean): Promise<void>`](#localVideo)
-* [`hasLocalVideo(): boolean`](#hasLocalVideo)
-* [`hasRemoteVideo(): boolean`](#hasRemoteVideo)
-* [`screenShare(screenShare: boolean): Promise<void>`](#shareScreen)
-* [`hasScreenShare(): boolean`](#hasScreenShare)
-* [`source(): User`](#source)
-* [`destination(): User`](#destination)
-* [`getRecordingOptions(): RecordingOptions`](#getRecordingOptions)
-* [`setAudioInputDevice(deviceId: string): Promise<void>`](#setAudioInputDevice)
-* [`setVideoInputDevice(deviceId: string: Promise<void>)`](#setVideoInputDevice)
-* [`cameraOrientation(): CameraOrientation`](#cameraOrientation)
-* [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#setCameraOrientation)
+- [`id(): string`](#id)
+- [`hangup(): void`](#hangup)
+- [`on(event: string, eventHandler: any): void`](#on-call)
+- [`mute(shouldMute: boolean): Promise<void>`](#mute)
+- [`sendDTMF(dtmf: string): Promise<void>`](#sendDTMF)
+- [`muted(): boolean`](#muted)
+- [`status(): CallStatus`](#status)
+- [`correlationId(): string`](#correlationId)
+- [`duration(): number`](#duration)
+- [`startTime(): Date`](#startTime)
+- [`establishTime(): Date`](#establishTime)
+- [`endTime(): Date`](#endTime)
+- [`localVideo(localVideo: boolean): Promise<void>`](#localVideo)
+- [`hasLocalVideo(): boolean`](#hasLocalVideo)
+- [`hasRemoteVideo(): boolean`](#hasRemoteVideo)
+- [`screenShare(screenShare: boolean): Promise<void>`](#shareScreen)
+- [`hasScreenShare(): boolean`](#hasScreenShare)
+- [`source(): User`](#source)
+- [`destination(): User`](#destination)
+- [`getRecordingOptions(): RecordingOptions`](#getRecordingOptions)
+- [`setAudioInputDevice(deviceId: string): Promise<void>`](#setAudioInputDevice)
+- [`setVideoInputDevice(deviceId: string: Promise<void>)`](#setVideoInputDevice)
+- [`cameraOrientation(): CameraOrientation`](#cameraOrientation)
+- [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#setCameraOrientation)
 \
 \
 <a name="id"></a>
@@ -34,11 +34,11 @@ Returns a unique call identifier on Infobip RTC platform.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Call ID.
+- [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Call ID.
 
 ### Example
 
@@ -47,6 +47,7 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 let call = infobipRTC.call('Alice');
 console.log(`Call ID: ${call.id()}`);
 ```
+
 \
 \
 <a name="hangup"></a>
@@ -60,11 +61,11 @@ WebRTC platform.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* `none`
+- `none`
 
 ### Example
 
@@ -75,6 +76,7 @@ call.on('established', _ => {
     call.hangup();
 });
 ```
+
 \
 \
 <a name="on-call"></a>
@@ -87,46 +89,46 @@ Configures the event handler for call events.
 
 ### Arguments
 
-* `eventName`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+- `eventName`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
   Name of the call event. Allowed values are: `ringing`, `early-media`, `established`, `updated`
   , `hangup`, `error`, `network-quality-changed`, `remote-network-quality-changed`, `user-muted` and `user-unmuted`.
   `ringing` and `early-media` events are for `OutgoingCall` only.
   `early-media` event is used for phone number calls only. It is emitted when other side is sending ringback tone.
-* `eventHandler`: `any` - Function that will be called when specified event occurs, with exactly one parameter being
+- `eventHandler`: `any` - Function that will be called when specified event occurs, with exactly one parameter being
   passed to the function containing event information. Depending on the event, the passed parameter will contain a set
   of fields that will describe the event, namely:
 
-    * `ringing` - No additional fields will be passed.
-        + event = {}
-    * `early-media` - `localStream` and `remoteStream` fields (media streams of both parties of the call) will be
-      provided.
-        + event = {localStream: streamObject, remoteStream: streamObject}
-    * `established` - `localStream` and `remoteStream` fields (media streams of both parties of the call) will be
-      provided.
-        + event = {localStream: streamObject, remoteStream: streamObject}
-    * `updated` - `localStream` and `remoteStream` fields (media streams of both parties of the call) will be provided.
-        + event = {localStream: streamObject, remoteStream: streamObject}
-    * `hangup` - Call status field (instance of [`HangupStatus`](./HangupStatus) class), describing the reason why the
-      call was hung up will be provided.
-        + event = {id: 0, description: 'No error.', name: 'NO_ERROR'}
-    * `error` - Contains call status field (instance of [`HangupStatus`](./HangupStatus) class), describing the reason
-      why the error occurred, will be provided.
-        + event = {id: 5002, description: 'The end user is currently busy and can not receive a call.', name: '
-          EC_VOICE_USER_BUSY'}
-    * `network-quality-changed` - [`NetworkQuality`](./NetworkQuality) enum value which corresponds to the local network
-      quality will be provided.
-        + event = {}
-    * `remote-network-quality-changed` - [`NetworkQuality`](./NetworkQuality) enum value which corresponds to the remote
-      network quality will be provided.
-        + event = {}
-    * `user-muted` - Fires when user mutes themselves. No additional fields will be passed.
-        + event = {}
-    * `user-unmuted` - Fires when user unmutes themselves. No additional fields will be passed.
-        + event = {}
+  - `ringing` - No additional fields will be passed.
+    - event = {}
+  - `early-media` - `localStream` and `remoteStream` fields (media streams of both parties of the call) will be
+    provided.
+    - event = {localStream: streamObject, remoteStream: streamObject}
+  - `established` - `localStream` and `remoteStream` fields (media streams of both parties of the call) will be
+    provided.
+    - event = {localStream: streamObject, remoteStream: streamObject}
+  - `updated` - `localStream` and `remoteStream` fields (media streams of both parties of the call) will be provided.
+    - event = {localStream: streamObject, remoteStream: streamObject}
+  - `hangup` - Call status field (instance of [`HangupStatus`](./HangupStatus) class), describing the reason why the
+    call was hung up will be provided.
+    - event = {id: 0, description: 'No error.', name: 'NO_ERROR'}
+  - `error` - Contains call status field (instance of [`HangupStatus`](./HangupStatus) class), describing the reason
+    why the error occurred, will be provided.
+    - event = {id: 5002, description: 'The end user is currently busy and can not receive a call.', name: '
+        EC_VOICE_USER_BUSY'}
+  - `network-quality-changed` - [`NetworkQuality`](./NetworkQuality) enum value which corresponds to the local network
+    quality will be provided.
+    - event = {}
+  - `remote-network-quality-changed` - [`NetworkQuality`](./NetworkQuality) enum value which corresponds to the remote
+    network quality will be provided.
+    - event = {}
+  - `user-muted` - Fires when user mutes themselves. No additional fields will be passed.
+    - event = {}
+  - `user-unmuted` - Fires when user unmutes themselves. No additional fields will be passed.
+    - event = {}
 
 ### Returns
 
-* `none`
+- `none`
 
 ### Example
 
@@ -185,6 +187,7 @@ call.on('error', function (event) {
     console.log(`Call finished. Error: ${event.name}`);
 });
 ```
+
 \
 \
 <a name="mute"></a>
@@ -197,12 +200,12 @@ Toggles mute option.
 
 ### Arguments
 
-* `shouldMute`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+- `shouldMute`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
   Whether the audio should be muted after this action.
 
 ### Returns
 
-* [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
   that resolves to `void`.
 
 ### Example
@@ -215,6 +218,7 @@ call.on('established', _ => {
         .catch(error => console.log("Error: {}", error));
 });
 ```
+
 \
 \
 <a name="sendDTMF"></a>
@@ -227,13 +231,13 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 
 ### Arguments
 
-* `dtmf`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - One of
+- `dtmf`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - One of
   the allowed DTMF characters (digits from `0` to `9`, letters from `A` to `D`, symbols `*`
   and `#`).
 
 ### Returns
 
-* [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
   that resolves to `void`.
 
 ### Example
@@ -246,6 +250,7 @@ call.on('established', _ => {
         .catch(error => console.log("Error: {}", error));
 });
 ```
+
 \
 \
 <a name="muted"></a>
@@ -258,11 +263,11 @@ Returns information whether the audio is muted.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if
   audio is muted, otherwise `false`.
 
 ### Example
@@ -276,6 +281,7 @@ call.on('established', _ => {
     console.log(`Audio is ${muted}`);
 });
 ```
+
 \
 \
 <a name="status"></a>
@@ -288,11 +294,11 @@ Returns current call status.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`CallStatus`](./CallStatus) - Call status.
+- [`CallStatus`](./CallStatus) - Call status.
 
 ### Example
 
@@ -301,6 +307,7 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 let call = infobipRTC.call('Alice');
 console.log(`Call status: ${call.status()}`);
 ```
+
 \
 \
 <a name="correlationId"></a>
@@ -313,11 +320,11 @@ Returns a unique conversation identifier shared for every call leg included in a
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Correlation ID.
+- [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Correlation ID.
 
 ### Example
 
@@ -326,6 +333,7 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 let call = infobipRTC.call('Alice');
 console.log(`Correlation ID: ${call.correlationId()}`);
 ```
+
 \
 \
 <a name="duration"></a>
@@ -338,11 +346,11 @@ Returns call duration in seconds calculated from the time call was established. 
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) - Call duration in
+- [`number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) - Call duration in
   seconds.
 
 ### Example
@@ -358,6 +366,7 @@ call.on('hangup', _ => {
     console.log(`Duration: ${hours}:${minutes}:${seconds}`);
 });
 ```
+
 \
 \
 <a name="startTime"></a>
@@ -370,11 +379,11 @@ Returns the time when the call started (but not yet established). Initially, sta
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`Date`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) - Time when the call
+- [`Date`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) - Time when the call
   started.
 
 ### Example
@@ -384,6 +393,7 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 let call = infobipRTC.call('Alice');
 console.log(`Start time: ${call.startTime()}`);
 ```
+
 \
 \
 <a name="establishTime"></a>
@@ -396,11 +406,11 @@ Returns the time when the call was established. Initially, establishTime is `und
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`Date`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) - Time when the call
+- [`Date`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) - Time when the call
   was established.
 
 ### Example
@@ -412,6 +422,7 @@ call.on('established', _ => {
     console.log(`Establish time: ${call.establishTime()}`);
 });
 ```
+
 \
 \
 <a name="endTime"></a>
@@ -424,11 +435,11 @@ Returns the time when the call finished. Initially, endTime is `undefined`.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`Date`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) - Time when the call
+- [`Date`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) - Time when the call
   finished.
 
 ### Example
@@ -445,6 +456,7 @@ call.on('hangup', _ => {
     console.log(`End time: ${call.endTime()}`);
 });
 ```
+
 \
 \
 <a name="localVideo"></a>
@@ -457,12 +469,12 @@ Controls whether the local video should be enabled. For video calls it is enable
 
 ### Arguments
 
-* `localVideo`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+- `localVideo`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
   Whether local video should be enabled.
 
 ### Returns
 
-* [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
   that resolves to `void`.
 
 ### Example
@@ -475,6 +487,7 @@ call.on('established', _ => {
         .catch(error => console.log("Error: {}", error));
 });
 ```
+
 \
 \
 <a name="hasLocalVideo"></a>
@@ -487,11 +500,11 @@ Returns information whether the current call has local video.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if the
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if the
   call has local video, otherwise `false`.
 
 ### Example
@@ -503,6 +516,7 @@ let outgoingCall = infobipRTC.call('Alice', callOptions);
 let callType = outgoingCall.hasLocalVideo() ? 'video' : 'audio';
 console.log(`Making ${callType} outgoing call.`);
 ```
+
 \
 \
 <a name="hasRemoteVideo"></a>
@@ -515,11 +529,11 @@ Returns information whether the current call has remote video.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if the
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if the
   call has remote video, otherwise `false`.
 
 ### Example
@@ -532,6 +546,7 @@ infobipRTC.on('incoming-call', function (incomingCallEvent) {
     console.log(`Received ${callType} incoming call.`);
 });
 ```
+
 \
 \
 <a name="shareScreen"></a>
@@ -549,12 +564,12 @@ This method is not available in mobile versions of browsers.
 
 ### Arguments
 
-* `screenShare`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+- `screenShare`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
   Controls whether the screen sharing should be started or stopped.
 
 ### Returns
 
-* [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
   that resolves to `void`.
 
 ### Example
@@ -570,6 +585,7 @@ call.on('updated', _ => {
     console.log('Started sharing screen');
 })
 ```
+
 \
 \
 <a name="hasScreenShare"></a>
@@ -582,11 +598,11 @@ Returns information whether screen is being shared with remote peer.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if
   screen is being share, otherwise `false`.
 
 ### Example
@@ -603,6 +619,7 @@ call.on('updated', _ => {
     }
 })
 ```
+
 \
 \
 <a name="source"></a>
@@ -615,11 +632,11 @@ Returns the user who originated the call.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`User`](./User) - User who initiated the call.
+- [`User`](./User) - User who initiated the call.
 
 ### Example
 
@@ -630,6 +647,7 @@ infobipRTC.on('incoming-call', function (incomingCallEvent) {
     console.log(`Received incoming call from: ${incomingCall.source().identity()}`);
 });
 ```
+
 \
 \
 <a name="destination"></a>
@@ -642,11 +660,11 @@ Returns the user who is receiving the call.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`User`](./User) - User who received the call.
+- [`User`](./User) - User who received the call.
 
 ### Example
 
@@ -655,6 +673,7 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 let outgoingCall = infobipRTC.call('Alice');
 console.log(`Calling ${outgoingCall.destination().identity()}`);
 ```
+
 \
 \
 <a name="getRecordingOptions"></a>
@@ -667,11 +686,11 @@ Returns call recording options indicating whether audio and/or video stream is b
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`RecordingOptions`](./RecordingOptions) - Recording options.
+- [`RecordingOptions`](./RecordingOptions) - Recording options.
 
 ### Example
 
@@ -682,6 +701,7 @@ call.on('established', _ => {
     console.log(`Call audio is being recorded: ${call.getRecordingOptions().audio()}`);
 });
 ```
+
 \
 \
 <a name="setAudioInputDevice"></a>
@@ -694,12 +714,12 @@ Sets the audio input device with the given id to be used during the call.
 
 ### Arguments
 
-* `deviceId`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+- `deviceId`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
   Audio input device identifier.
 
 ### Returns
 
-* [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
   that resolves to `void`.
 
 ### Example
@@ -712,6 +732,7 @@ call.on('established', _ => {
         .catch(error => console.log("Error: {}", error));
 });
 ```
+
 \
 \
 <a name="setVideoInputDevice"></a>
@@ -724,12 +745,12 @@ Sets the video input device with the given id to be used during the call.
 
 ### Arguments
 
-* `deviceId`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+- `deviceId`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
   Video input device identifier.
 
 ### Returns
 
-* [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
   that resolves to `void`.
 
 ### Example
@@ -742,6 +763,7 @@ call.on('established', _ => {
         .catch(error => console.log("Error: {}", error));
 });
 ```
+
 \
 \
 <a name="cameraOrientation"></a>
@@ -754,11 +776,11 @@ Returns current camera orientation.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`CameraOrientation`](./CameraOrientation) - Enum value which corresponds to the camera orientation.
+- [`CameraOrientation`](./CameraOrientation) - Enum value which corresponds to the camera orientation.
 
 ### Example
 
@@ -768,6 +790,7 @@ let callOptions = CallOptions.builder().setVideo(true).setVideoOptions(videoOpti
 let call = infobipRTC.call('alice', callOptions);
 console.log(`Camera orientation is: ${call.cameraOrientation()}`);
 ```
+
 \
 \
 <a name="setCameraOrientation"></a>
@@ -780,11 +803,11 @@ Sets a local camera orientation to the given enum value.
 
 ### Arguments
 
-* [`CameraOrientation`](./CameraOrientation) - Enum value which corresponds to the camera orientation.
+- [`CameraOrientation`](./CameraOrientation) - Enum value which corresponds to the camera orientation.
 
 ### Returns
 
-* [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
   that resolves to `void`.
 
 ### Example

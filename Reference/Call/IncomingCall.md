@@ -1,7 +1,7 @@
 # `extends` [`Call`](./Call)
 
-* [`accept(options?: CallOptions): void`](#acceptWithOptions)
-* [`decline(): void`](#decline)
+- [`accept(options?: CallOptions): void`](#acceptWithOptions)
+- [`decline(): void`](#decline)
 \
 \
 <a name="acceptWithOptions"></a>
@@ -15,11 +15,11 @@ after accept is processed by Infobip WebRTC platform.
 
 ### Arguments
 
-* `options`: [`CallOptions`](./CallOptions) - Optional additional options to be used when accepting an incoming call.
+- `options`: [`CallOptions`](./CallOptions) - Optional additional options to be used when accepting an incoming call.
 
 ### Returns
 
-* `none`
+- `none`
 
 ### Example
 
@@ -29,6 +29,7 @@ infobipRTC.on('incoming-call', (incomingCallEvent) => {
     incomingCallEvent.incomingCall.accept(CallOptions.builder().setVideo(true).build());
 });
 ```
+
 \
 \
 <a name="decline"></a>
@@ -37,16 +38,16 @@ infobipRTC.on('incoming-call', (incomingCallEvent) => {
 
 ### Description
 
-Declines the incoming call, which ends up in both parties receiving the `hangup` event, after decline is processed by
-Infobip WebRTC platform.
+Declines the incoming call, which ends up in both parties receiving the `hangup` event,
+after decline is processed by Infobip WebRTC platform.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* `none`
+- `none`
 
 ### Example
 

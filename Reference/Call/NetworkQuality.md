@@ -1,8 +1,8 @@
-* [`BAD`](#bad)
-* [`POOR`](#poor)
-* [`FAIR`](#fair)
-* [`GOOD`](#good)
-* [`EXCELLENT`](#excellent)
+- [`BAD`](#bad)
+- [`POOR`](#poor)
+- [`FAIR`](#fair)
+- [`GOOD`](#good)
+- [`EXCELLENT`](#excellent)
 \
 \
 <a name="bad"></a>

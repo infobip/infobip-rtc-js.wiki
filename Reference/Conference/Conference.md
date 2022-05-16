@@ -1,14 +1,14 @@
-* [`id(): string`](#id)
-* [`leave(): void`](#leave)
-* [`on(eventName: string, eventHandler: any)`](#on-conference)
-* [`muted(): boolean`](#muted)
-* [`hasCameraVideo(): boolean`](#hasCameraVideo)
-* [`hasScreenShare(): boolean`](#hasScreenShare)
-* [`mute(shouldMute: boolean): Promise<void>`](#mute)
-* [`cameraVideo(cameraVideo: boolean): Promise<void>`](#cameraVideo)
-* [`screenShare(screenShare: boolean): Promise<void>`](#screenShare)
-* [`setAudioInputDevice(deviceId: string): Promise<void>`](#setAudioInputDevice)
-* [`setVideoInputDevice(deviceId: string): Promise<void>`](#setVideoInputDevice)
+- [`id(): string`](#id)
+- [`leave(): void`](#leave)
+- [`on(eventName: string, eventHandler: any)`](#on-conference)
+- [`muted(): boolean`](#muted)
+- [`hasCameraVideo(): boolean`](#hasCameraVideo)
+- [`hasScreenShare(): boolean`](#hasScreenShare)
+- [`mute(shouldMute: boolean): Promise<void>`](#mute)
+- [`cameraVideo(cameraVideo: boolean): Promise<void>`](#cameraVideo)
+- [`screenShare(screenShare: boolean): Promise<void>`](#screenShare)
+- [`setAudioInputDevice(deviceId: string): Promise<void>`](#setAudioInputDevice)
+- [`setVideoInputDevice(deviceId: string): Promise<void>`](#setVideoInputDevice)
 \
 \
 <a name="id"></a>
@@ -21,11 +21,11 @@ Returns a unique identifier of the conference room on Infobip RTC platform.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Conference ID.
+- [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Conference ID.
 
 ### Example
 
@@ -34,6 +34,7 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 let conference = infobipRTC.joinConference('conference-id', ConferenceOptions.builder().setAudio(true).build());
 console.log(`Conference ID: ${conference.id()}`);
 ```
+
 \
 \
 <a name="leave"></a>
@@ -47,11 +48,11 @@ participants in conference receive the `user-left` event.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* `none`
+- `none`
 
 ### Example
 
@@ -60,6 +61,7 @@ let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: 
 let conference = infobipRTC.joinConference('conference-id', ConferenceOptions.builder().setAudio(true).build());
 conference.leave();
 ```
+
 \
 \
 <a name="on-conference"></a>
@@ -72,72 +74,72 @@ Configures the event handler for conference events.
 
 ### Arguments
 
-* `eventName`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+- `eventName`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
   Name of call event. Allowed values are: `joined`, `left`, `error`, `user-joined`, `user-left`
   , `user-muted`, `user-unmuted`, `local-video-added`, `local-video-removed`, `local-video-updated`, `user-video-added`
   and `user-video-removed`.
-* `eventHandler`: `any` - Function that will be called when specified event occurs, with exactly one parameter being
+- `eventHandler`: `any` - Function that will be called when specified event occurs, with exactly one parameter being
   passed to the function containing event information. Depending on the event, the passed parameter will contain a set
   of fields that will describe the event, namely:
 
-    * `joined` - Fires when user joins the conference room. Other conference participants receive `user-joined` events
-      in that case. It contains `stream` with audio media stream and `users` list (instances
-      of [`ConferenceUser`](./ConferenceUser) class) with already joined users in the conference room.
-        + event = {stream: streamObject, users: [{identity: 'alice', muted: false, talking: false}]}
-    * `left` - Fires when user leaves the conference room. Other conference participants receive `user-left` events in
-      that case. It contains no fields.
-        + event = {}
-    * `error` - Fires whenever any error occurs. It contains no fields.
-        + event = {}
-    * `user-joined` - Fires when another user joins the conference room. It contains `user` (instance
-      of [`ConferenceUser`](./ConferenceUser) class) field.
-        + event = {user: {identity: 'alice', muted: false, talking: false}}
-    * `user-left` - Fires when another user leaves the conference room. It contains `user` (instance
-      of [`ConferenceUser`](./ConferenceUser) class) field.
-        + event = {user: {identity: 'alice', muted: false, talking: false}}
-    * `user-muted` - Fires when another user mutes themselves. It contains `user` (instance
-      of [`ConferenceUser`](./ConferenceUser) class) field.
-        + event = {user: {identity: 'alice', muted: false, talking: false}}
-    * `user-unmuted` - Fires when another user unmutes themselves. It contains `user` (instance
-      of [`ConferenceUser`](./ConferenceUser) class) field.
-        + event = {user: {identity: 'alice', muted: false, talking: false}}
-    * `user-talking` - Fires when another user starts talking. It contains `user` (instance
-      of [`ConferenceUser`](./ConferenceUser) class) field.
-        + event = {user: {identity: 'alice', muted: false, talking: false}}
-    * `user-stopped-talking` - Fires when another user stops talking. It contains `user` (instance
-      of [`ConferenceUser`](./ConferenceUser) class) field.
-        + event = {user: {identity: 'alice', muted: false, talking: false}}
-    * `local-camera-video-added` - Fires when user turns on camera video. Other conference participants
-      receive `user-camera-video-added` event in that case. It contains `stream` field with local video media stream.
-        + event = {stream: streamObject}
-    * `local-camera-video-updated` - Fires when user changes video input device. It contains `stream` field with local
-      video media stream.
-        + event = {stream: streamObject}
-    * `local-camera-video-removed` - Fires when user turns off camera video. Other conference participants
-      receive `user-camera-video-removed` event in that case. It contains no fields.
-        + event = {}
-    * `local-screenshare-added` - Fires when user starts sharing screen. Other conference participants
-      receive `user-screenshare-added` event in that case. It contains `stream` field with local video media stream.
-        + event = {stream: streamObject}
-    * `local-screenshare-removed` - Fires when user stops sharing screen. Other conference participants
-      receive `user-screenshare-removed` event in that case. It contains no fields.
-        + event = {}
-    * `user-camera-video-added` - Fires when another user turns on camera video. It contains `user` (instance
-      of [`ConferenceUser`](./ConferenceUser) class) field and the `stream` with remote video media stream.
-        + event = {user: {identity: 'alice', muted: false, talking: false}, stream: streamObject}
-    * `user-camera-video-removed` - Fires when another user turns off camera video. It contains `user` (instance
-      of [`ConferenceUser`](./ConferenceUser) class) field.
-        + event = {user: {identity: 'alice', muted: false, talking: false}}
-    * `user-screenshare-added` - Fires when another user starts sharing screen. It contains `user` (instance
-      of [`ConferenceUser`](./ConferenceUser) class) field and the `stream` with remote video media stream.
-        + event = {user: {identity: 'alice', muted: false, talking: false}, stream: streamObject}
-    * `user-screenshare-removed` - Fires when another user stops sharing screen. It contains `user` (instance
-      of [`ConferenceUser`](./ConferenceUser) class) field.
-        + event = {user: {identity: 'alice', muted: false, talking: false}}
+  - `joined` - Fires when user joins the conference room. Other conference participants receive `user-joined` events
+    in that case. It contains `stream` with audio media stream and `users` list (instances
+    of [`ConferenceUser`](./ConferenceUser) class) with already joined users in the conference room.
+    - event = {stream: streamObject, users: [{identity: 'alice', muted: false, talking: false}]}
+  - `left` - Fires when user leaves the conference room. Other conference participants receive `user-left` events in
+    that case. It contains no fields.
+    - event = {}
+  - `error` - Fires whenever any error occurs. It contains no fields.
+    - event = {}
+  - `user-joined` - Fires when another user joins the conference room. It contains `user` (instance
+    of [`ConferenceUser`](./ConferenceUser) class) field.
+    - event = {user: {identity: 'alice', muted: false, talking: false}}
+  - `user-left` - Fires when another user leaves the conference room. It contains `user` (instance
+    of [`ConferenceUser`](./ConferenceUser) class) field.
+    - event = {user: {identity: 'alice', muted: false, talking: false}}
+  - `user-muted` - Fires when another user mutes themselves. It contains `user` (instance
+    of [`ConferenceUser`](./ConferenceUser) class) field.
+    - event = {user: {identity: 'alice', muted: false, talking: false}}
+  - `user-unmuted` - Fires when another user unmutes themselves. It contains `user` (instance
+    of [`ConferenceUser`](./ConferenceUser) class) field.
+    - event = {user: {identity: 'alice', muted: false, talking: false}}
+  - `user-talking` - Fires when another user starts talking. It contains `user` (instance
+    of [`ConferenceUser`](./ConferenceUser) class) field.
+    - event = {user: {identity: 'alice', muted: false, talking: false}}
+  - `user-stopped-talking` - Fires when another user stops talking. It contains `user` (instance
+    of [`ConferenceUser`](./ConferenceUser) class) field.
+    - event = {user: {identity: 'alice', muted: false, talking: false}}
+  - `local-camera-video-added` - Fires when user turns on camera video. Other conference participants
+    receive `user-camera-video-added` event in that case. It contains `stream` field with local video media stream.
+    - event = {stream: streamObject}
+  - `local-camera-video-updated` - Fires when user changes video input device. It contains `stream` field with local
+    video media stream.
+    - event = {stream: streamObject}
+  - `local-camera-video-removed` - Fires when user turns off camera video. Other conference participants
+    receive `user-camera-video-removed` event in that case. It contains no fields.
+    - event = {}
+  - `local-screenshare-added` - Fires when user starts sharing screen. Other conference participants
+    receive `user-screenshare-added` event in that case. It contains `stream` field with local video media stream.
+    - event = {stream: streamObject}
+  - `local-screenshare-removed` - Fires when user stops sharing screen. Other conference participants
+    receive `user-screenshare-removed` event in that case. It contains no fields.
+    - event = {}
+  - `user-camera-video-added` - Fires when another user turns on camera video. It contains `user` (instance
+    of [`ConferenceUser`](./ConferenceUser) class) field and the `stream` with remote video media stream.
+    - event = {user: {identity: 'alice', muted: false, talking: false}, stream: streamObject}
+  - `user-camera-video-removed` - Fires when another user turns off camera video. It contains `user` (instance
+    of [`ConferenceUser`](./ConferenceUser) class) field.
+    - event = {user: {identity: 'alice', muted: false, talking: false}}
+  - `user-screenshare-added` - Fires when another user starts sharing screen. It contains `user` (instance
+    of [`ConferenceUser`](./ConferenceUser) class) field and the `stream` with remote video media stream.
+    - event = {user: {identity: 'alice', muted: false, talking: false}, stream: streamObject}
+  - `user-screenshare-removed` - Fires when another user stops sharing screen. It contains `user` (instance
+    of [`ConferenceUser`](./ConferenceUser) class) field.
+    - event = {user: {identity: 'alice', muted: false, talking: false}}
 
 ### Returns
 
-* `none`
+- `none`
 
 ### Example
 
@@ -210,6 +212,7 @@ conference.on('user-screenshare-removed', function (event) {
     $('#remoteScreenShare-' + event.identity).srcObject = null;
 });
 ```
+
 \
 \
 <a name="muted"></a>
@@ -222,11 +225,11 @@ Returns information whether the audio is muted.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if
   audio is muted, otherwise `false`.
 
 ### Example
@@ -241,6 +244,7 @@ conference.on('joined', function (event) {
     console.log(`Audio is ${muted}`);
 });
 ```
+
 \
 \
 <a name="hasCameraVideo"></a>
@@ -253,11 +257,11 @@ Returns information whether the user has local camera video.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if the
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if the
   user has local camera video, otherwise `false`.
 
 ### Example
@@ -274,6 +278,7 @@ conference.on('joined', function (event) {
     console.log(`Video is turned ${hasCameraVideo}.`);
 });
 ```
+
 \
 \
 <a name="hasScreenShare"></a>
@@ -286,11 +291,11 @@ Returns information whether the user is sharing the screen.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if
   screen is being share, otherwise `false`.
 
 ### Example
@@ -307,6 +312,7 @@ conference.on('joined', function (event) {
     console.log(`Screen is ${hasScreenShare}.`);
 });
 ```
+
 \
 \
 <a name="mute"></a>
@@ -319,13 +325,13 @@ Toggles mute option.
 
 ### Arguments
 
-* `shouldMute`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+- `shouldMute`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
   Whether the audio should be muted after this action.
 
 ### Returns
 
-* [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
-  that resolves to `void`.
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) -
+Promise that resolves to `void`.
 
 ### Example
 
@@ -339,6 +345,7 @@ conference.on('joined', function (event) {
         .catch(() => reject());
 });
 ```
+
 \
 \
 <a name="cameraVideo"></a>
@@ -351,13 +358,13 @@ Controls whether the local camera video should be enabled. For video calls it is
 
 ### Arguments
 
-* `cameraVideo`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)
-    - Whether local camera video should be enabled.
+- `cameraVideo`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)
+  - Whether local camera video should be enabled.
 
 ### Returns
 
-* [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
-  that resolves to `void`.
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) -
+Promise that resolves to `void`.
 
 ### Example
 
@@ -371,6 +378,7 @@ conference.on('joined', function (event) {
         .catch(() => reject());
 });
 ```
+
 \
 \
 <a name="screenShare"></a>
@@ -383,13 +391,13 @@ Toggles sharing the screen during the conference.
 
 ### Arguments
 
-* `screenShare`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)
-    - Controls whether the screen sharing should be started or stopped.
+- `screenShare`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)
+  - Controls whether the screen sharing should be started or stopped.
 
 ### Returns
 
-* [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
-  that resolves to `void`.
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) -
+Promise that resolves to `void`.
 
 ### Example
 
@@ -403,6 +411,7 @@ conference.on('joined', function (event) {
         .catch(() => reject());
 });
 ```
+
 \
 \
 <a name="setAudioInputDevice"></a>
@@ -415,13 +424,13 @@ Sets the audio input device with the given id to be used during the conference c
 
 ### Arguments
 
-* `deviceId`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
-  Audio input device identifier.
+- `deviceId`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+Audio input device identifier.
 
 ### Returns
 
-* [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
-  that resolves to `void`.
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) -
+Promise that resolves to `void`.
 
 ### Example
 
@@ -433,6 +442,7 @@ conference.on('joined', _ => {
         .catch(() => reject());
 });
 ```
+
 \
 \
 <a name="setVideoInputDevice"></a>
@@ -445,13 +455,13 @@ Sets the video input device with the given id to be used during the conference c
 
 ### Arguments
 
-* `deviceId`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+- `deviceId`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
   Video input device identifier.
 
 ### Returns
 
-* [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
-  that resolves to `void`.
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) -
+Promise that resolves to `void`.
 
 ### Example
 

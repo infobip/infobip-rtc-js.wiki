@@ -3,7 +3,7 @@ CDN.
 
 If you want to add it as an NPM dependency, run the following:
 
-```
+```bash
 npm install infobip-rtc --save
 ```
 

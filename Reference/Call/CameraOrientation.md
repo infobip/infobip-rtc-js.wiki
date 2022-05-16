@@ -1,5 +1,5 @@
-* [`FRONT`](#front)
-* [`BACK`](#back)
+- [`FRONT`](#front)
+- [`BACK`](#back)
 \
 \
 <a name="front"></a>

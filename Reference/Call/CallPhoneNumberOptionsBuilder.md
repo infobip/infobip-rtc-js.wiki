@@ -1,7 +1,7 @@
-* [`setFrom(_from: string): CallPhoneNumberOptionsBuilder`](#setFrom)
-* [`setAudio(audio: boolean): CallPhoneNumberOptionsBuilder`](#setAudio)
-* [`setRecording(recording: RecordingOptions): CallPhoneNumberOptionsBuilder`](#setRecording)
-* [`build()`](#build)
+- [`setFrom(_from: string): CallPhoneNumberOptionsBuilder`](#setFrom)
+- [`setAudio(audio: boolean): CallPhoneNumberOptionsBuilder`](#setAudio)
+- [`setRecording(recording: RecordingOptions): CallPhoneNumberOptionsBuilder`](#setRecording)
+- [`build()`](#build)
 \
 \
 <a name="setFrom"></a>
@@ -14,12 +14,12 @@ Setter for the `from` field.
 
 ### Arguments
 
-* `from`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Phone
-  number used when making the call.
+- `from`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+Phone number used when making the call.
 
 ### Returns
 
-* [`CallPhoneNumberOptionsBuilder`](./CallPhoneNumberOptionsBuilder) - Instance of the builder.
+- [`CallPhoneNumberOptionsBuilder`](./CallPhoneNumberOptionsBuilder) - Instance of the builder.
 
 ### Example
 
@@ -27,6 +27,7 @@ Setter for the `from` field.
 let callPhoneNumberOptionsBuilder = CallPhoneNumberOptions.builder();
 callPhoneNumberOptionsBuilder.setFrom('33712345678');
 ```
+
 \
 \
 <a name="setAudio"></a>
@@ -39,11 +40,12 @@ Setter for the `audio` field.
 
 ### Arguments
 
-* `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if the local audio should be enabled. Enabled by default.
+- `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+`true` if the local audio should be enabled. Enabled by default.
 
 ### Returns
 
-* [`CallPhoneNumberOptionsBuilder`](./CallPhoneNumberOptionsBuilder) - Instance of the builder.
+- [`CallPhoneNumberOptionsBuilder`](./CallPhoneNumberOptionsBuilder) - Instance of the builder.
 
 ### Example
 
@@ -51,6 +53,7 @@ Setter for the `audio` field.
 let callPhoneNumberOptionsBuilder = CallPhoneNumberOptions.builder();
 callPhoneNumberOptionsBuilder.setAudio(false);
 ```
+
 \
 \
 <a name="setRecording"></a>
@@ -63,11 +66,11 @@ Setter for the `recording` field.
 
 ### Arguments
 
-* `recording`: [`RecordingOptions`](./RecordingOptions) - Recording configuration that should be used for the call.
+- `recording`: [`RecordingOptions`](./RecordingOptions) - Recording configuration that should be used for the call.
 
 ### Returns
 
-* [`CallPhoneNumberOptionsBuilder`](./CallPhoneNumberOptionsBuilder) - Instance of the builder.
+- [`CallPhoneNumberOptionsBuilder`](./CallPhoneNumberOptionsBuilder) - Instance of the builder.
 
 ### Example
 
@@ -75,6 +78,7 @@ Setter for the `recording` field.
 let callPhoneNumberOptionsBuilder = CallPhoneNumberOptions.builder();
 callPhoneNumberOptionsBuilder.setRecording(RecordingOptions.builder().setAudio(true).build());
 ```
+
 \
 \
 <a name="build"></a>
@@ -87,11 +91,11 @@ Builds a new instance of the `CallPhoneNumberOptions`.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`CallPhoneNumberOptions`](./CallPhoneNumberOptions) - Instance of the `CallPhoneNumberOptions`.
+- [`CallPhoneNumberOptions`](./CallPhoneNumberOptions) - Instance of the `CallPhoneNumberOptions`.
 
 ### Example
 

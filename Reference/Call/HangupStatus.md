@@ -1,6 +1,6 @@
-* [`id`](#id)
-* [`name`](#name)
-* [`description`](#description)
+- [`id`](#id)
+- [`name`](#name)
+- [`description`](#description)
 \
 \
 <a name="id"></a>

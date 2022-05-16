@@ -1,6 +1,6 @@
-* [`static builder(): ConferenceOptionsBuilder`](#builder)
-* [`audio(): boolean`](#audio)
-* [`video(): boolean`](#video)
+- [`static builder(): ConferenceOptionsBuilder`](#builder)
+- [`audio(): boolean`](#audio)
+- [`video(): boolean`](#video)
 \
 \
 <a name="builder"></a>
@@ -13,11 +13,11 @@ Creates a builder instance used to build a new instance of `ConferenceOptions`.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`ConferenceOptionsBuilder`](./ConferenceOptionsBuilder) - Instance of the builder.
+- [`ConferenceOptionsBuilder`](./ConferenceOptionsBuilder) - Instance of the builder.
 
 ### Example
 
@@ -25,6 +25,7 @@ Creates a builder instance used to build a new instance of `ConferenceOptions`.
 let conferenceOptionsBuilder = ConferenceOptions.builder();
 let conferenceOptions = conferenceOptionsBuilder.build();
 ```
+
 \
 \
 <a name="audio"></a>
@@ -37,11 +38,12 @@ Getter for the `audio` field.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of the `audio` field.
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+Value of the `audio` field.
 
 ### Example
 
@@ -49,6 +51,7 @@ Getter for the `audio` field.
 let conferenceOptions = ConferenceOptions.builder().setAudio(false).build();
 console.log(`Conference call when audio is: ${conferenceOptions.audio()}`);
 ```
+
 \
 \
 <a name="video"></a>
@@ -61,11 +64,12 @@ Getter for the `video` field.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of the `video` field.
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+Value of the `video` field.
 
 ### Example
 

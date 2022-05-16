@@ -1,0 +1,80 @@
+- [`setAudio(_audio: boolean): ConferenceOptionsBuilder`](#setAudio)
+- [`setVideo(_video: boolean): ConferenceOptionsBuilder`](#setVideo)
+- [`build()`](#build)
+\
+\
+<a name="setAudio"></a>
+
+## `setAudio(audio)`
+
+### Description
+
+Setter for the `audio` field.
+
+### Arguments
+
+- `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+`true` if the local audio should be enabled. Enabled by default.
+Note, access to the microphone will still be requested even if audio is `false`.
+
+### Returns
+
+- [`ConferenceOptionsBuilder`](./ConferenceOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let conferenceOptionsBuilder = ConferenceOptions.builder();
+conferenceOptionsBuilder.setAudio(false);
+```
+
+\
+\
+<a name="setVideo"></a>
+
+## `setVideo(video)`
+
+### Description
+
+Setter for the `video` field.
+
+### Arguments
+
+- `video`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+`true` if the video should be enabled. Disabled by default.
+
+### Returns
+
+- [`ConferenceOptionsBuilder`](./ConferenceOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let conferenceOptionsBuilder = ConferenceOptions.builder();
+conferenceOptionsBuilder.setVideo(false);
+```
+
+\
+\
+<a name="build"></a>
+
+## `build()`
+
+### Description
+
+Builds a new instance of the `ConferenceOptions`.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`ConferenceOptions`](./ConferenceOptions) - Instance of the `ConferenceOptions`.
+
+### Example
+
+```javascript
+let conferenceOptionsBuilder = ConferenceOptions.builder();
+let conferenceOptions = conferenceOptionsBuilder.build();
+```

@@ -1,7 +1,7 @@
-* [`static builder(): CallPhoneNumberOptionsBuilder`](#builder)
-* [`from(): string`](#from)
-* [`audio(): boolean`](#audio)
-* [`recording(): RecordingOptions`](#recording)
+- [`static builder(): CallPhoneNumberOptionsBuilder`](#builder)
+- [`from(): string`](#from)
+- [`audio(): boolean`](#audio)
+- [`recording(): RecordingOptions`](#recording)
 \
 \
 <a name="builder"></a>
@@ -14,11 +14,11 @@ Creates a builder instance used to build a new instance of the `CallPhoneNumberO
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`CallPhoneNumberOptionsBuilder`](./CallPhoneNumberOptionsBuilder) - Instance of the builder.
+- [`CallPhoneNumberOptionsBuilder`](./CallPhoneNumberOptionsBuilder) - Instance of the builder.
 
 ### Example
 
@@ -26,6 +26,7 @@ Creates a builder instance used to build a new instance of the `CallPhoneNumberO
 let callPhoneNumberOptionsBuilder = CallPhoneNumberOptions.builder();
 let callPhoneNumberOptions = callPhoneNumberOptionsBuilder.build();
 ```
+
 \
 \
 <a name="from"></a>
@@ -38,11 +39,11 @@ Getter for the `from` field.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Value of
+- [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Value of
   the `from` field indicating what phone number should be used when making the call.
 
 ### Example
@@ -51,6 +52,7 @@ Getter for the `from` field.
 let callPhoneNumberOptions = CallPhoneNumberOptions.builder().setFrom('33712345678').build();
 console.log(`Call from number ${callPhoneNumberOptions.from}`);
 ```
+
 \
 \
 <a name="audio"></a>
@@ -63,11 +65,12 @@ Getter for the `audio` field.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of the `audio` field indicating whether the call should include local audio.
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+Value of the `audio` field indicating whether the call should include local audio.
 
 ### Example
 
@@ -75,6 +78,7 @@ Getter for the `audio` field.
 let callPhoneNumberOptions = CallPhoneNumberOptions.builder().setAudio(false).build();
 console.log(`Call has local audio enabled ${callPhoneNumberOptions.audio()}`);
 ```
+
 \
 \
 <a name="recording"></a>
@@ -87,12 +91,12 @@ Getter for the `recording` field.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`RecordingOptions`](./RecordingOptions) - Value of the `RecordingOptions` field indicating what recording
-  configuration should be used for the call.
+- [`RecordingOptions`](./RecordingOptions) -
+Value of the `RecordingOptions` field indicating what recording configuration should be used for the call.
 
 ### Example
 

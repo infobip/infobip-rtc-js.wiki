@@ -1,5 +1,5 @@
-* [`incomingCall(): Call`](#incomingCall)
-* [`customData(): any`](#customData)
+- [`incomingCall(): Call`](#incomingCall)
+- [`customData(): any`](#customData)
 \
 \
 <a name="incomingCall"></a>
@@ -12,11 +12,11 @@ Getter for the `incomingCall` field.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* [`Call`](./Call) - Value of the `incomingCall` field that represents received incoming call.
+- [`Call`](./Call) - Value of the `incomingCall` field that represents received incoming call.
 
 ### Example
 
@@ -26,6 +26,7 @@ infobipRTC.on('incoming-call', function (incomingCallEvent) {
     incomingCallEvent.incomingCall.accept();
 });
 ```
+
 \
 \
 <a name="customData"></a>
@@ -38,11 +39,11 @@ Getter for the `customData` field.
 
 ### Arguments
 
-* `none`
+- `none`
 
 ### Returns
 
-* `any` - Value of the `customData` field that represents received additional information.
+- `any` - Value of the `customData` field that represents received additional information.
 
 ### Example
 

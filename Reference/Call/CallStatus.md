@@ -1,9 +1,9 @@
-* [`INITIALIZED`](#initialized)
-* [`CALLING`](#calling)
-* [`RINGING`](#ringing)
-* [`CONNECTING`](#connecting)
-* [`ESTABLISHED`](#established)
-* [`FINISHED`](#finished)
+- [`INITIALIZED`](#initialized)
+- [`CALLING`](#calling)
+- [`RINGING`](#ringing)
+- [`CONNECTING`](#connecting)
+- [`ESTABLISHED`](#established)
+- [`FINISHED`](#finished)
 \
 \
 <a name="initialized"></a>
