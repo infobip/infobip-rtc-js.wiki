@@ -143,14 +143,14 @@ Configures the event handler for call events.
     quality will be provided.
 
     ```javascript
-    event = {}
+    event = {networkQuality: networkQualityObject}
     ```
 
   - `remote-network-quality-changed` - [`NetworkQuality`](./NetworkQuality) enum value which corresponds to the remote
     network quality will be provided.
 
     ```javascript
-    event = {}
+    event = {networkQuality: networkQualityObject}
     ```
 
   - `user-muted` - Fires when user mutes themselves. No additional fields will be passed.
@@ -164,7 +164,6 @@ Configures the event handler for call events.
     ```javascript
     event = {}
     ```
-
 
 ### Returns
 
