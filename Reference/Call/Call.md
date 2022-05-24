@@ -44,7 +44,7 @@ Returns a unique call identifier on Infobip RTC platform.
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 console.log(`Call ID: ${call.id()}`);
 ```
 
@@ -71,7 +71,7 @@ WebRTC platform.
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 call.on('established', _ => {
     call.hangup();
 });
@@ -99,32 +99,72 @@ Configures the event handler for call events.
   of fields that will describe the event, namely:
 
   - `ringing` - No additional fields will be passed.
-    - event = {}
+
+    ```javascript
+    event = {}
+    ```
+
   - `early-media` - `localStream` and `remoteStream` fields (media streams of both parties of the call) will be
     provided.
-    - event = {localStream: streamObject, remoteStream: streamObject}
+
+    ```javascript
+    event = {localStream: streamObject, remoteStream: streamObject}
+    ```
+
   - `established` - `localStream` and `remoteStream` fields (media streams of both parties of the call) will be
     provided.
-    - event = {localStream: streamObject, remoteStream: streamObject}
+
+    ```javascript
+    event = {localStream: streamObject, remoteStream: streamObject}
+    ```
+
   - `updated` - `localStream` and `remoteStream` fields (media streams of both parties of the call) will be provided.
-    - event = {localStream: streamObject, remoteStream: streamObject}
+
+    ```javascript
+    event = {localStream: streamObject, remoteStream: streamObject}
+    ```
+
   - `hangup` - Call status field (instance of [`HangupStatus`](./HangupStatus) class), describing the reason why the
     call was hung up will be provided.
-    - event = {id: 0, description: 'No error.', name: 'NO_ERROR'}
+
+    ```javascript
+    event = {id: 0, description: 'No error.', name: 'NO_ERROR'}
+    ```
+
   - `error` - Contains call status field (instance of [`HangupStatus`](./HangupStatus) class), describing the reason
     why the error occurred, will be provided.
-    - event = {id: 5002, description: 'The end user is currently busy and can not receive a call.', name: '
+
+    ```javascript
+    event = {id: 5002, description: 'The end user is currently busy and can not receive a call.', name: '
         EC_VOICE_USER_BUSY'}
+    ```
+
   - `network-quality-changed` - [`NetworkQuality`](./NetworkQuality) enum value which corresponds to the local network
     quality will be provided.
-    - event = {}
+
+    ```javascript
+    event = {}
+    ```
+
   - `remote-network-quality-changed` - [`NetworkQuality`](./NetworkQuality) enum value which corresponds to the remote
     network quality will be provided.
-    - event = {}
+
+    ```javascript
+    event = {}
+    ```
+
   - `user-muted` - Fires when user mutes themselves. No additional fields will be passed.
-    - event = {}
+
+    ```javascript
+    event = {}
+    ```
+
   - `user-unmuted` - Fires when user unmutes themselves. No additional fields will be passed.
-    - event = {}
+
+    ```javascript
+    event = {}
+    ```
+
 
 ### Returns
 
@@ -154,7 +194,7 @@ For instance, let's consider a participant toggles video or screen share, then:
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 
 call.on('ringing', () => _ => {
     console.log('Ringing....');
@@ -212,7 +252,7 @@ Toggles mute option.
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 call.on('established', _ => {
     call.mute(true)
         .catch(error => console.log("Error: {}", error));
@@ -244,7 +284,7 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 call.on('established', _ => {
     call.sendDTMF('1')
         .catch(error => console.log("Error: {}", error));
@@ -274,7 +314,7 @@ Returns information whether the audio is muted.
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 call.on('established', _ => {
     call.mute(true);
     let muted = call.muted() ? "muted" : "not muted";
@@ -304,7 +344,7 @@ Returns current call status.
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 console.log(`Call status: ${call.status()}`);
 ```
 
@@ -330,7 +370,7 @@ Returns a unique conversation identifier shared for every call leg included in a
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 console.log(`Correlation ID: ${call.correlationId()}`);
 ```
 
@@ -357,7 +397,7 @@ Returns call duration in seconds calculated from the time call was established. 
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 call.on('hangup', _ => {
     let durationInSeconds = call.duration();
     let seconds = ('0' + Math.floor(durationInSeconds % 60)).slice(-2);
@@ -390,7 +430,7 @@ Returns the time when the call started (but not yet established). Initially, sta
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 console.log(`Start time: ${call.startTime()}`);
 ```
 
@@ -417,7 +457,7 @@ Returns the time when the call was established. Initially, establishTime is `und
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 call.on('established', _ => {
     console.log(`Establish time: ${call.establishTime()}`);
 });
@@ -446,7 +486,7 @@ Returns the time when the call finished. Initially, endTime is `undefined`.
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 
 call.on('established', _ => {
     call.hangup();
@@ -512,7 +552,7 @@ Returns information whether the current call has local video.
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let callOptions = CallOptions.builder().setVideo(true).build();
-let outgoingCall = infobipRTC.call('Alice', callOptions);
+let outgoingCall = infobipRTC.call('alice', callOptions);
 let callType = outgoingCall.hasLocalVideo() ? 'video' : 'audio';
 console.log(`Making ${callType} outgoing call.`);
 ```
@@ -576,7 +616,7 @@ This method is not available in mobile versions of browsers.
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 call.on('established', _ => {
     call.screenShare(true)
         .catch(error => console.log("Error: {}", error));
@@ -609,7 +649,7 @@ Returns information whether screen is being shared with remote peer.
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 call.on('established', _ => {
     call.screenShare(true);
 });
@@ -670,7 +710,7 @@ Returns the user who is receiving the call.
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let outgoingCall = infobipRTC.call('Alice');
+let outgoingCall = infobipRTC.call('alice');
 console.log(`Calling ${outgoingCall.destination().identity()}`);
 ```
 

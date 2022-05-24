@@ -9,7 +9,7 @@ and `remote-network-quality-changed` event for the remote network quality events
 the [`on`](./Call#on-call) method on the [`Call`](./Call) object which can be seen in the following example:
 
 ```javascript
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 call.on('network-quality-changed', event => console.log(NetworkQuality[event]));
 call.on('remote-network-quality-changed', event => console.log(NetworkQuality[event]));
 ```

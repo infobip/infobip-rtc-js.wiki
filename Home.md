@@ -7,11 +7,12 @@ and actual phone device.
 We have prepared few tutorials for you to get started:
 
 - [Prerequisites](Prerequisites)
-- [First-time setup](Setup)
-- [Getting the SDK](Getting-SDK)
-- [Authentication](Authentication)
+  - [First-time setup](Setup)
+  - [Getting the SDK](Getting-SDK)
+  - [Authentication](Authentication)
 - [Events](Events)
 - [Video Distribution](VideoDistribution)
+- [Integration with Calls API](Integration-with-Calls-API)
 
 There is also one-stop [Quick Start Guide](https://github.com/infobip/infobip-rtc-js)
 that will give you everything you need to start building awesome RTC-enabled apps.
@@ -40,3 +41,16 @@ Reference documentation is also available:
 - [ConferenceOptionsBuilder](ConferenceOptionsBuilder)
 - [ConferenceUser](ConferenceUser)
 - [NetworkQuality](NetworkQuality)
+- [ApplicationCall](ApplicationCall) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [IncomingApplicationCall](IncomingApplicationCall) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [ApplicationCallApiEvents](ApplicationCallApiEvents) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [IncomingApplicationCallEvent](IncomingApplicationCallEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [Participant](Participant) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [State](State) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [Media](Media) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [Audio](Audio) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [Endpoint](Endpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [EndpointType](EndpointType) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [WebrtcEndpoint](WebrtcEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [PhoneEndpoint](PhoneEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [SipEndpoint](SipEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />

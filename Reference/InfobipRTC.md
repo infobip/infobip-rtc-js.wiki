@@ -9,6 +9,7 @@
 - [`callPhoneNumber(phoneNumber: string, options?: CallPhoneNumberOptions): OutgoingCall`](#callPhoneNumber)
 - [`callSIP(destination: string, options?: CallOptions): OutgoingCall`](#callSIP)
 - [`callDynamicDestination(options?: CallOptions): OutgoingCall`](#callDynamicDestination)
+<img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15" />
 - [`callConversations(options?: CallOptions): OutgoingCall`](#callConversations)
 - [`getAudioInputDevices(): Promise<MediaDeviceInfo[]>`](#getAudioInputDevices)
 - [`getAudioOutputDevices(): Promise<MediaDeviceInfo[]>`](#getAudioOutputDevices)
@@ -20,7 +21,13 @@
 
 #### Conference:
 
-- _BETA_ [`joinConference(conferenceId: string, options?: ConferenceOptions): Conference`](#joinConference)
+- [`joinConference(conferenceId: string, options?: ConferenceOptions): Conference`](#joinConference)
+<img src="https://img.shields.io/badge/-BETA-blue" height="15"/>
+
+#### Calls API:
+
+- [`callApplication(applicationId: string, options?: CallOptions): ApplicationCall`](#call-application)
+<img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 
 #### Event handlers:
 
@@ -54,7 +61,8 @@ for creating the instance, while connecting to WebSocket API is done via [`conne
   - `debug`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
   Influences the log level. `false` by default. `false` will result in the log level being set to `ERROR`,
   while `true` will set it to `DEBUG`.
-  - `statsUrl`: `string` - The URL of Infobip WebRTC platform to connect to.
+  - `statsUrl`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+  The URL of Infobip WebRTC platform to connect to.
 
 ### Returns
 
@@ -141,16 +149,35 @@ Depending on the event, the passed parameter will contain a set of fields that w
 
   - `connected` - `identity` field (identity set by Infobip client's app, when generating token via Infobip's
   [HTTP /webrtc/1/token](https://www.infobip.com/docs/api#channels/webrtc/generate-webrtc-token) endpoint) will be provided.
-    - event = {identity: 'alice'}
+
+    ```javascript
+    event = {identity: 'alice'}
+    ```
+
   - `disconnected` - `reason` field will be provided, describing the reason why Infobip's WebSocket got disconnected.
-    - event = {reason: 'Connection error.'}
+
+    ```javascript
+    event = {reason: 'Connection error.'}
+    ```
+
   - `reconnecting` - No additional fields will be passed.
-    - event = {}
+
+    ```javascript
+    event = {}
+    ```
+
   - `reconnected` - No additional fields will be passed.
-    - event = {}
+
+    ```javascript
+    event = {}
+    ```
+
   - `incoming-call` - Incoming call event (instance of [`IncomingCallEvent`](./IncomingCallEvent) class),
   containing incoming call (instance of [`Call`](./Call) class) and custom data, will be provided.
-    - event = {incomingCall: callObject, customData: {}}
+
+    ```javascript
+    event = {incomingCall: callObject, customData: {}}
+    ```
 
 ### Returns
 
@@ -196,7 +223,7 @@ Makes an outgoing call to another user of Infobip's WebRTC platform.
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
-let call = infobipRTC.call('Alice');
+let call = infobipRTC.call('alice');
 ```
 
 - Example of initiating video call:
@@ -204,7 +231,7 @@ let call = infobipRTC.call('Alice');
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
-let call = infobipRTC.call('Alice', CallOptions.builder().setVideo(true).build());
+let call = infobipRTC.call('alice', CallOptions.builder().setVideo(true).build());
 ```
 
 - Example of initiating call with video and recording turned on
@@ -220,7 +247,7 @@ let callOptions = CallOptions.builder()
                         .setVideo(true)
                         .setRecording(recordingOptions)
                         .build();
-let call = infobipRTC.call('Alice', callOptions);
+let call = infobipRTC.call('alice', callOptions);
 ```
 
 \
@@ -298,7 +325,7 @@ through the Infobip Portal (contact your account manager for this).
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
-let call = infobipRTC.callSIP('Alice');
+let call = infobipRTC.callSIP('alice');
 ```
 
 - Example of initiating a SIP call with recording turned on
@@ -312,14 +339,14 @@ let recordingOptions = RecordingOptions.builder()
 let callOptions = CallOptions.builder()
                         .setRecording(recordingOptions)
                         .build();
-let call = infobipRTC.callSIP('Alice', callOptions);
+let call = infobipRTC.callSIP('alice', callOptions);
 ```
 
 \
 \
 <a name="callDynamicDestination"></a>
 
-## `callDynamicDestination(options?)`
+## `callDynamicDestination(options?)` <img src="https://img.shields.io/badge/-Deprecated-lightgrey" />
 
 ### Description
 
@@ -343,7 +370,7 @@ POST example.com/webrtc HTTP/1.1
 Authorization:  Basic QWxpY2U6QWxpY2U=
 
 {
-  "source": "Alice",
+  "source": "alice",
   "customData": {
     "myUserId": "MyAlice"
   }
@@ -647,9 +674,9 @@ infobipRTC.unsetVideoInputDevice('videoDeviceId');
 \
 <a name="joinConference"></a>
 
-## `joinConference(conferenceId, options?)`
+## `joinConference(conferenceId, options?)` <img src="https://img.shields.io/badge/-BETA-blue" />
 
-### `BETA - This method is currently in beta phase.`
+### `This method is currently in beta phase.`
 
 ### Description
 
@@ -671,4 +698,42 @@ A unique identifier for every conference room on Infobip RTC platform.
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
 let conference = infobipRTC.joinConference('conference-demo', ConferenceOptions.builder().audio(true).video(true).build());
+```
+
+\
+\
+<a name="call-application"></a>
+
+## `callApplication(applicationId: string, options?: CallOptions): ApplicationCall` <img src="https://img.shields.io/badge/-Calls-orange" />
+
+### Description
+
+Makes an outgoing application call through Infobip's Calls platform to your application.
+
+### Arguments
+
+- `applicationId`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+  Represents the application ID of your backend application that's set up earlier through the Calls API.
+- `options`: [`CallOptions`](./CallOptions) - Optional additional options used to configure an application call.
+
+### Returns
+
+- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
+
+### Examples
+
+- Example of initiating audio call:
+
+```javascript
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
+```
+
+- Example of initiating video call:
+
+```javascript
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', CallOptions.builder().setVideo(true).build());
 ```

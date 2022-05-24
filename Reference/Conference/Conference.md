@@ -85,57 +85,128 @@ Configures the event handler for conference events.
   - `joined` - Fires when user joins the conference room. Other conference participants receive `user-joined` events
     in that case. It contains `stream` with audio media stream and `users` list (instances
     of [`ConferenceUser`](./ConferenceUser) class) with already joined users in the conference room.
-    - event = {stream: streamObject, users: [{identity: 'alice', muted: false, talking: false}]}
+
+    ```javascript
+    event = {stream: streamObject, users: [{identity: 'alice', muted: false, talking: false}]}
+    ```
+
   - `left` - Fires when user leaves the conference room. Other conference participants receive `user-left` events in
     that case. It contains no fields.
-    - event = {}
+
+    ```javascript
+    event = {}
+    ```
+
   - `error` - Fires whenever any error occurs. It contains no fields.
-    - event = {}
+
+    ```javascript
+    event = {}
+    ```
+
   - `user-joined` - Fires when another user joins the conference room. It contains `user` (instance
     of [`ConferenceUser`](./ConferenceUser) class) field.
-    - event = {user: {identity: 'alice', muted: false, talking: false}}
+
+    ```javascript
+    event = {user: {identity: 'alice', muted: false, talking: false}}
+    ```
+
   - `user-left` - Fires when another user leaves the conference room. It contains `user` (instance
     of [`ConferenceUser`](./ConferenceUser) class) field.
-    - event = {user: {identity: 'alice', muted: false, talking: false}}
+
+    ```javascript
+    event = {user: {identity: 'alice', muted: false, talking: false}}
+    ```
+
   - `user-muted` - Fires when another user mutes themselves. It contains `user` (instance
     of [`ConferenceUser`](./ConferenceUser) class) field.
-    - event = {user: {identity: 'alice', muted: false, talking: false}}
+
+    ```javascript
+    event = {user: {identity: 'alice', muted: false, talking: false}}
+    ```
+
   - `user-unmuted` - Fires when another user unmutes themselves. It contains `user` (instance
     of [`ConferenceUser`](./ConferenceUser) class) field.
-    - event = {user: {identity: 'alice', muted: false, talking: false}}
+
+    ```javascript
+    event = {user: {identity: 'alice', muted: false, talking: false}}
+    ```
+
   - `user-talking` - Fires when another user starts talking. It contains `user` (instance
     of [`ConferenceUser`](./ConferenceUser) class) field.
-    - event = {user: {identity: 'alice', muted: false, talking: false}}
+
+    ```javascript
+    event = {user: {identity: 'alice', muted: false, talking: false}}
+    ```
+
   - `user-stopped-talking` - Fires when another user stops talking. It contains `user` (instance
     of [`ConferenceUser`](./ConferenceUser) class) field.
-    - event = {user: {identity: 'alice', muted: false, talking: false}}
+
+    ```javascript
+    event = {user: {identity: 'alice', muted: false, talking: false}}
+    ```
+
   - `local-camera-video-added` - Fires when user turns on camera video. Other conference participants
     receive `user-camera-video-added` event in that case. It contains `stream` field with local video media stream.
-    - event = {stream: streamObject}
+
+    ```javascript
+    event = {stream: streamObject}
+    ```
+
   - `local-camera-video-updated` - Fires when user changes video input device. It contains `stream` field with local
     video media stream.
-    - event = {stream: streamObject}
+
+    ```javascript
+    event = {stream: streamObject}
+    ```
+
   - `local-camera-video-removed` - Fires when user turns off camera video. Other conference participants
     receive `user-camera-video-removed` event in that case. It contains no fields.
-    - event = {}
+
+    ```javascript
+    event = {}
+    ```
+
   - `local-screenshare-added` - Fires when user starts sharing screen. Other conference participants
     receive `user-screenshare-added` event in that case. It contains `stream` field with local video media stream.
-    - event = {stream: streamObject}
+
+    ```javascript
+    event = {stream: streamObject}
+    ```
+
   - `local-screenshare-removed` - Fires when user stops sharing screen. Other conference participants
     receive `user-screenshare-removed` event in that case. It contains no fields.
-    - event = {}
+
+    ```javascript
+    event = {}
+    ```
+
   - `user-camera-video-added` - Fires when another user turns on camera video. It contains `user` (instance
     of [`ConferenceUser`](./ConferenceUser) class) field and the `stream` with remote video media stream.
-    - event = {user: {identity: 'alice', muted: false, talking: false}, stream: streamObject}
+
+    ```javascript
+    event = {user: {identity: 'alice', muted: false, talking: false}, stream: streamObject}
+    ```
+
   - `user-camera-video-removed` - Fires when another user turns off camera video. It contains `user` (instance
     of [`ConferenceUser`](./ConferenceUser) class) field.
-    - event = {user: {identity: 'alice', muted: false, talking: false}}
+
+    ```javascript
+    event = {user: {identity: 'alice', muted: false, talking: false}}
+    ```
+
   - `user-screenshare-added` - Fires when another user starts sharing screen. It contains `user` (instance
     of [`ConferenceUser`](./ConferenceUser) class) field and the `stream` with remote video media stream.
-    - event = {user: {identity: 'alice', muted: false, talking: false}, stream: streamObject}
+
+    ```javascript
+    event = {user: {identity: 'alice', muted: false, talking: false}, stream: streamObject}
+    ```
+
   - `user-screenshare-removed` - Fires when another user stops sharing screen. It contains `user` (instance
     of [`ConferenceUser`](./ConferenceUser) class) field.
-    - event = {user: {identity: 'alice', muted: false, talking: false}}
+
+    ```javascript
+    event = {user: {identity: 'alice', muted: false, talking: false}}
+    ```
 
 ### Returns
 
