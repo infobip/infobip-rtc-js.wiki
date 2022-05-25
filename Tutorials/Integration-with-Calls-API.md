@@ -5,7 +5,8 @@ To use our SDK, you'll first need to read the following tutorials as a prerequis
   - [Getting the SDK](Getting-SDK)
   - [Authentication](Authentication)
 
-Also, before integrating with Calls API, read the product documentation for the `Calls API`.
+Also, before integrating with Calls API, you can read the
+[Calls product documentation](https://www.infobip.com/docs/voice-and-video/calls) to get a better overview of this product.
 
 To be able to use the Calls API, you'll first have to do some additional setup:
 
@@ -47,7 +48,8 @@ To use your backend application as mentioned earlier, you will need to create th
 This Calls application will be identified by the `applicationId` unique identifier on our platform,
 which you'll use when sending Calls API requests and setting up calls to define which application is interacting with the system.
 
-To create your Calls application on Infobip's platform, you can read our HTTP API documentation for the `/calls/1/applications/` endpoint.
+To create your Calls application on Infobip's platform, you can read our Calls API documentation for the
+[`/calls/1/applications/`](https://www.infobip.com/docs/api#channels/calls/create-calls-application) endpoint.
 
 ## Using Calls API with Web and In-App Calls
 
@@ -69,7 +71,8 @@ When this code is triggered, your backend application will receive the `CALL_REC
 (if you subscribed to this event whilst creating the Calls application).
 With this information, your application can process it, and act accordingly through the Calls API.
 
-You can also use the Calls API to initiate a call to a certain user by using the `/calls/1/calls` endpoint.
+You can also use the Calls API to initiate a call to a certain user by using the
+[`/calls/1/calls`](https://www.infobip.com/docs/api#channels/calls/create-call) endpoint.
 When receiving such a call on your web application as an incoming call, you can use the SDKs [`accept`](./IncomingApplicationCall#accept)
 method to answer the call.
 
@@ -85,7 +88,8 @@ At this moment, the call has been established with your application.
 
 Whenever you want to hang up the call, as earlier, you can do it both from the SDK and through the Calls API.
 
-From the Calls API side, this is done by sending an HTTP POST request to our platform to the `/calls/1/calls/:id/hangup` endpoint.
+From the Calls API side, this is done by sending an HTTP POST request to our platform to the
+[`/calls/1/calls/:id/hangup`](https://www.infobip.com/docs/api#channels/calls/hangup-call) endpoint.
 This will of course trigger a [`HANGUP`](./ApplicationCallApiEvents#hangup) on the SDK side, to inform you that the call has been hung up.
 
 From the SDK side, you can use the [`hangup`](./ApplicationCall#hangup) method to perform the hang up action.
@@ -103,4 +107,4 @@ This will trigger the `CALL_FINISHED` event, which your event webhook will recei
 To check out which methods you can use through our SDK to control application calls,
 you can take a look at the [`ApplicationCall`](./ApplicationCall) class.
 
-To find a list of all the Calls API methods you can use, you can reference our Calls API documentation.
+To find a list of all the Calls API methods you can use, you can reference our [Calls API documentation](https://www.infobip.com/docs/api#channels/calls).
