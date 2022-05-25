@@ -40,7 +40,7 @@ The application will also include the list of real-time events to which your app
 
 The following image provides a clear overview of your application integrated into the whole ecosystem.
 
-![Calls overview](/calls-overview.png "Calls overview")
+[[https://github.com/infobip/infobip-rtc-js/blob/master/assets/images/calls-overview.png|alt=Calls_Overview]]
 
 ### Create your Calls application identifier
 
