@@ -40,7 +40,7 @@ The application will also include the list of real-time events to which your app
 
 The following image provides a clear overview of your application integrated into the whole ecosystem.
 
-![Calls overview](/assets/images/calls-overview.png "Calls overview")
+![Calls overview](/calls-overview.png "Calls overview")
 
 ### Create your Calls application identifier
 
