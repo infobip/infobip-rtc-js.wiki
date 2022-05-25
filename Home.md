@@ -11,7 +11,7 @@ We have prepared few tutorials for you to get started:
   - [Getting the SDK](Getting-SDK)
   - [Authentication](Authentication)
 - [Events](Events)
-- [Video Distribution](VideoDistribution)
+- [Video Distribution](Video-distribution)
 - [Integration with Calls API](Integration-with-Calls-API)
 
 There is also one-stop [Quick Start Guide](https://github.com/infobip/infobip-rtc-js)
