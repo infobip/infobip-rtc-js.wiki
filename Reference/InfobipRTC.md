@@ -8,8 +8,7 @@
 - [`call(identity: string, options?: CallOptions): OutgoingCall`](#callWebRTC)
 - [`callPhoneNumber(phoneNumber: string, options?: CallPhoneNumberOptions): OutgoingCall`](#callPhoneNumber)
 - [`callSIP(destination: string, options?: CallOptions): OutgoingCall`](#callSIP)
-- [`callDynamicDestination(options?: CallOptions): OutgoingCall`](#callDynamicDestination)
-<img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15" />
+- [`callDynamicDestination(options?: CallOptions): OutgoingCall`](#callDynamicDestination) <img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15" />
 - [`callConversations(options?: CallOptions): OutgoingCall`](#callConversations)
 - [`getAudioInputDevices(): Promise<MediaDeviceInfo[]>`](#getAudioInputDevices)
 - [`getAudioOutputDevices(): Promise<MediaDeviceInfo[]>`](#getAudioOutputDevices)
@@ -21,13 +20,11 @@
 
 #### Conference:
 
-- [`joinConference(conferenceId: string, options?: ConferenceOptions): Conference`](#joinConference)
-<img src="https://img.shields.io/badge/-BETA-blue" height="15"/>
+- [`joinConference(conferenceId: string, options?: ConferenceOptions): Conference`](#joinConference) <img src="https://img.shields.io/badge/-BETA-blue" height="15"/>
 
 #### Calls API:
 
-- [`callApplication(applicationId: string, options?: CallOptions): ApplicationCall`](#call-application)
-<img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [`callApplication(applicationId: string, options?: CallOptions): ApplicationCall`](#call-application) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 
 #### Event handlers:
 
