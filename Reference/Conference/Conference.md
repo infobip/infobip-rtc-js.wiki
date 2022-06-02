@@ -9,6 +9,8 @@
 - [`screenShare(screenShare: boolean): Promise<void>`](#screenShare)
 - [`setAudioInputDevice(deviceId: string): Promise<void>`](#setAudioInputDevice)
 - [`setVideoInputDevice(deviceId: string): Promise<void>`](#setVideoInputDevice)
+- [`pauseIncomingVideo(): void;`](#pauseIncomingVideo)
+- [`resumeIncomingVideo(): void;`](#resumeIncomingVideo)
 \
 \
 <a name="id"></a>
@@ -542,5 +544,67 @@ conference.on('joined', _ => {
     conference.setVideoInputDevice('videoDeviceId')
         .then(() => resolve())
         .catch(() => reject());
+});
+```
+\
+\
+<a name="pauseIncomingVideo"></a>
+
+## `pauseIncomingVideo()`
+
+### Description
+
+Stop receiving the video media of other participants.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `none`
+
+### Example
+
+```javascript
+let conference = infobipRTC.joinConference('conference-demo', ConferenceOptions.builder().audio(true).video(true).build());
+conference.on('joined', _ => {
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== 'visible') {
+            console.log('Browser lost focus, stop showing remote video media.');
+            activeConference.pauseIncomingVideo();
+        }
+    });
+});
+```
+\
+\
+<a name="resumeIncomingVideo"></a>
+
+## `resumeIncomingVideo()`
+
+### Description
+
+Start receiving the video media of other participants.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `none`
+
+### Example
+
+```javascript
+let conference = infobipRTC.joinConference('conference-demo', ConferenceOptions.builder().audio(true).video(true).build());
+conference.on('joined', _ => {
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === 'visible') {
+            console.log('Browser got focus back, start showing remote video media again.');
+            activeConference.resumeIncomingVideo();
+        }
+    });
 });
 ```
