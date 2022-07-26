@@ -16,6 +16,8 @@
 - [`PARTICIPANT_UNMUTED`](#participant-unmuted)
 - [`PARTICIPANT_DEAF`](#participant-deaf)
 - [`PARTICIPANT_UNDEAF`](#participant-undeaf)
+- [`PARTICIPANT_STARTED_TALKING`](#participant-started-talking)
+- [`PARTICIPANT_STOPPED_TALKING`](#participant-stopped-talking)
 - [`PARTICIPANT_LEFT`](#participant-left)
 - [`PARTICIPANT_CAMERA_VIDEO_ADDED`](#participant-camera-video-added)
 - [`PARTICIPANT_CAMERA_VIDEO_REMOVED`](#participant-camera-video-removed)
@@ -319,6 +321,38 @@ event = {participant: Participant}
 ### Description
 
 Event triggered when another participant has been undeafened in the conference.
+
+### Payload
+
+```javascript
+event = {participant: Participant}
+```
+
+\
+\
+<a name="participant-started-talking"></a>
+
+## `PARTICIPANT_STARTED_TALKING`
+
+### Description
+
+Event triggered when another participant starts talking in the conference.
+
+### Payload
+
+```javascript
+event = {participant: Participant}
+```
+
+\
+\
+<a name="participant-stopped-talking"></a>
+
+## `PARTICIPANT_STOPPED_TALKING`
+
+### Description
+
+Event triggered when another participant stops talking in the conference.
 
 ### Payload
 

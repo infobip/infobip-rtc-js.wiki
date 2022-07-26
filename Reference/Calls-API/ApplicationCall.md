@@ -185,6 +185,20 @@ containing event information. Depending on the event, the passed parameter will 
     event = {participant: Participant}
     ```
 
+- [`PARTICIPANT_STARTED_TALKING`](./ApplicationCallApiEvents#participant-started-talking) - A [`Participant`](./Participant)
+  object respresenting the participant that started talking.
+
+  ```javascript
+  event = {participant: Participant}
+  ```
+  
+- [`PARTICIPANT_STOPPED_TALKING`](./ApplicationCallApiEvents#participant-stopped-talking) - A [`Participant`](./Participant)
+  object respresenting the participant that stopped talking.
+
+  ```javascript
+  event = {participant: Participant}
+  ```
+
   - [`PARTICIPANT_LEFT`](./ApplicationCallApiEvents#participant-left) - A [`Participant`](./Participant)
   object respresenting the participant that left the conference.
 
@@ -514,9 +528,11 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 
 ### Arguments
 
-- `dtmf`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - One of
-  the allowed DTMF characters (digits from `0` to `9`, letters from `A` to `D`, symbols `*`
-  and `#`).
+- `dtmf`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+  One of the allowed DTMF characters:
+  - digits: `0` to `9`
+  - letters: `A` to `D`
+  - symbols: `*` and `#`
 
 ### Returns
 
