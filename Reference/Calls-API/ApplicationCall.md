@@ -58,183 +58,197 @@ Configures the event handler for application call events.
 ### Arguments
 
 - `eventName`: [`ApplicationCallApiEvents`](./ApplicationCallApiEvents.md) -
-  Name of the application call event. Allowed values are shown in [`ApplicationCallApiEvents`](./ApplicationCallApiEvents).
-- `eventHandler`: `any` - Function that will be called when specified event occurs, with exactly one parameter being passed to the function
-containing event information. Depending on the event, the passed parameter will contain a set of fields that will describe the event, namely:
+  Name of the application call event. Allowed values are shown
+  in [`ApplicationCallApiEvents`](./ApplicationCallApiEvents).
+- `eventHandler`: `any` - Function that will be called when specified event occurs, with exactly one parameter being
+  passed to the function containing event information. Depending on the event, the passed parameter will contain a set
+  of fields that will describe the event, namely:
 
-  - [`RINGING`](./ApplicationCallApiEvents#ringing) - No additional data is provided in the event object.
+    - [`RINGING`](./ApplicationCallApiEvents#ringing) - No additional data is provided in the event object.
 
-    ```javascript
-    event = {}
-    ```
+      ```javascript
+      event = {}
+      ```
 
-  - [`EARLY_MEDIA`](./ApplicationCallApiEvents#early-media) - A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
-  object representing the media being played is returned in the event object.
+    - [`EARLY_MEDIA`](./ApplicationCallApiEvents#early-media) -
+      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media
+      being played is received in the event object.
 
-    ```javascript
-    event = {stream: MediaStream}
-    ```
+      ```javascript
+      event = {stream: MediaStream}
+      ```
 
-  - [`ESTABLISHED`](./ApplicationCallApiEvents#established) - A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
-  object respresenting the media in the call is returned in the event object.
+    - [`ESTABLISHED`](./ApplicationCallApiEvents#established) -
+      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
+      the call is received in the event object.
 
-    ```javascript
-    event = {stream: MediaStream}
-    ```
+      ```javascript
+      event = {stream: MediaStream}
+      ```
 
-  - [`HANGUP`](./ApplicationCallApiEvents#hangup) - Status data is returned in the event object with three
-  [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values.
+    - [`HANGUP`](./ApplicationCallApiEvents#hangup) - Error code data is received in the event object containing three
+      [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values that
+      describe why the call hung up.
 
-    ```javascript
-    event = {id: string, name: string, description: string}
-    ```
+      ```javascript
+      event = {id: string, name: string, description: string}
+      ```
 
-  - [`ERROR`](./ApplicationCallApiEvents#error) - Status data is returned in the event object with three
-  [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values.
+    - [`ERROR`](./ApplicationCallApiEvents#error) - Error code data is received in the event object containing three
+      [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values that
+      describe what caused the error.
 
-    ```javascript
-    event = {id: string, name: string, description: string}
-    ```
+      ```javascript
+      event = {id: string, name: string, description: string}
+      ```
 
-  - [`CAMERA_VIDEO_ADDED`](./ApplicationCallApiEvents#camera-video-added) - A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
-  object respresenting the media in the call is returned in the event object.
+    - [`CAMERA_VIDEO_ADDED`](./ApplicationCallApiEvents#camera-video-added) -
+      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
+      the call is received in the event object.
 
-    ```javascript
-    event = {stream: MediaStream}
-    ```
+      ```javascript
+      event = {stream: MediaStream}
+      ```
 
-  - [`CAMERA_VIDEO_UPDATED`](./ApplicationCallApiEvents#camera-video-updated) - A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
-  object respresenting the media in the call is returned in the event object.
+    - [`CAMERA_VIDEO_UPDATED`](./ApplicationCallApiEvents#camera-video-updated) -
+      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
+      the call is received in the event object.
 
-    ```javascript
-    event = {stream: MediaStream}
-    ```
+      ```javascript
+      event = {stream: MediaStream}
+      ```
 
-  - [`CAMERA_VIDEO_REMOVED`](./ApplicationCallApiEvents#camera-video-removed) - No additional data is provided in the event object.
+    - [`CAMERA_VIDEO_REMOVED`](./ApplicationCallApiEvents#camera-video-removed) - No additional data is provided in the
+      event object.
 
-    ```javascript
-    event = {}
-    ```
+      ```javascript
+      event = {}
+      ```
 
-  - [`SCREEN_SHARE_ADDED`](./ApplicationCallApiEvents#screen-share-added) - A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
-  object respresenting the media in the call is returned in the event object.
+    - [`SCREEN_SHARE_ADDED`](./ApplicationCallApiEvents#screen-share-added) -
+      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
+      the call is received in the event object.
 
-    ```javascript
-    event = {stream: MediaStream}
-    ```
+      ```javascript
+      event = {stream: MediaStream}
+      ```
 
-  - [`SCREEN_SHARE_REMOVED`](./ApplicationCallApiEvents#screen-share-removed) - No additional data is provided in the event object.
+    - [`SCREEN_SHARE_REMOVED`](./ApplicationCallApiEvents#screen-share-removed) - No additional data is provided in the
+      event object.
 
-    ```javascript
-    event = {}
-    ```
+      ```javascript
+      event = {}
+      ```
 
-  - [`CONFERENCE_JOINED`](./ApplicationCallApiEvents#conference-joined) - Data about the conference is returned in the event object,
-  with the [`Participant`](./Participant) array containing information about participants already in the conference.
+    - [`CONFERENCE_JOINED`](./ApplicationCallApiEvents#conference-joined) - Data containing conference information is
+      received in the event object. It contains conference id, name and array of [`Participant`](./Participant) objects
+      representing the participants that are already in the conference.
 
-    ```javascript
-    event = {id: string, name: string, participants: Participant[]}
-    ```
+      ```javascript
+      event = {id: string, name: string, participants: Participant[]}
+      ```
 
-  - [`CONFERENCE_LEFT`](./ApplicationCallApiEvents#conference-left) - Status data is returned in the event object with three
-  [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values.
+    - [`CONFERENCE_LEFT`](./ApplicationCallApiEvents#conference-left) - Error code data is received in the event object
+      containing
+      three [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values
+      that describe why user left the conference.
 
-    ```javascript
-    event = {id: string, name: string, description: string}
-    ```
+      ```javascript
+      event = {id: string, name: string, description: string}
+      ```
 
-  - [`PARTICIPANT_JOINING`](./ApplicationCallApiEvents#participant-joining) - A [`Participant`](./Participant)
-  object respresenting the participant joining the conference.
+    - [`PARTICIPANT_JOINING`](./ApplicationCallApiEvents#participant-joining) - A [`Participant`](./Participant)
+      object representing the participant joining the conference.
 
-    ```javascript
-    event = {participant: Participant}
-    ```
+      ```javascript
+      event = {participant: Participant}
+      ```
 
-  - [`PARTICIPANT_JOINED`](./ApplicationCallApiEvents#participant-joined) - A [`Participant`](./Participant)
-  object respresenting the participant that joined the conference.
+    - [`PARTICIPANT_JOINED`](./ApplicationCallApiEvents#participant-joined) - A [`Participant`](./Participant)
+      object representing the participant that joined the conference.
 
-    ```javascript
-    event = {participant: Participant}
-    ```
+      ```javascript
+      event = {participant: Participant}
+      ```
 
-  - [`PARTICIPANT_MUTED`](./ApplicationCallApiEvents#participant-muted) - A [`Participant`](./Participant)
-  object respresenting the participant that was muted.
+    - [`PARTICIPANT_MUTED`](./ApplicationCallApiEvents#participant-muted) - A [`Participant`](./Participant)
+      object representing the participant that was muted.
 
-    ```javascript
-    event = {participant: Participant}
-    ```
+      ```javascript
+      event = {participant: Participant}
+      ```
 
-  - [`PARTICIPANT_UNMUTED`](./ApplicationCallApiEvents#participant-unmuted) - A [`Participant`](./Participant)
-  object respresenting the participant that was unmuted.
+    - [`PARTICIPANT_UNMUTED`](./ApplicationCallApiEvents#participant-unmuted) - A [`Participant`](./Participant)
+      object representing the participant that was unmuted.
 
-    ```javascript
-    event = {participant: Participant}
-    ```
+      ```javascript
+      event = {participant: Participant}
+      ```
 
-  - [`PARTICIPANT_DEAF`](./ApplicationCallApiEvents#participant-deaf) - A [`Participant`](./Participant)
-  object respresenting the participant that was deafened.
+    - [`PARTICIPANT_DEAF`](./ApplicationCallApiEvents#participant-deaf) - A [`Participant`](./Participant)
+      object representing the participant that was deafened.
 
-    ```javascript
-    event = {participant: Participant}
-    ```
+      ```javascript
+      event = {participant: Participant}
+      ```
 
-  - [`PARTICIPANT_UNDEAF`](./ApplicationCallApiEvents#participant-undeaf) - A [`Participant`](./Participant)
-  object respresenting the participant that was undeafened.
+    - [`PARTICIPANT_UNDEAF`](./ApplicationCallApiEvents#participant-undeaf) - A [`Participant`](./Participant)
+      object representing the participant that was undeafened.
 
-    ```javascript
-    event = {participant: Participant}
-    ```
+      ```javascript
+      event = {participant: Participant}
+      ```
 
-- [`PARTICIPANT_STARTED_TALKING`](./ApplicationCallApiEvents#participant-started-talking) - A [`Participant`](./Participant)
-  object respresenting the participant that started talking.
+    - [`PARTICIPANT_STARTED_TALKING`](./ApplicationCallApiEvents#participant-started-talking) -
+      A [`Participant`](./Participant) object representing the participant that started talking.
 
-  ```javascript
-  event = {participant: Participant}
-  ```
-  
-- [`PARTICIPANT_STOPPED_TALKING`](./ApplicationCallApiEvents#participant-stopped-talking) - A [`Participant`](./Participant)
-  object respresenting the participant that stopped talking.
+      ```javascript
+      event = {participant: Participant}
+      ```
 
-  ```javascript
-  event = {participant: Participant}
-  ```
+    - [`PARTICIPANT_STOPPED_TALKING`](./ApplicationCallApiEvents#participant-stopped-talking) -
+      A [`Participant`](./Participant) object representing the participant that stopped talking.
 
-  - [`PARTICIPANT_LEFT`](./ApplicationCallApiEvents#participant-left) - A [`Participant`](./Participant)
-  object respresenting the participant that left the conference.
+      ```javascript
+      event = {participant: Participant}
+      ```
 
-    ```javascript
-    event = {participant: Participant}
-    ```
+    - [`PARTICIPANT_LEFT`](./ApplicationCallApiEvents#participant-left) - A [`Participant`](./Participant)
+      object representing the participant that left the conference.
 
-  - [`PARTICIPANT_CAMERA_VIDEO_ADDED`](./ApplicationCallApiEvents#participant-camera-video-added) - A [`Participant`](./Participant) and
-  [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
-  object respresenting the participant and their camera video stream.
+      ```javascript
+      event = {participant: Participant}
+      ```
 
-    ```javascript
-    event = {participant: Participant, stream: MediaStream}
-    ```
+    - [`PARTICIPANT_CAMERA_VIDEO_ADDED`](./ApplicationCallApiEvents#participant-camera-video-added) -
+      A [`Participant`](./Participant) and [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
+      object representing the participant and their camera video stream.
 
-  - [`PARTICIPANT_CAMERA_VIDEO_REMOVED`](./ApplicationCallApiEvents#participant-camera-video-removed) - A [`Participant`](./Participant)
-  object respresenting the participant that removed their camera video.
+      ```javascript
+      event = {participant: Participant, stream: MediaStream}
+      ```
 
-    ```javascript
-    event = {participant: Participant}
-    ```
+    - [`PARTICIPANT_CAMERA_VIDEO_REMOVED`](./ApplicationCallApiEvents#participant-camera-video-removed) -
+      A [`Participant`](./Participant) object representing the participant that removed their camera video.
 
-  - [`PARTICIPANT_SCREEN_SHARE_ADDED`](./ApplicationCallApiEvents#participant-screen-share-added) - A [`Participant`](./Participant) and
-  [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
-  object respresenting the participant and their screen share stream.
+      ```javascript
+      event = {participant: Participant}
+      ```
 
-    ```javascript
-    event = {participant: Participant, stream: MediaStream}
-    ```
+    - [`PARTICIPANT_SCREEN_SHARE_ADDED`](./ApplicationCallApiEvents#participant-screen-share-added) -
+      A [`Participant`](./Participant) and [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
+      object representing the participant and their screen share stream.
 
-  - [`PARTICIPANT_SCREEN_SHARE_REMOVED`](./ApplicationCallApiEvents#participant-screen-share-removed) - A [`Participant`](./Participant)
-  object respresenting the participant that removed their screen share.
+      ```javascript
+      event = {participant: Participant, stream: MediaStream}
+      ```
 
-    ```javascript
-    event = {participant: Participant}
-    ```
+    - [`PARTICIPANT_SCREEN_SHARE_REMOVED`](./ApplicationCallApiEvents#participant-screen-share-removed) -
+      A [`Participant`](./Participant) object representing the participant that removed their screen share.
+
+      ```javascript
+      event = {participant: Participant}
+      ```
 
 ### Returns
 
@@ -242,40 +256,41 @@ containing event information. Depending on the event, the passed parameter will 
 
 ### Example
 
-Let's assume you have an audio HTML element with the id `callAudio` and video HTML elements with the ids `localVideo` and `remoteVideo`.
+Let's assume you have an audio HTML element with the id `callAudio` and video HTML elements with the ids `localVideo`
+and `remoteVideo`.
 
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 
-call.on(ApplicationCallApiEvents.RINGING, () => _ => {
-  console.log('Ringing...');
+call.on(ApplicationCallApiEvents.RINGING, () => {
+    console.log('Ringing...');
 });
-call.on(ApplicationCallApiEvents.EARLY_MEDIA, (event) => _ => {
-  console.log('Ringtone playing...');
-  $('#callAudio').srcObject = event.stream;
+call.on(ApplicationCallApiEvents.EARLY_MEDIA, (event) => {
+    console.log('Ringtone playing...');
+    $('#callAudio').srcObject = event.stream;
 });
 call.on(ApplicationCallApiEvents.ESTABLISHED, (event) => {
-  $('#callAudio').srcObject = event.stream;
+    $('#callAudio').srcObject = event.stream;
 });
 call.on(ApplicationCallApiEvents.CAMERA_VIDEO_ADDED, (event) => {
-  $('#localVideo').srcObject = event.stream;
+    $('#localVideo').srcObject = event.stream;
 });
 call.on(ApplicationCallApiEvents.PARTICIPANT_CAMERA_VIDEO_ADDED, (event) => {
-  console.log(`Participant: ${event.participant.endpoint.identifier} turned on their camera`);
-  $('#remoteVideo').srcObject = event.stream;
+    console.log(`Participant: ${event.participant.endpoint.identifier} turned on their camera`);
+    $('#remoteVideo').srcObject = event.stream;
+});
+call.on(ApplicationCallApiEvents.PARTICIPANT_MUTED, (event) => {
+    console.log(`Participant: ${event.participant.endpoint.identifier} is muted`);
 });
 call.on(ApplicationCallApiEvents.PARTICIPANT_MUTED, (event) => _ => {
-  console.log(`Participant: ${event.participant.endpoint.identifier} is muted`);
+    console.log(`Participant: ${event.participant.endpoint.identifier} is unmuted`);
 });
-call.on(ApplicationCallApiEvents.PARTICIPANT_MUTED, (event) => _ => {
-  console.log(`Participant: ${event.participant.endpoint.identifier} is unmuted`);
+call.on(ApplicationCallApiEvents.HANGUP, (event) => {
+    console.log(`Call finished. Status: ${event.name}`);
 });
-call.on(ApplicationCallApiEvents.HANGUP, function (event) {
-  console.log(`Call finished. Status: ${event.name}`);
-});
-call.on(ApplicationCallApiEvents.ERROR, function (event) {
-  console.log(`Call finished. Error: ${event.name}`);
+call.on(ApplicationCallApiEvents.ERROR, (event) => {
+    console.log(`Call finished. Error: ${event.name}`);
 });
 ```
 
@@ -530,9 +545,9 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 
 - `dtmf`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
   One of the allowed DTMF characters:
-  - digits: `0` to `9`
-  - letters: `A` to `D`
-  - symbols: `*` and `#`
+    - digits: `0` to `9`
+    - letters: `A` to `D`
+    - symbols: `*` and `#`
 
 ### Returns
 
@@ -809,8 +824,9 @@ applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
 
 ### Description
 
-Hangs up a call, which ends up in the party receiving a [`ApplicationCallApiEvents.HANGUP`](./ApplicationCallApiEvents#hangup) event,
-after the hangup is processed by Infobip's platform.
+Hangs up a call, which ends up in the party receiving
+a [`ApplicationCallApiEvents.HANGUP`](./ApplicationCallApiEvents#hangup) event, after the hangup is processed by
+Infobip's platform.
 
 ### Arguments
 
