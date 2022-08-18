@@ -9,6 +9,8 @@
 - [`mute(shouldMute: boolean): Promise<void>`](#mute)
 - [`muted(): boolean`](#muted)
 - [`sendDTMF(dtmf: String): Promise<void>`](#send-dtmf)
+- [`pauseIncomingVideo(): void;`](#pauseIncomingVideo)
+- [`resumeIncomingVideo(): void;`](#resumeIncomingVideo)
 - [`cameraVideo(cameraVideo: boolean): Promise<void>`](#camera-video)
 - [`hasCameraVideo(): boolean`](#has-camera-video)
 - [`screenShare(screenShare: boolean): Promise<void>`](#screen-share)
@@ -562,6 +564,72 @@ let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
     applicationCall.sendDTMF('1')
         .catch(error => console.log("Error: {}", error));
+});
+```
+
+\
+\
+<a name="pauseIncomingVideo"></a>
+
+## `pauseIncomingVideo()`
+
+### Description
+
+Stop receiving the video media of other participants.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `none`
+
+### Example
+
+```javascript
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
+applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== 'visible') {
+            console.log('Browser lost focus, stop showing remote video media.');
+            applicationCall.pauseIncomingVideo();
+        }
+    });
+});
+```
+
+\
+\
+<a name="resumeIncomingVideo"></a>
+
+## `resumeIncomingVideo()`
+
+### Description
+
+Start receiving the video media of other participants.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `none`
+
+### Example
+
+```javascript
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
+applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === 'visible') {
+            console.log('Browser got focus back, start showing remote video media again.');
+            applicationCall.resumeIncomingVideo();
+        }
+    });
 });
 ```
 
