@@ -1,5 +1,6 @@
 - [`setAudio(_audio: boolean): ConferenceOptionsBuilder`](#setAudio)
 - [`setVideo(_video: boolean): ConferenceOptionsBuilder`](#setVideo)
+- [`setAutoReconnect(_autoReconnect: boolean): ConferenceOptionsBuilder`](#setAutoReconnect)
 - [`build()`](#build)
 \
 \
@@ -52,6 +53,32 @@ Setter for the `video` field.
 ```javascript
 let conferenceOptionsBuilder = ConferenceOptions.builder();
 conferenceOptionsBuilder.setVideo(false);
+```
+
+\
+\
+<a name="setAutoReconnect"></a>
+
+## `setAutoReconnect(autoReconnect)`
+
+### Description
+
+Setter for the `autoReconnect` field.
+
+### Arguments
+
+- `autoReconnect`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+`true` if the user should not be automatically reconnected to the conference room. Disabled by default.
+
+### Returns
+
+- [`ConferenceOptionsBuilder`](./ConferenceOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let conferenceOptionsBuilder = ConferenceOptions.builder();
+conferenceOptionsBuilder.setAutoReconnect(true);
 ```
 
 \

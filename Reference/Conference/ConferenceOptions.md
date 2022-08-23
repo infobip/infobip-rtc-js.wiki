@@ -1,6 +1,7 @@
 - [`static builder(): ConferenceOptionsBuilder`](#builder)
 - [`audio(): boolean`](#audio)
 - [`video(): boolean`](#video)
+- [`autoReconnect(): boolean`](#autoReconnect)
 \
 \
 <a name="builder"></a>
@@ -76,4 +77,30 @@ Value of the `video` field.
 ```javascript
 let conferenceOptions = ConferenceOptions.builder().setAudio(false).setVideo(false).build();
 console.log(`Conference call when video is: ${conferenceOptions.video()}`);
+```
+
+\
+\
+<a name="autoReconnect"></a>
+
+## `autoReconnect()`
+
+### Description
+
+Getter for the `autoReconnect` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+Value of the `autoReconnect` field.
+
+### Example
+
+```javascript
+let conferenceOptions = ConferenceOptions.builder().setAutoReconnect(false).build();
+console.log(`Conference call when autoReconnect is: ${conferenceOptions.autoReconnect()}`);
 ```

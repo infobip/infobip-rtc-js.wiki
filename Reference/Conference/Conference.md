@@ -77,7 +77,7 @@ Configures the event handler for conference events.
 ### Arguments
 
 - `eventName`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
-  Name of call event. Allowed values are: `joined`, `left`, `error`, `user-joined`, `user-left`
+  Name of call event. Allowed values are: `joined`, `left`, `error`, `reconnecting`, `reconnected`, `user-joined`, `user-left`
   , `user-muted`, `user-unmuted`, `local-video-added`, `local-video-removed`, `local-video-updated`, `user-video-added`
   and `user-video-removed`.
 - `eventHandler`: `any` - Function that will be called when specified event occurs, with exactly one parameter being
@@ -105,6 +105,20 @@ Configures the event handler for conference events.
     event = {}
     ```
 
+  - `reconnecting` - Fires when user leaves the conference room due to issues with the connectivity, 
+     and the platform itself will try to reconnect him to the same conference room. It contains no fields.
+
+    ```javascript
+    event = {}
+    ```
+  - `reconnected` - Fires when user is reconnected to the conference room. Other conference participants receive `user-joined` events
+    in that case. It contains `stream` with audio media stream and `users` list (instances
+    of [`ConferenceUser`](./ConferenceUser) class) with already joined users in the conference room.
+
+    ```javascript
+    event = {stream: streamObject, users: [{identity: 'alice', muted: false, talking: false}]}
+    ```
+    
   - `user-joined` - Fires when another user joins the conference room. It contains `user` (instance
     of [`ConferenceUser`](./ConferenceUser) class) field.
 
