@@ -2,15 +2,15 @@
 - [`leave(): void`](#leave)
 - [`on(eventName: string, eventHandler: any)`](#on-conference)
 - [`muted(): boolean`](#muted)
-- [`hasCameraVideo(): boolean`](#hasCameraVideo)
-- [`hasScreenShare(): boolean`](#hasScreenShare)
+- [`hasCameraVideo(): boolean`](#has-camera-video)
+- [`hasScreenShare(): boolean`](#has-screen-share)
 - [`mute(shouldMute: boolean): Promise<void>`](#mute)
-- [`cameraVideo(cameraVideo: boolean): Promise<void>`](#cameraVideo)
-- [`screenShare(screenShare: boolean): Promise<void>`](#screenShare)
-- [`setAudioInputDevice(deviceId: string): Promise<void>`](#setAudioInputDevice)
-- [`setVideoInputDevice(deviceId: string): Promise<void>`](#setVideoInputDevice)
-- [`pauseIncomingVideo(): void;`](#pauseIncomingVideo)
-- [`resumeIncomingVideo(): void;`](#resumeIncomingVideo)
+- [`cameraVideo(cameraVideo: boolean): Promise<void>`](#camera-video)
+- [`screenShare(screenShare: boolean): Promise<void>`](#screen-share)
+- [`setAudioInputDevice(deviceId: string): Promise<void>`](#set-audio-input-device)
+- [`setVideoInputDevice(deviceId: string): Promise<void>`](#set-video-input-device)
+- [`pauseIncomingVideo(): void;`](#pause-incoming-video)
+- [`resumeIncomingVideo(): void;`](#resume-incoming-video)
 \
 \
 <a name="id"></a>
@@ -334,7 +334,7 @@ conference.on('joined', function (event) {
 
 \
 \
-<a name="hasCameraVideo"></a>
+<a name="has-camera-video"></a>
 
 ## `hasCameraVideo()`
 
@@ -368,7 +368,7 @@ conference.on('joined', function (event) {
 
 \
 \
-<a name="hasScreenShare"></a>
+<a name="has-screen-share"></a>
 
 ## `hasScreenShare()`
 
@@ -435,7 +435,7 @@ conference.on('joined', function (event) {
 
 \
 \
-<a name="cameraVideo"></a>
+<a name="camera-video"></a>
 
 ## `cameraVideo(cameraVideo)`
 
@@ -468,7 +468,7 @@ conference.on('joined', function (event) {
 
 \
 \
-<a name="screenShare"></a>
+<a name="screen-share"></a>
 
 ## `screenShare(screenShare)`
 
@@ -501,7 +501,7 @@ conference.on('joined', function (event) {
 
 \
 \
-<a name="setAudioInputDevice"></a>
+<a name="set-audio-input-device"></a>
 
 ## `setAudioInputDevice(deviceId)`
 
@@ -532,7 +532,7 @@ conference.on('joined', _ => {
 
 \
 \
-<a name="setVideoInputDevice"></a>
+<a name="set-video-input-device"></a>
 
 ## `setVideoInputDevice(deviceId)`
 
@@ -562,7 +562,7 @@ conference.on('joined', _ => {
 ```
 \
 \
-<a name="pauseIncomingVideo"></a>
+<a name="pause-incoming-video"></a>
 
 ## `pauseIncomingVideo()`
 
@@ -591,9 +591,10 @@ conference.on('joined', _ => {
     });
 });
 ```
+
 \
 \
-<a name="resumeIncomingVideo"></a>
+<a name="resume-incoming-video"></a>
 
 ## `resumeIncomingVideo()`
 

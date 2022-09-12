@@ -1,10 +1,10 @@
-- [`setAudio(_audio: boolean): ConferenceOptionsBuilder`](#setAudio)
-- [`setVideo(_video: boolean): ConferenceOptionsBuilder`](#setVideo)
-- [`setAutoReconnect(_autoReconnect: boolean): ConferenceOptionsBuilder`](#setAutoReconnect)
+- [`setAudio(_audio: boolean): ConferenceOptionsBuilder`](#set-audio)
+- [`setVideo(_video: boolean): ConferenceOptionsBuilder`](#set-video)
+- [`setAutoReconnect(_autoReconnect: boolean): ConferenceOptionsBuilder`](#set-auto-reconnect)
 - [`build()`](#build)
 \
 \
-<a name="setAudio"></a>
+<a name="set-audio"></a>
 
 ## `setAudio(audio)`
 
@@ -31,7 +31,7 @@ conferenceOptionsBuilder.setAudio(false);
 
 \
 \
-<a name="setVideo"></a>
+<a name="set-video"></a>
 
 ## `setVideo(video)`
 
@@ -57,7 +57,7 @@ conferenceOptionsBuilder.setVideo(false);
 
 \
 \
-<a name="setAutoReconnect"></a>
+<a name="set-auto-reconnect"></a>
 
 ## `setAutoReconnect(autoReconnect)`
 

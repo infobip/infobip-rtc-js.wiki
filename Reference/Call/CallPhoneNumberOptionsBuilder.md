@@ -1,10 +1,10 @@
-- [`setFrom(_from: string): CallPhoneNumberOptionsBuilder`](#setFrom)
-- [`setAudio(audio: boolean): CallPhoneNumberOptionsBuilder`](#setAudio)
-- [`setRecording(recording: RecordingOptions): CallPhoneNumberOptionsBuilder`](#setRecording)
+- [`setFrom(_from: string): CallPhoneNumberOptionsBuilder`](#set-from)
+- [`setAudio(audio: boolean): CallPhoneNumberOptionsBuilder`](#set-audio)
+- [`setRecording(recording: RecordingOptions): CallPhoneNumberOptionsBuilder`](#set-recording)
 - [`build()`](#build)
 \
 \
-<a name="setFrom"></a>
+<a name="set-from"></a>
 
 ## `setFrom(from)`
 
@@ -30,7 +30,7 @@ callPhoneNumberOptionsBuilder.setFrom('33712345678');
 
 \
 \
-<a name="setAudio"></a>
+<a name="set-audio"></a>
 
 ## `setAudio(audio)`
 
@@ -56,7 +56,7 @@ callPhoneNumberOptionsBuilder.setAudio(false);
 
 \
 \
-<a name="setRecording"></a>
+<a name="set-recording"></a>
 
 ## `setRecording(recording)`
 

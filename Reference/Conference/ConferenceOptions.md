@@ -1,7 +1,7 @@
 - [`static builder(): ConferenceOptionsBuilder`](#builder)
 - [`audio(): boolean`](#audio)
 - [`video(): boolean`](#video)
-- [`autoReconnect(): boolean`](#autoReconnect)
+- [`autoReconnect(): boolean`](#auto-reconnect)
 \
 \
 <a name="builder"></a>
@@ -81,7 +81,7 @@ console.log(`Conference call when video is: ${conferenceOptions.video()}`);
 
 \
 \
-<a name="autoReconnect"></a>
+<a name="auto-reconnect"></a>
 
 ## `autoReconnect()`
 

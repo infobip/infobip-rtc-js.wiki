@@ -1,10 +1,10 @@
 # `extends` [`Call`](./Call)
 
-- [`accept(options?: CallOptions): void`](#acceptWithOptions)
+- [`accept(options?: CallOptions): void`](#accept-with-options)
 - [`decline(): void`](#decline)
 \
 \
-<a name="acceptWithOptions"></a>
+<a name="accept-with-options"></a>
 
 ## `accept(options?)`
 

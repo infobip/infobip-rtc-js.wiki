@@ -1,9 +1,9 @@
-- [`setVideo(_video: boolean):RecordingOptionsBuilder`](#setVideo)
-- [`setAudio(_audio: boolean):RecordingOptionsBuilder`](#setAudio)
+- [`setVideo(_video: boolean):RecordingOptionsBuilder`](#set-video)
+- [`setAudio(_audio: boolean):RecordingOptionsBuilder`](#set-audio)
 - [`build()`](#build)
 \
 \
-<a name="setVideo"></a>
+<a name="set-video"></a>
 
 ## `setVideo(video)`
 
@@ -29,7 +29,7 @@ recordingOptionsBuilder.setVideo(true);
 
 \
 \
-<a name="setAudio"></a>
+<a name="set-audio"></a>
 
 ## `setAudio(audio)`
 

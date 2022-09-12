@@ -2,26 +2,26 @@
 - [`hangup(): void`](#hangup)
 - [`on(event: string, eventHandler: any): void`](#on-call)
 - [`mute(shouldMute: boolean): Promise<void>`](#mute)
-- [`sendDTMF(dtmf: string): Promise<void>`](#sendDTMF)
+- [`sendDTMF(dtmf: string): Promise<void>`](#send-dtmf)
 - [`muted(): boolean`](#muted)
 - [`status(): CallStatus`](#status)
-- [`correlationId(): string`](#correlationId)
+- [`correlationId(): string`](#correlation-id)
 - [`duration(): number`](#duration)
-- [`startTime(): Date`](#startTime)
-- [`establishTime(): Date`](#establishTime)
-- [`endTime(): Date`](#endTime)
-- [`localVideo(localVideo: boolean): Promise<void>`](#localVideo)
-- [`hasLocalVideo(): boolean`](#hasLocalVideo)
-- [`hasRemoteVideo(): boolean`](#hasRemoteVideo)
-- [`screenShare(screenShare: boolean): Promise<void>`](#shareScreen)
-- [`hasScreenShare(): boolean`](#hasScreenShare)
+- [`startTime(): Date`](#start-time)
+- [`establishTime(): Date`](#establish-time)
+- [`endTime(): Date`](#end-time)
+- [`localVideo(localVideo: boolean): Promise<void>`](#local-video)
+- [`hasLocalVideo(): boolean`](#has-local-video)
+- [`hasRemoteVideo(): boolean`](#has-remote-video)
+- [`screenShare(screenShare: boolean): Promise<void>`](#share-screen)
+- [`hasScreenShare(): boolean`](#has-screen-share)
 - [`source(): User`](#source)
 - [`destination(): User`](#destination)
-- [`getRecordingOptions(): RecordingOptions`](#getRecordingOptions)
-- [`setAudioInputDevice(deviceId: string): Promise<void>`](#setAudioInputDevice)
-- [`setVideoInputDevice(deviceId: string: Promise<void>)`](#setVideoInputDevice)
-- [`cameraOrientation(): CameraOrientation`](#cameraOrientation)
-- [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#setCameraOrientation)
+- [`getRecordingOptions(): RecordingOptions`](#get-recording-options)
+- [`setAudioInputDevice(deviceId: string): Promise<void>`](#set-audio-input-device)
+- [`setVideoInputDevice(deviceId: string: Promise<void>)`](#set-video-input-device)
+- [`cameraOrientation(): CameraOrientation`](#camera-orientation)
+- [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
 \
 \
 <a name="id"></a>
@@ -260,7 +260,7 @@ call.on('established', _ => {
 
 \
 \
-<a name="sendDTMF"></a>
+<a name="send-dtmf"></a>
 
 ## `sendDTMF(dtmf)`
 
@@ -349,7 +349,7 @@ console.log(`Call status: ${call.status()}`);
 
 \
 \
-<a name="correlationId"></a>
+<a name="correlation-id"></a>
 
 ## `correlationId()`
 
@@ -408,7 +408,7 @@ call.on('hangup', _ => {
 
 \
 \
-<a name="startTime"></a>
+<a name="start-time"></a>
 
 ## `startTime()`
 
@@ -435,7 +435,7 @@ console.log(`Start time: ${call.startTime()}`);
 
 \
 \
-<a name="establishTime"></a>
+<a name="establish-time"></a>
 
 ## `establishTime()`
 
@@ -464,7 +464,7 @@ call.on('established', _ => {
 
 \
 \
-<a name="endTime"></a>
+<a name="end-time"></a>
 
 ## `endTime()`
 
@@ -498,7 +498,7 @@ call.on('hangup', _ => {
 
 \
 \
-<a name="localVideo"></a>
+<a name="local-video"></a>
 
 ## `localVideo(localVideo)`
 
@@ -529,7 +529,7 @@ call.on('established', _ => {
 
 \
 \
-<a name="hasLocalVideo"></a>
+<a name="has-local-video"></a>
 
 ## `hasLocalVideo()`
 
@@ -558,7 +558,7 @@ console.log(`Making ${callType} outgoing call.`);
 
 \
 \
-<a name="hasRemoteVideo"></a>
+<a name="has-remote-video"></a>
 
 ## `hasRemoteVideo()`
 
@@ -588,7 +588,7 @@ infobipRTC.on('incoming-call', function (incomingCallEvent) {
 
 \
 \
-<a name="shareScreen"></a>
+<a name="share-screen"></a>
 
 ## `screenShare(screenShare)`
 
@@ -627,7 +627,7 @@ call.on('updated', _ => {
 
 \
 \
-<a name="hasScreenShare"></a>
+<a name="has-screen-share"></a>
 
 ## `hasScreenShare()`
 
@@ -715,7 +715,7 @@ console.log(`Calling ${outgoingCall.destination().identity()}`);
 
 \
 \
-<a name="getRecordingOptions"></a>
+<a name="get-recording-options"></a>
 
 ## `getRecordingOptions()`
 
@@ -743,7 +743,7 @@ call.on('established', _ => {
 
 \
 \
-<a name="setAudioInputDevice"></a>
+<a name="set-audio-input-device"></a>
 
 ## `setAudioInputDevice(deviceId)`
 
@@ -774,7 +774,7 @@ call.on('established', _ => {
 
 \
 \
-<a name="setVideoInputDevice"></a>
+<a name="set-video-input-device"></a>
 
 ## `setVideoInputDevice(deviceId)`
 
@@ -805,7 +805,7 @@ call.on('established', _ => {
 
 \
 \
-<a name="cameraOrientation"></a>
+<a name="camera-orientation"></a>
 
 ## `cameraOrientation()`
 
@@ -832,7 +832,7 @@ console.log(`Camera orientation is: ${call.cameraOrientation()}`);
 
 \
 \
-<a name="setCameraOrientation"></a>
+<a name="set-camera-orientation"></a>
 
 ## `setCameraOrientation(cameraOrientation)`
 

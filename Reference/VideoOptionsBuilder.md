@@ -1,8 +1,8 @@
-- [`setCameraOrientation(_cameraOrientation: CameraOrientation): VideoOptionsBuilder`](#setCameraOrientation)
+- [`setCameraOrientation(_cameraOrientation: CameraOrientation): VideoOptionsBuilder`](#set-camera-orientation)
 - [`build()`](#build)
 \
 \
-<a name="setCameraOrientation"></a>
+<a name="set-camera-orientation"></a>
 
 ## `setCameraOrientation(cameraOrientation)`
 

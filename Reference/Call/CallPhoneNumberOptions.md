@@ -33,7 +33,7 @@ let callPhoneNumberOptions = callPhoneNumberOptionsBuilder.build();
 
 ## `from()`
 
-### Descriptions
+### Description
 
 Getter for the `from` field.
 

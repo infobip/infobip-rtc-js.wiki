@@ -1,5 +1,5 @@
 - [`identity`](#identity)
-- [`displayName`](#displayName)
+- [`displayName`](#display-name)
 - [`muted`](#muted)
 - [`talking`](#talking)
 \
@@ -30,7 +30,7 @@ console.log(`User with identity: ${conferenceUser.identity}`);
 
 \
 \
-<a name="displayName"></a>
+<a name="display-name"></a>
 
 ## `displayName`
 

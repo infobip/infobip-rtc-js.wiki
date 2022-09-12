@@ -1,8 +1,8 @@
-- [`incomingCall(): Call`](#incomingCall)
-- [`customData(): any`](#customData)
+- [`incomingCall(): Call`](#incoming-call)
+- [`customData(): any`](#custom-data)
 \
 \
-<a name="incomingCall"></a>
+<a name="incoming-call"></a>
 
 ## `incomingCall()`
 
@@ -29,7 +29,7 @@ infobipRTC.on('incoming-call', function (incomingCallEvent) {
 
 \
 \
-<a name="customData"></a>
+<a name="custom-data"></a>
 
 ## `customData()`
 

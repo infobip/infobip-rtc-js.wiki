@@ -1,6 +1,6 @@
 - [`constructor(private _identity: string, private _displayName: string)`](#constructor)
 - [`identity(): string`](#identity)
-- [`displayName(): string`](#displayName)
+- [`displayName(): string`](#display-name)
 \
 \
 <a name="constructor"></a>
@@ -63,7 +63,7 @@ console.log(`User with identity: ${registeredUser.identity()}`);
 
 \
 \
-<a name="displayName"></a>
+<a name="display-name"></a>
 
 ## `displayName(): string`
 

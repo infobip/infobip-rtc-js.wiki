@@ -1,5 +1,5 @@
 - [`static builder(): VideoOptionsBuilder`](#builder)
-- [`cameraOrientation(): CameraOrientation`](#cameraOrientation)
+- [`cameraOrientation(): CameraOrientation`](#camera-orientation)
 \
 \
 <a name="builder"></a>
@@ -27,7 +27,7 @@ let videoOptions = videoOptionsBuilder.build();
 
 \
 \
-<a name="cameraOrientation"></a>
+<a name="camera-orientation"></a>
 
 ## `cameraOrientation()`
 

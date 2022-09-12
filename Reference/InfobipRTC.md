@@ -5,22 +5,22 @@
 
 #### Call:
 
-- [`call(identity: string, options?: CallOptions): OutgoingCall`](#callWebRTC)
-- [`callPhoneNumber(phoneNumber: string, options?: CallPhoneNumberOptions): OutgoingCall`](#callPhoneNumber)
-- [`callSIP(destination: string, options?: CallOptions): OutgoingCall`](#callSIP)
-- [`callDynamicDestination(options?: CallOptions): OutgoingCall`](#callDynamicDestination) <img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15" />
-- [`callConversations(options?: CallOptions): OutgoingCall`](#callConversations)
-- [`getAudioInputDevices(): Promise<MediaDeviceInfo[]>`](#getAudioInputDevices)
-- [`getAudioOutputDevices(): Promise<MediaDeviceInfo[]>`](#getAudioOutputDevices)
-- [`getVideoInputDevices(): Promise<MediaDeviceInfo[]>`](#getVideoInputDevices)
-- [`setAudioInputDevice(deviceId: string)`](#setAudioInputDevice)
-- [`setVideoInputDevice(deviceId: string)`](#setVideoInputDevice)
-- [`unsetAudioInputDevice(deviceId: string)`](#unsetAudioInputDevice)
-- [`unsetVideoInputDevice(deviceId: string)`](#unsetVideoInputDevice)
+- [`call(identity: string, options?: CallOptions): OutgoingCall`](#call-webrtc)
+- [`callPhoneNumber(phoneNumber: string, options?: CallPhoneNumberOptions): OutgoingCall`](#call-phone-number)
+- [`callSIP(destination: string, options?: CallOptions): OutgoingCall`](#call-sip)
+- [`callDynamicDestination(options?: CallOptions): OutgoingCall`](#call-dynamic-destination) <img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15" />
+- [`callConversations(options?: CallOptions): OutgoingCall`](#call-conversations)
+- [`getAudioInputDevices(): Promise<MediaDeviceInfo[]>`](#get-audio-input-devices)
+- [`getAudioOutputDevices(): Promise<MediaDeviceInfo[]>`](#get-audio-output-devices)
+- [`getVideoInputDevices(): Promise<MediaDeviceInfo[]>`](#get-video-input-devices)
+- [`setAudioInputDevice(deviceId: string)`](#set-audio-input-device)
+- [`setVideoInputDevice(deviceId: string)`](#set-video-input-device)
+- [`unsetAudioInputDevice(deviceId: string)`](#unset-audio-input-device)
+- [`unsetVideoInputDevice(deviceId: string)`](#unset-video-input-device)
 
 #### Conference:
 
-- [`joinConference(conferenceId: string, options?: ConferenceOptions): Conference`](#joinConference) <img src="https://img.shields.io/badge/-Early_access-yellow" height="15" />
+- [`joinConference(conferenceId: string, options?: ConferenceOptions): Conference`](#join-conference) <img src="https://img.shields.io/badge/-Early_access-yellow" height="15" />
 
 #### Calls API:
 
@@ -195,7 +195,7 @@ infobipRTC.on('incoming-call', function (event) {
 
 \
 \
-<a name="callWebRTC"></a>
+<a name="call-webrtc"></a>
 
 ## `call(identity, options?)`
 
@@ -249,7 +249,7 @@ let call = infobipRTC.call('alice', callOptions);
 
 \
 \
-<a name="callPhoneNumber"></a>
+<a name="call-phone-number"></a>
 
 ## `callPhoneNumber(phoneNumber, options?)`
 
@@ -296,7 +296,7 @@ let call = infobipRTC.callPhoneNumber('41793026727', callPhoneNumberOptions);
 
 \
 \
-<a name="callSIP"></a>
+<a name="call-sip"></a>
 
 ## `callSIP(destination, options?)`
 
@@ -341,7 +341,7 @@ let call = infobipRTC.callSIP('alice', callOptions);
 
 \
 \
-<a name="callDynamicDestination"></a>
+<a name="call-dynamic-destination"></a>
 
 ## `callDynamicDestination(options?)` <img src="https://img.shields.io/badge/-Deprecated-lightgrey" />
 
@@ -414,7 +414,7 @@ let call = infobipRTC.callDynamicDestination(CallOptions.builder().setCustomData
 
 \
 \
-<a name="callConversations"></a>
+<a name="call-conversations"></a>
 
 ## `callConversations(options?)`
 
@@ -466,7 +466,7 @@ let call = infobipRTC.callConversations(callOptions);
 
 \
 \
-<a name="getAudioInputDevices"></a>
+<a name="get-audio-input-devices"></a>
 
 ## `getAudioInputDevices()`
 
@@ -497,7 +497,7 @@ infobipRTC.getAudioInputDevices()
 
 \
 \
-<a name="getAudioOutputDevices"></a>
+<a name="get-audio-output-devices"></a>
 
 ## `getAudioOutputDevices()`
 
@@ -528,7 +528,7 @@ infobipRTC.getAudioOutputDevices()
 
 \
 \
-<a name="getVideoInputDevices"></a>
+<a name="get-video-input-devices"></a>
 
 ## `getVideoInputDevices()`
 
@@ -559,7 +559,7 @@ infobipRTC.getVideoInputDevices()
 
 \
 \
-<a name="setAudioInputDevice"></a>
+<a name="set-audio-input-device"></a>
 
 ## `setAudioInputDevice(deviceId)`
 
@@ -586,7 +586,7 @@ infobipRTC.setAudioInputDevice('audioDeviceId');
 
 \
 \
-<a name="setVideoInputDevice"></a>
+<a name="set-video-input-device"></a>
 
 ## `setVideoInputDevice(deviceId)`
 
@@ -613,7 +613,7 @@ infobipRTC.setVideoInputDevice('videoDeviceId');
 
 \
 \
-<a name="unsetAudioInputDevice"></a>
+<a name="unset-audio-input-device"></a>
 
 ## `unsetAudioInputDevice(deviceId)`
 
@@ -641,7 +641,7 @@ infobipRTC.unsetAudioInputDevice('audioDeviceId');
 
 \
 \
-<a name="unsetVideoInputDevice"></a>
+<a name="unset-video-input-device"></a>
 
 ## `unsetVideoInputDevice(deviceId)`
 
@@ -669,7 +669,7 @@ infobipRTC.unsetVideoInputDevice('videoDeviceId');
 
 \
 \
-<a name="joinConference"></a>
+<a name="join-conference"></a>
 
 ## `joinConference(conferenceId, options?)` <img src="https://img.shields.io/badge/-Early_access-yellow" />
 

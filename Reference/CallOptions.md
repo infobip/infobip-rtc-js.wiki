@@ -2,8 +2,8 @@
 - [`audio(): boolean`](#audio)
 - [`video(): boolean`](#video)
 - [`recording(): RecordingOptions`](#recording)
-- [`videoOptions(): VideoOptions`](#videoOptions)
-- [`customData(): any`](#customData)
+- [`videoOptions(): VideoOptions`](#video-options)
+- [`customData(): any`](#custom-data)
 \
 \
 <a name="builder"></a>
@@ -109,7 +109,7 @@ let callOptions = CallOptions.builder().setVideo(true).setRecording(recordingOpt
 
 \
 \
-<a name="videoOptions"></a>
+<a name="video-options"></a>
 
 ## `videoOptions()`
 
@@ -135,7 +135,7 @@ let callOptions = CallOptions.builder().setVideo(true).setVideoOptions(videoOpti
 
 \
 \
-<a name="customData"></a>
+<a name="custom-data"></a>
 
 ## `customData()`
 

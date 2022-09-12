@@ -1,12 +1,12 @@
-- [`setVideo(_video: boolean): CallOptionsBuilder`](#setVideo)
-- [`setAudio(_audio: boolean): CallOptionsBuilder`](#setAudio)
-- [`setRecording(_recording: RecordingOptions): CallOptionsBuilder`](#setRecording)
-- [`setVideoOptions(_videoOptions: VideoOptions): CallOptionsBuilder`](#setVideoOptions)
-- [`setCustomData(_customData: any): CallOptionsBuilder`](#setCustomData)
+- [`setVideo(_video: boolean): CallOptionsBuilder`](#set-video)
+- [`setAudio(_audio: boolean): CallOptionsBuilder`](#set-audio)
+- [`setRecording(_recording: RecordingOptions): CallOptionsBuilder`](#set-recording)
+- [`setVideoOptions(_videoOptions: VideoOptions): CallOptionsBuilder`](#set-video-options)
+- [`setCustomData(_customData: any): CallOptionsBuilder`](#set-custom-data)
 - [`build()`](#build)
 \
 \
-<a name="setVideo"></a>
+<a name="set-video"></a>
 
 ## `setVideo(video)`
 
@@ -32,7 +32,7 @@ callOptionsBuilder.setVideo(true);
 
 \
 \
-<a name="setAudio"></a>
+<a name="set-audio"></a>
 
 ## `setAudio(audio)`
 
@@ -59,7 +59,7 @@ callOptionsBuilder.setAudio(false);
 
 \
 \
-<a name="setRecording"></a>
+<a name="set-recording"></a>
 
 ## `setRecording(recording)`
 
@@ -85,7 +85,7 @@ callOptionsBuilder.setRecording(recording);
 
 \
 \
-<a name="setVideoOptions"></a>
+<a name="set-video-options"></a>
 
 ## `setVideoOptions(videoOptions)`
 
@@ -111,7 +111,7 @@ callOptionsBuilder.setVideoOptions(videoOptions);
 
 \
 \
-<a name="setCustomData"></a>
+<a name="set-custom-data"></a>
 
 ## `setCustomData(customData)`
 
