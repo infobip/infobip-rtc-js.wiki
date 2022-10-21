@@ -2,6 +2,7 @@
 - [`audio(): boolean`](#audio)
 - [`video(): boolean`](#video)
 - [`recording(): RecordingOptions`](#recording)
+- [`audioOptions(): AudioOptions`](#audio-options)
 - [`videoOptions(): VideoOptions`](#video-options)
 - [`customData(): any`](#custom-data)
 \
@@ -109,6 +110,32 @@ let callOptions = CallOptions.builder().setVideo(true).setRecording(recordingOpt
 
 \
 \
+<a name="audio-options"></a>
+
+## `audioOptions()`
+
+### Description
+
+Getter for the `audioOptions` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`AudioOptions`](./AudioOptions) - Value of the `AudioOptions` field indicating what configuration should be used for
+  the audio.
+
+### Example
+
+```javascript
+let audioOptions = AudioOptions.builder().setAudio(true).build();
+let callOptions = CallOptions.builder().setAudioOptions(audioOptions).build();
+```
+
+\
+\
 <a name="video-options"></a>
 
 ## `videoOptions()`
@@ -123,8 +150,8 @@ Getter for the `videoOptions` field.
 
 ### Returns
 
-- [`VideoOptions`](./VideoOptions) -
-Value of the `VideoOptions` field indicating what configuration should be used for the local video.
+- [`VideoOptions`](./VideoOptions) - Value of the `VideoOptions` field indicating what configuration should be used for
+  the local video.
 
 ### Example
 

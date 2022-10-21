@@ -1,5 +1,7 @@
 - [`setCameraOrientation(_cameraOrientation: CameraOrientation): VideoOptionsBuilder`](#set-camera-orientation)
+- [`setVideoFilterFactory(videoFilterFactory: VideoFilterFactory): VideoOptionsBuilder`](#set-video-filter-factory)
 - [`build()`](#build)
+
 \
 \
 <a name="set-camera-orientation"></a>
@@ -24,6 +26,32 @@ Setter for the `cameraOrientation` field.
 ```javascript
 let videoOptionsBuilder = VideoOptions.builder();
 videoOptionsBuilder.setCameraOrientation(CameraOrientation.BACK);
+```
+
+\
+\
+<a name="set-video-filter-factory"></a>
+
+## `setVideoFilterFactory(videoFilterFactory)`
+
+### Description
+
+Setter for the `videoFilterFactory` field.
+
+### Arguments
+
+- `videoFilterFactory`: [`VideoFilterFactory`](./VideoFilterFactory) - Creator function which,
+  when called, returns a new object instance implementing the [`VideoFilter`](./VideoFilter) interface.
+
+### Returns
+
+- [`VideoOptionsBuilder`](./VideoOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let videoOptionsBuilder = VideoOptions.builder();
+videoOptionsBuilder.setVideoFilterFactory(() => createVideoFilterImplementation());
 ```
 
 \

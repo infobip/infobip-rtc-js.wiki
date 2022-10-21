@@ -715,7 +715,7 @@ Makes an outgoing application call through Infobip's Calls platform to your appl
 
 ### Returns
 
-- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
+- [`ApplicationCall`](./Calls-API/ApplicationCall) - Instance of the `ApplicationCall`.
 
 ### Examples
 
@@ -724,7 +724,7 @@ Makes an outgoing application call through Infobip's Calls platform to your appl
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
-let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', CallOptions.builder().setAudio(true).build());
 ```
 
 - Example of initiating video call:

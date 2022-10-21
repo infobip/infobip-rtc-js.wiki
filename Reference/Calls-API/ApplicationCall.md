@@ -17,6 +17,8 @@
 - [`hasScreenShare(): boolean`](#has-screen-share)
 - [`setAudioInputDevice(deviceId: String): Promise<void>`](#set-audio-input-device)
 - [`setVideoInputDevice(deviceId: String: Promise<void>)`](#set-video-input-device)
+- [`setAudioFilter(audioFilter: AudioFilter): Promise<void>`](#set-audio-filter)
+- [`setVideoFilter(videoFilter: VideoFilter): Promise<void>`](#set-video-filter)
 - [`cameraOrientation(): CameraOrientation`](#camera-orientation)
 - [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
 - [`hangup(): void`](#hangup)
@@ -59,7 +61,7 @@ Configures the event handler for application call events.
 
 ### Arguments
 
-- `eventName`: [`ApplicationCallApiEvents`](./ApplicationCallApiEvents.md) -
+- `eventName`: [`ApplicationCallApiEvents`](./ApplicationCallApiEvents) -
   Name of the application call event. Allowed values are shown
   in [`ApplicationCallApiEvents`](./ApplicationCallApiEvents).
 - `eventHandler`: `any` - Function that will be called when specified event occurs, with exactly one parameter being
@@ -826,6 +828,62 @@ applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
     applicationCall.setVideoInputDevice('videoDeviceId')
         .catch(error => console.log("Error: {}", error));
 });
+```
+
+\
+\
+<a name="set-audio-filter"></a>
+
+## `setAudioFilter(audioFilter)`
+
+### Description
+
+Sets the audio filter to be used during the call.
+
+### Arguments
+
+- `audioFilter`: [`AudioFilter`](../AudioFilter) - An object instance which implements the `AudioFilter` interface.
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves once the filter has been applied to the current audio stream.
+
+### Example
+
+```javascript
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
+let audioFilter = createAudioFilterImplementation();
+applicationCall.setAudioFilter(audioFilter);
+```
+
+\
+\
+<a name="set-video-filter"></a>
+
+## `setVideoFilter(videoFilter)`
+
+### Description
+
+Sets the video filter to be used during the video call.
+
+### Arguments
+
+- `videoFilter`: [`VideoFilter`](../VideoFilter) - An object instance which implements the `VideoFilter` interface.
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves once the filter has been applied to the current video stream.
+
+### Example
+
+```javascript
+let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', CallOptions.Builder.setVideo(true).build());
+let videoFilter = createVideoFilterImplementation();
+applicationCall.setVideoFilter(videoFilter);
 ```
 
 \

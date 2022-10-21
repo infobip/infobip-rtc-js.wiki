@@ -22,13 +22,11 @@ import {InfobipRTC} from "infobip-rtc";
 You can include our distribution file in your JavaScript from our CDN:
 
 ```html
-
-<script src="//rtc.cdn.infobip.com/0.2.7/infobip.rtc.js"></script>
+<script src="//rtc.cdn.infobip.com/1.14.9/infobip.rtc.js"></script>
 ```
 
 The latest tag is also available:
 
 ```html
-
 <script src="//rtc.cdn.infobip.com/latest/infobip.rtc.js"></script>
 ```
