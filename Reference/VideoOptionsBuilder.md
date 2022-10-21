@@ -40,8 +40,8 @@ Setter for the `videoFilterFactory` field.
 
 ### Arguments
 
-- `videoFilterFactory`: [`VideoFilterFactory`](./Calls-API/VideoFilterFactory) - Creator function which,
-  when called, returns a new object instance implementing the [`VideoFilter`](./Calls-API/VideoFilter) interface.
+- `videoFilterFactory`: [`VideoFilterFactory`](./VideoFilterFactory) - Creator function which,
+  when called, returns a new object instance implementing the [`VideoFilter`](./VideoFilter) interface.
 
 ### Returns
 

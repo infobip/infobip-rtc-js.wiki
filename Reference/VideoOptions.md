@@ -68,8 +68,8 @@ Getter for the `videoFilterFactory` field.
 
 ### Returns
 
-- [`VideoFilterFactory`](./Calls-API/VideoFilterFactory) - Value of the `videoFilterFactory` field representing a creator function
-  which, when called, returns a new object instance implementing the [`VideoFilter`](./Calls-API/VideoFilter) interface.
+- [`VideoFilterFactory`](./VideoFilterFactory) - Value of the `videoFilterFactory` field representing a creator function
+  which, when called, returns a new object instance implementing the [`VideoFilter`](./VideoFilter) interface.
 
 ### Example
 

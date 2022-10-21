@@ -124,7 +124,7 @@ Getter for the `audioOptions` field.
 
 ### Returns
 
-- [`AudioOptions`](./Calls-API/AudioOptions) - Value of the `AudioOptions` field indicating what configuration should be used for
+- [`AudioOptions`](./AudioOptions) - Value of the `AudioOptions` field indicating what configuration should be used for
   the audio.
 
 ### Example

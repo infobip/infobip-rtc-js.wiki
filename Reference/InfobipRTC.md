@@ -715,7 +715,7 @@ Makes an outgoing application call through Infobip's Calls platform to your appl
 
 ### Returns
 
-- [`ApplicationCall`](./Calls-API/ApplicationCall) - Instance of the `ApplicationCall`.
+- [`ApplicationCall`](./ApplicationCall) - Instance of the `ApplicationCall`.
 
 ### Examples
 
