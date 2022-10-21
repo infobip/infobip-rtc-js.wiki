@@ -7,9 +7,9 @@ and actual phone device.
 We have prepared few tutorials for you to get started:
 
 - [Prerequisites](Prerequisites)
-  - [First-time setup](Setup)
-  - [Getting the SDK](Getting-SDK)
-  - [Authentication](Authentication)
+    - [First-time setup](Setup)
+    - [Getting the SDK](Getting-SDK)
+    - [Authentication](Authentication)
 - [Events](Events)
 - [Video Distribution](Video-distribution)
 - [Integration with Calls API](Integration-with-Calls-API)
@@ -54,3 +54,9 @@ Reference documentation is also available:
 - [WebrtcEndpoint](WebrtcEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [PhoneEndpoint](PhoneEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [SipEndpoint](SipEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [AudioOptions](AudioOptions) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [AudioOptionsBuilder](AudioOptionsBuilder) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [AudioFilter](AudioFilter) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [AudioFilterFactory](AudioFilterFactory) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [VideoFilter](VideoFilter) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [VideoFilterFactory](VideoFilterFactory) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />

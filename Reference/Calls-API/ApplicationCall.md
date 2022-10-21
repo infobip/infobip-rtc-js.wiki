@@ -842,7 +842,7 @@ Sets the audio filter to be used during the call.
 
 ### Arguments
 
-- `audioFilter`: [`AudioFilter`](../AudioFilter) - An object instance which implements the `AudioFilter` interface.
+- `audioFilter`: [`AudioFilter`](./AudioFilter) - An object instance which implements the `AudioFilter` interface.
 
 ### Returns
 
@@ -870,7 +870,7 @@ Sets the video filter to be used during the video call.
 
 ### Arguments
 
-- `videoFilter`: [`VideoFilter`](../VideoFilter) - An object instance which implements the `VideoFilter` interface.
+- `videoFilter`: [`VideoFilter`](./VideoFilter) - An object instance which implements the `VideoFilter` interface.
 
 ### Returns
 

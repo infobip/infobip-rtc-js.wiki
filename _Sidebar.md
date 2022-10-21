@@ -45,3 +45,9 @@
 - [WebrtcEndpoint](WebrtcEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [PhoneEndpoint](PhoneEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
 - [SipEndpoint](SipEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [AudioOptions](AudioOptions) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [AudioOptionsBuilder](AudioOptionsBuilder) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [AudioFilter](AudioFilter) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [AudioFilterFactory](AudioFilterFactory) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [VideoFilter](VideoFilter) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
+- [VideoFilterFactory](VideoFilterFactory) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
