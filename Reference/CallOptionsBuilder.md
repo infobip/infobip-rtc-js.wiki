@@ -123,9 +123,6 @@ Setter for the `customData` field.
 
 - `customData`: `any` - Object containing custom additional information.
 Empty by default. This object will be forwarded to the other peer in the incoming call event.
-In case of using the [`callDynamicDestination`](./InfobipRTC#callDynamicDestination)
-<img src="https://img.shields.io/badge/-Deprecated-lightgrey" height="15" /> method
-this is the object that will be passed to your HTTP API when dynamically resolving destination.
 
 ### Returns
 
