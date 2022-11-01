@@ -1,5 +1,5 @@
 - [`setAudioFilterFactory(audioFilterFactory: AudioFilterFactory): AudioOptionsBuilder`](#set-audio-filter-factory)
-- [`build()`](#build)
+- [`build(): AudioOptions`](#build)
 
 \
 \

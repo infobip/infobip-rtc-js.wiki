@@ -3,7 +3,7 @@
 - [`from(): String`](#from)
 - [`fromDisplayName(): String`](#from-display-name)
 - [`accept(options?: CallOptions): void`](#accept)
-- [`decline(): void`](#decline)
+- [`decline(options?: DeclineOptions): void`](#decline)
 \
 \
 <a name="from"></a>
@@ -93,7 +93,7 @@ infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
 \
 <a name="decline"></a>
 
-## `decline()`
+## `decline(options?: DeclineOptions)`
 
 ### Description
 
@@ -101,7 +101,7 @@ Declines the incoming call.
 
 ### Arguments
 
-- `none`
+- `options`: [`DeclineOptions`](./DeclineOptions) - Optional additional option to decline an incoming call on all devices. 
 
 ### Returns
 
@@ -112,6 +112,6 @@ Declines the incoming call.
 ```javascript
 let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
-    incomingApplicationCallEvent.incomingCall().decline();
+    incomingApplicationCallEvent.incomingCall().decline(DeclineOptions.builder().setDeclineOnAllDevices(true).build());
 });
 ```

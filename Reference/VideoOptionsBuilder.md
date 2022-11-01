@@ -1,6 +1,6 @@
 - [`setCameraOrientation(_cameraOrientation: CameraOrientation): VideoOptionsBuilder`](#set-camera-orientation)
 - [`setVideoFilterFactory(videoFilterFactory: VideoFilterFactory): VideoOptionsBuilder`](#set-video-filter-factory)
-- [`build()`](#build)
+- [`build(): VideoOptions`](#build)
 
 \
 \

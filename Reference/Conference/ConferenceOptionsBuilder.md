@@ -1,7 +1,7 @@
 - [`setAudio(_audio: boolean): ConferenceOptionsBuilder`](#set-audio)
 - [`setVideo(_video: boolean): ConferenceOptionsBuilder`](#set-video)
 - [`setAutoReconnect(_autoReconnect: boolean): ConferenceOptionsBuilder`](#set-auto-reconnect)
-- [`build()`](#build)
+- [`build(): ConferenceOptions`](#build)
 \
 \
 <a name="set-audio"></a>

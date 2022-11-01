@@ -1,7 +1,7 @@
 - [`setFrom(_from: string): CallPhoneNumberOptionsBuilder`](#set-from)
 - [`setAudio(audio: boolean): CallPhoneNumberOptionsBuilder`](#set-audio)
 - [`setRecording(recording: RecordingOptions): CallPhoneNumberOptionsBuilder`](#set-recording)
-- [`build()`](#build)
+- [`build(): CallPhoneNumberOptions`](#build)
 \
 \
 <a name="set-from"></a>

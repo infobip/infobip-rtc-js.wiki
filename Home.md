@@ -32,6 +32,8 @@ Reference documentation is also available:
 - [CameraOrientation](CameraOrientation)
 - [CallPhoneNumberOptions](CallPhoneNumberOptions)
 - [CallPhoneNumberOptionsBuilder](CallPhoneNumberOptionsBuilder)
+- [DeclineOptions](DeclineOptions)
+- [DeclineOptionsBuilder](DeclineOptionsBuilder)
 - [CallStatus](CallStatus)
 - [HangupStatus](HangupStatus)
 - [User](User)

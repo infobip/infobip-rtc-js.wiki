@@ -3,7 +3,7 @@
 - [`setRecording(_recording: RecordingOptions): CallOptionsBuilder`](#set-recording)
 - [`setVideoOptions(_videoOptions: VideoOptions): CallOptionsBuilder`](#set-video-options)
 - [`setCustomData(_customData: any): CallOptionsBuilder`](#set-custom-data)
-- [`build()`](#build)
+- [`build(): CallOptions`](#build)
 \
 \
 <a name="set-video"></a>
