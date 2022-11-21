@@ -1,11 +1,11 @@
 - [`constructor(incomingCall: IncomingApplicationCall, customData: Map<string, string>)`](#constructor)
 - [`incomingCall(): IncomingApplicationCall`](#incoming-call)
-- [`customData(): any`](#custom-data)
+- [`customData(): CustomData`](#custom-data)
 \
 \
 <a name="constructor"></a>
 
-## `constructor(incomingCall: IncomingApplicationCall, customData: Map<string, string>)`
+## `constructor(incomingCall: IncomingApplicationCall, customData: CustomData)`
 
 ### Description
 
@@ -14,7 +14,7 @@ Creates a new instance of `IncomingApplicationCallEvent`.
 ### Arguments
 
 - `incomingCall`: [`IncomingApplicationCall`](./IncomingApplicationCall) - The incoming call object for this event.
-- `customData`: [`Map<string, string>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) -
+- `customData`: `CustomData` - Custom data type that is defined as an object of key-value string pairs
 The custom data sent with this incoming call.
 
 ### Returns
@@ -70,7 +70,7 @@ Getter for the `customData` field.
 
 ### Returns
 
-- `any` - Value of the `customData` field containing custom additional information.
+- `CustomData` - Value of the `customData` field, defined as an object of key-value string pairs, containing custom additional information.
 
 ### Example
 

@@ -121,8 +121,7 @@ Setter for the `customData` field.
 
 ### Arguments
 
-- `customData`: `any` - Object containing custom additional information.
-Empty by default. This object will be forwarded to the other peer in the incoming call event.
+- `customData`: `any` - Object containing custom additional information. Empty by default. This object will be forwarded to the other peer in the incoming call event.
 
 ### Returns
 

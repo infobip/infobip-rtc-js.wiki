@@ -182,5 +182,5 @@ Getter for the `customData` field.
 
 ```javascript
 let callOptions = CallOptions.builder().setCustomData({city: "New York"}).build();
-console.log(`Call with customData options: ${JSON.stringify(callOptions.customData())}`);
+console.log(`Call with customData options: ${JSON.stringify(callOptions.customData)}`);
 ```
