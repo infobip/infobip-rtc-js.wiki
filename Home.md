@@ -12,6 +12,7 @@ We have prepared few tutorials for you to get started:
     - [Authentication](Authentication)
 - [Events](Events)
 - [Video Distribution](Video-distribution)
+- [Local video/audio filters](Local-video-and-audio-filters)
 - [Integration with Calls API](Integration-with-Calls-API)
 
 There is also one-stop [Quick Start Guide](https://github.com/infobip/infobip-rtc-js)
