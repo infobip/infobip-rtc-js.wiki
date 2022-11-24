@@ -6,6 +6,7 @@
   - [Authentication](Authentication)
 - [Events](Events)
 - [Video distribution](Video-distribution)
+- [Local video/audio filters](Local-video-and-audio-filters)
 - [Integration with Calls API](Integration-with-Calls-API)
 
 ## Reference documentation
