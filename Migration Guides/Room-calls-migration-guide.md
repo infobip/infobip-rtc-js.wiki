@@ -1,5 +1,3 @@
-# Room calls: Migration guide
-
 > **Note**
 >
 > Start your migration process by updating **infobip-rtc** dependency to version 2.0.0 or newer. As before, we publish 

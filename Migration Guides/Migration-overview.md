@@ -1,5 +1,3 @@
-# Infobip RTC SDK 2.0: Migration overview
-
 > **Warning**
 >
 > Following the major release of our new RTC SDK 2.0, we are deprecating the SDK 1.x releases. The SDK 1.x will be 
