@@ -1,0 +1,161 @@
+- [`setAudio(_audio: boolean): ApplicationCallOptionsBuilder`](#set-audio)
+- [`setAudioOptions(_audioOptions: AudiooOptions): ApplicationCallOptionsBuilder`](#set-video-options)
+- [`setVideo(_video: boolean): ApplicationCallOptionsBuilder`](#set-video)
+- [`setVideoOptions(_videoOptions: VideoOptions): ApplicationCallOptionsBuilder`](#set-video-options)
+- [`setCustomData(_customData: CustomData): ApplicationCallOptionsBuilder`](#set-custom-data)
+- [`build(): ApplicationCallOptions`](#build)
+
+\
+\
+<a name="set-audio"></a>
+
+## `setAudio(audio)`
+
+### Description
+
+Setter for the `audio` field.
+
+### Arguments
+
+- `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+  `true` if the local audio should be enabled. Enabled by default.
+  Note, access to the microphone will still be requested even if audio is `false`.
+
+### Returns
+
+- [`ApplicationCallOptionsBuilder`](./ApplicationCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
+applicationCallOptionsBuilder.setAudio(false);
+```
+
+\
+\
+<a name="set-audio-options"></a>
+
+## `setAudioOptions(audioOptions)`
+
+### Description
+
+Setter for the `audioOptions` field.
+
+### Arguments
+
+- `audioOptions`: [`AudioOptions`](./AudioOptions) - Configuration used for the audio in the call.
+
+### Returns
+
+- [`ApplicationCallOptionsBuilder`](./ApplicationCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let audioOptions = AudioOptions.builder().setAudioFilter(audioFilterObject).build()
+let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
+applicationCallOptionsBuilder.setAudioOptions(audioOptions);
+```
+
+\
+\
+<a name="set-video"></a>
+
+## `setVideo(video)`
+
+### Description
+
+Setter for the `video` field.
+
+### Arguments
+
+- `video`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+`true` if the video should be enabled. Disabled by default.
+
+### Returns
+
+- [`ApplicationCallOptionsBuilder`](./ApplicationCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
+applicationCallOptionsBuilder.setVideo(true);
+```
+
+\
+\
+<a name="set-video-options"></a>
+
+## `setVideoOptions(videoOptions)`
+
+### Description
+
+Setter for the `videoOptions` field.
+
+### Arguments
+
+- `videoOptions`: [`VideoOptions`](./VideoOptions) - Configuration used for the local video in the call.
+
+### Returns
+
+- [`ApplicationCallOptionsBuilder`](./ApplicationCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build()
+let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
+applicationCallOptionsBuilder.setVideoOptions(videoOptions);
+```
+
+\
+\
+<a name="set-custom-data"></a>
+
+## `setCustomData(customData)`
+
+### Description
+
+Setter for the `customData` field.
+
+### Arguments
+
+- `customData`: [`CustomData`](./CustomData) - Object containing custom additional information. Empty by default. This object will be forwarded to the other peer in the incoming call event.
+
+### Returns
+
+- [`ApplicationCallOptionsBuilder`](./ApplicationCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
+applicationCallOptionsBuilder.setCustomData({"city": "New York"});
+```
+
+\
+\
+<a name="build"></a>
+
+## `build()`
+
+### Description
+
+Builds a new instance of the `ApplicationCallOptions`.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`ApplicationCallOptions`](./ApplicationCallOptions) - Instance of the `ApplicationCallOptions`.
+
+### Example
+
+```javascript
+let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
+let applicationCallOptions = applicationCallOptionsBuilder.build();
+```

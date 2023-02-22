@@ -8,6 +8,8 @@
 - [`CAMERA_VIDEO_REMOVED`](#camera-video-removed)
 - [`SCREEN_SHARE_ADDED`](#screen-share-added)
 - [`SCREEN_SHARE_REMOVED`](#screen-share-removed)
+- [`ROOM_JOINED`](#room-joined)
+- [`ROOM_LEFT`](#room-left)
 - [`CONFERENCE_JOINED`](#conference-joined)
 - [`CONFERENCE_LEFT`](#conference-left)
 - [`PARTICIPANT_JOINING`](#participant-joining)
@@ -23,6 +25,14 @@
 - [`PARTICIPANT_CAMERA_VIDEO_REMOVED`](#participant-camera-video-removed)
 - [`PARTICIPANT_SCREEN_SHARE_ADDED`](#participant-screen-share-added)
 - [`PARTICIPANT_SCREEN_SHARE_REMOVED`](#participant-screen-share-removed)
+- [`REMOTE_MUTED`](#remote-muted)
+- [`REMOTE_UNMUTED`](#remote-unmuted)
+- [`REMOTE_CAMERA_VIDEO_ADDED`](#remote-camera-video-added)
+- [`REMOTE_CAMERA_VIDEO_REMOVED`](#remote-camera-video-removed)
+- [`REMOTE_SCREEN_SHARE_ADDED`](#remote-screen-share-added)
+- [`REMOTE_SCREEN_SHARE_REMOVED`](#remote-screen-share-removed)
+- [`NETWORK_QUALITY_CHANGED`](#network-quality-changed)
+- [`REMOTE_NETWORK_QUALITY_CHANGED`](#remote-network-quality-changed)
 \
 \
 <a name="ringing"></a>
@@ -186,6 +196,38 @@ event = {}
 
 \
 \
+<a name="room-joined"></a>
+
+## `ROOM_JOINED`
+
+### Description
+
+Event triggered when the participant has joined a room.
+
+### Payload
+
+```javascript
+event = {id: string, name: string, participants: Participant[], stream: MediaStream}
+```
+
+\
+\
+<a name="room-left"></a>
+
+## `ROOM_LEFT`
+
+### Description
+
+Event triggered when the participant has left a room.
+
+### Payload
+
+```javascript
+event = {id: string, name: string, description: string}
+```
+
+\
+\
 <a name="conference-joined"></a>
 
 ## `CONFERENCE_JOINED`
@@ -208,7 +250,7 @@ event = {id: string, name: string, participants: Participant[]}
 
 ### Description
 
-Event triggered when the call has been removed from a conference.
+Event triggered when the call has left a conference.
 
 ### Payload
 
@@ -224,7 +266,7 @@ event = {id: string, name: string, description: string}
 
 ### Description
 
-Event triggered when another participant is being added to the conference.
+Event triggered when another participant is being added to the conference or room.
 
 ### Payload
 
@@ -240,7 +282,7 @@ event = {participant: Participant}
 
 ### Description
 
-Event triggered when another participant has been added to the conference.
+Event triggered when another participant has been added to the conference or room.
 
 ### Payload
 
@@ -256,7 +298,7 @@ event = {participant: Participant}
 
 ### Description
 
-Event triggered when another participant has left the conference.
+Event triggered when another participant has left the conference or room.
 
 ### Payload
 
@@ -272,7 +314,7 @@ event = {participant: Participant}
 
 ### Description
 
-Event triggered when another participant has been muted in the conference.
+Event triggered when another participant has been muted in the conference or room.
 
 ### Payload
 
@@ -288,7 +330,7 @@ event = {participant: Participant}
 
 ### Description
 
-Event triggered when another participant has been unmuted in the conference.
+Event triggered when another participant has been unmuted in the conference or room.
 
 ### Payload
 
@@ -304,7 +346,7 @@ event = {participant: Participant}
 
 ### Description
 
-Event triggered when another participant has been deafened in the conference.
+Event triggered when another participant has been deafened in the conference or room.
 
 ### Payload
 
@@ -320,7 +362,7 @@ event = {participant: Participant}
 
 ### Description
 
-Event triggered when another participant has been undeafened in the conference.
+Event triggered when another participant has been undeafened in the conference or room.
 
 ### Payload
 
@@ -336,7 +378,7 @@ event = {participant: Participant}
 
 ### Description
 
-Event triggered when another participant starts talking in the conference.
+Event triggered when another participant starts talking in the conference or room.
 
 ### Payload
 
@@ -352,7 +394,7 @@ event = {participant: Participant}
 
 ### Description
 
-Event triggered when another participant stops talking in the conference.
+Event triggered when another participant stops talking in the conference or room.
 
 ### Payload
 
@@ -368,7 +410,7 @@ event = {participant: Participant}
 
 ### Description
 
-Event triggered when another participant has added their camera video to the conference.
+Event triggered when another participant has added their camera video to the conference or room.
 
 ### Payload
 
@@ -384,7 +426,7 @@ event = {participant: Participant, stream: MediaStream}
 
 ### Description
 
-Event triggered when another participant has removed their camera video from the conference.
+Event triggered when another participant has removed their camera video from the conference or room.
 
 ### Payload
 
@@ -400,7 +442,7 @@ event = {participant: Participant}
 
 ### Description
 
-Event triggered when another participant has shared their screen to the conference.
+Event triggered when another participant has shared their screen to the conference or room.
 
 ### Payload
 
@@ -416,10 +458,138 @@ event = {participant: Participant, stream: MediaStream}
 
 ### Description
 
-Event triggered when another participant has removed their shared screen from the conference.
+Event triggered when another participant has removed their shared screen from the conference or room.
 
 ### Payload
 
 ```javascript
 event = {participant: Participant}
+```
+
+\
+\
+<a name="remote-muted"></a>
+
+## `REMOTE_MUTED`
+
+### Description
+
+Event triggered when the remote user has been muted.
+
+### Payload
+
+```javascript
+event = {}
+```
+
+\
+\
+<a name="remote-unmuted"></a>
+
+## `REMOTE_UNMUTED`
+
+### Description
+
+Event triggered when the remote user has been unmuted.
+
+### Payload
+
+```javascript
+event = {}
+```
+
+\
+\
+<a name="remote-camera-video-added"></a>
+
+## `REMOTE_CAMERA_VIDEO_ADDED`
+
+### Description
+
+Event triggered when the remote user has added their camera video.
+
+### Payload
+
+```javascript
+event = {stream: MediaStream}
+```
+
+\
+\
+<a name="remote-camera-video-removed"></a>
+
+## `REMOTE_CAMERA_VIDEO_REMOVED`
+
+### Description
+
+Event triggered when the remote user has removed their camera video.
+
+### Payload
+
+```javascript
+event = {}
+```
+
+\
+\
+<a name="remote-screen-share-added"></a>
+
+## `REMOTE_SCREEN_SHARE_ADDED`
+
+### Description
+
+Event triggered when the remote user has shared their screen.
+
+### Payload
+
+```javascript
+event = {stream: MediaStream}
+```
+
+\
+\
+<a name="remote-screen-share-removed"></a>
+
+## `REMOTE_SCREEN_SHARE_REMOVED`
+
+### Description
+
+Event triggered when the remote user has removed their screen share.
+
+### Payload
+
+```javascript
+event = {}
+```
+
+\
+\
+<a name="network-quality-changed"></a>
+
+## `NETWORK_QUALITY_CHANGED`
+
+### Description
+
+Event triggered when the participant's network quality has changed.
+
+### Payload
+
+```javascript
+event = NetworkQuality
+```
+
+\
+\
+<a name="remote-network-quality-changed"></a>
+
+## `REMOTE_NETWORK_QUALITY_CHANGED`
+
+### Description
+
+Event triggered when another participant's network quality has changed.
+
+### Payload
+
+```javascript
+event = NetworkQuality
 ```

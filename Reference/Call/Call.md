@@ -1,27 +1,22 @@
 - [`id(): string`](#id)
-- [`hangup(): void`](#hangup)
-- [`on(event: string, eventHandler: any): void`](#on-call)
-- [`mute(shouldMute: boolean): Promise<void>`](#mute)
-- [`sendDTMF(dtmf: string): Promise<void>`](#send-dtmf)
-- [`muted(): boolean`](#muted)
+- [`options(): CallOptions`](#options)
 - [`status(): CallStatus`](#status)
-- [`correlationId(): string`](#correlation-id)
 - [`duration(): number`](#duration)
 - [`startTime(): Date`](#start-time)
 - [`establishTime(): Date`](#establish-time)
 - [`endTime(): Date`](#end-time)
-- [`localVideo(localVideo: boolean): Promise<void>`](#local-video)
-- [`hasLocalVideo(): boolean`](#has-local-video)
-- [`hasRemoteVideo(): boolean`](#has-remote-video)
-- [`screenShare(screenShare: boolean): Promise<void>`](#share-screen)
-- [`hasScreenShare(): boolean`](#has-screen-share)
-- [`source(): User`](#source)
-- [`destination(): User`](#destination)
-- [`getRecordingOptions(): RecordingOptions`](#get-recording-options)
+- [`mute(shouldMute: boolean): Promise<void>`](#mute)
+- [`muted(): boolean`](#muted)
+- [`sendDTMF(dtmf: string): Promise<void>`](#send-dtmf)
+- [`source(): Endpoint`](#source)
+- [`destination(): Endpoint`](#destination)
+- [`counterpart(): Endpoint`](#counterpart)
+- [`hangup(): void`](#hangup)
 - [`setAudioInputDevice(deviceId: string): Promise<void>`](#set-audio-input-device)
-- [`setVideoInputDevice(deviceId: string: Promise<void>)`](#set-video-input-device)
-- [`cameraOrientation(): CameraOrientation`](#camera-orientation)
-- [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
+- [`setAudioFilter(audioFilter: AudioFilter): Promise<void>`](#set-audio-filter)
+- [`audioFilter(): AudioFilter`](#audio-filter)
+- [`on(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
+
 \
 \
 <a name="id"></a>
@@ -43,21 +38,20 @@ Returns a unique call identifier on Infobip RTC platform.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let call = infobipRTC.callWebrtc('alice');
 console.log(`Call ID: ${call.id()}`);
 ```
 
 \
 \
-<a name="hangup"></a>
+<a name="options"></a>
 
-## `hangup()`
+## `options()`
 
 ### Description
 
-Hangs up a call, which ends up in both parties receiving a `hangup` event, after the hangup is processed by Infobip
-WebRTC platform.
+Returns the call options this call was started with.
 
 ### Arguments
 
@@ -65,261 +59,7 @@ WebRTC platform.
 
 ### Returns
 
-- `none`
-
-### Example
-
-```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
-call.on('established', _ => {
-    call.hangup();
-});
-```
-
-\
-\
-<a name="on-call"></a>
-
-## `on(eventName, eventHandler)`
-
-### Description
-
-Configures the event handler for call events.
-
-### Arguments
-
-- `eventName`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
-  Name of the call event. Allowed values are: `ringing`, `early-media`, `established`, `updated`
-  , `hangup`, `error`, `network-quality-changed`, `remote-network-quality-changed`, `user-muted` and `user-unmuted`.
-  `ringing` and `early-media` events are for `OutgoingCall` only.
-  `early-media` event is used for phone number calls only. It is emitted when other side is sending ringback tone.
-- `eventHandler`: `any` - Function that will be called when specified event occurs, with exactly one parameter being
-  passed to the function containing event information. Depending on the event, the passed parameter will contain a set
-  of fields that will describe the event, namely:
-
-  - `ringing` - No additional fields will be passed.
-
-    ```javascript
-    event = {}
-    ```
-
-  - `early-media` - `localStream` and `remoteStream` fields (media streams of both parties of the call) will be
-    provided.
-
-    ```javascript
-    event = {localStream: streamObject, remoteStream: streamObject}
-    ```
-
-  - `established` - `localStream` and `remoteStream` fields (media streams of both parties of the call) will be
-    provided.
-
-    ```javascript
-    event = {localStream: streamObject, remoteStream: streamObject}
-    ```
-
-  - `updated` - `localStream` and `remoteStream` fields (media streams of both parties of the call) will be provided.
-
-    ```javascript
-    event = {localStream: streamObject, remoteStream: streamObject}
-    ```
-
-  - `hangup` - Call status field (instance of [`HangupStatus`](./HangupStatus) class), describing the reason why the
-    call was hung up will be provided.
-
-    ```javascript
-    event = {id: 0, description: 'No error.', name: 'NO_ERROR'}
-    ```
-
-  - `error` - Contains call status field (instance of [`HangupStatus`](./HangupStatus) class), describing the reason
-    why the error occurred, will be provided.
-
-    ```javascript
-    event = {id: 5002, description: 'The end user is currently busy and can not receive a call.', name: '
-        EC_VOICE_USER_BUSY'}
-    ```
-
-  - `network-quality-changed` - [`NetworkQuality`](./NetworkQuality) enum value which corresponds to the local network
-    quality will be provided.
-
-    ```javascript
-    event = {networkQuality: networkQualityObject}
-    ```
-
-  - `remote-network-quality-changed` - [`NetworkQuality`](./NetworkQuality) enum value which corresponds to the remote
-    network quality will be provided.
-
-    ```javascript
-    event = {networkQuality: networkQualityObject}
-    ```
-
-  - `user-muted` - Fires when user mutes themselves. No additional fields will be passed.
-
-    ```javascript
-    event = {}
-    ```
-
-  - `user-unmuted` - Fires when user unmutes themselves. No additional fields will be passed.
-
-    ```javascript
-    event = {}
-    ```
-
-### Returns
-
-- `none`
-
-### Example
-
-Let's assume you have an audio HTML element with the id `callAudio` and video HTML elements with the ids `localVideo`
-and `remoteVideo`.
-
-When you receive the `established` event from our SDK, you will have local and remote video streams in this event (if
-they exist), which you need to set as a source on your corresponding HTML elements.
-
-In case some changes occurred during the call (e.g. a participant toggles video), you will receive `updated` event with
-updated video streams, both local and remote.
-
-For instance, let's consider a participant toggles video or screen share, then:
-
-- In case it's an audio call, when a local participant starts sending video or initiates screen share, they should
-  display the HTML element with the id `localVideo` snd attach the local stream received in this event on it. The remote
-  participant should start displaying the HTML element with the id `remoteVideo` and attach the remote stream received
-  in this event on it.
-
-- In a video call where both participants already have video, when one participant starts sharing their screen, the
-  local participant should update their local stream received in this event, while the remote participant doesn't have
-  to perform any actions as they are already displaying the remote stream.
-
-```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
-
-call.on('ringing', () => _ => {
-    console.log('Ringing....');
-});
-call.on('early-media', () => _ => {
-    console.log('Ringing....');
-});
-call.on('established', (event) => {
-    $('#localVideo').srcObject = event.localStream;
-    $('#remoteVideo').srcObject = event.remoteStream;
-});
-call.on('updated', (event) => {
-    $('#localVideo').srcObject = event.localStream;
-    $('#remoteVideo').srcObject = event.remoteStream;
-});
-call.on('network-quality-changed', (event) => {
-});
-call.on('remote-network-quality-changed', (event) => {
-});
-call.on('user-muted', () => _ => {
-    console.log('User muted');
-});
-call.on('user-unmuted', () => _ => {
-    console.log('User unmuted');
-});
-call.on('hangup', function (event) {
-    console.log(`Call finished. Status: ${event.name}`);
-});
-call.on('error', function (event) {
-    console.log(`Call finished. Error: ${event.name}`);
-});
-```
-
-\
-\
-<a name="mute"></a>
-
-## `mute(shouldMute)`
-
-### Description
-
-Toggles mute option.
-
-### Arguments
-
-- `shouldMute`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-  Whether the audio should be muted after this action.
-
-### Returns
-
-- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
-  that resolves to `void`.
-
-### Example
-
-```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
-call.on('established', _ => {
-    call.mute(true)
-        .catch(error => console.log("Error: {}", error));
-});
-```
-
-\
-\
-<a name="send-dtmf"></a>
-
-## `sendDTMF(dtmf)`
-
-### Description
-
-Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
-
-### Arguments
-
-- `dtmf`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - One of
-  the allowed DTMF characters (digits from `0` to `9`, letters from `A` to `D`, symbols `*`
-  and `#`).
-
-### Returns
-
-- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
-  that resolves to `void`.
-
-### Example
-
-```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
-call.on('established', _ => {
-    call.sendDTMF('1')
-        .catch(error => console.log("Error: {}", error));
-});
-```
-
-\
-\
-<a name="muted"></a>
-
-## `muted()`
-
-### Description
-
-Returns information whether the audio is muted.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if
-  audio is muted, otherwise `false`.
-
-### Example
-
-```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
-call.on('established', _ => {
-    call.mute(true);
-    let muted = call.muted() ? "muted" : "not muted";
-    console.log(`Audio is ${muted}`);
-});
-```
+- [`CallOptions`](./CallOptions) - Call options the call was started with.
 
 \
 \
@@ -342,35 +82,9 @@ Returns current call status.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
-console.log(`Call status: ${call.status()}`);
-```
-
-\
-\
-<a name="correlation-id"></a>
-
-## `correlationId()`
-
-### Description
-
-Returns a unique conversation identifier shared for every call leg included in a single conversation.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Correlation ID.
-
-### Example
-
-```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
-console.log(`Correlation ID: ${call.correlationId()}`);
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+console.log(`WebRTC call status: ${webrtcCall.status()}`);
 ```
 
 \
@@ -395,10 +109,10 @@ Returns call duration in seconds calculated from the time call was established. 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
-call.on('hangup', _ => {
-    let durationInSeconds = call.duration();
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on(CallsApiEvent.HANGUP, _ => {
+    let durationInSeconds = webrtcCall.duration();
     let seconds = ('0' + Math.floor(durationInSeconds % 60)).slice(-2);
     let minutes = ('0' + (Math.floor(durationInSeconds / 60) % 60)).slice(-2);
     let hours = ('0' + Math.floor(durationInSeconds / 3600)).slice(-2);
@@ -428,9 +142,9 @@ Returns the time when the call started (but not yet established). Initially, sta
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
-console.log(`Start time: ${call.startTime()}`);
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+console.log(`Start time: ${webrtcCall.startTime()}`);
 ```
 
 \
@@ -455,10 +169,10 @@ Returns the time when the call was established. Initially, establishTime is `und
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
-call.on('established', _ => {
-    console.log(`Establish time: ${call.establishTime()}`);
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    console.log(`Establish time: ${webrtcCall.establishTime()}`);
 });
 ```
 
@@ -484,32 +198,32 @@ Returns the time when the call finished. Initially, endTime is `undefined`.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
 
-call.on('established', _ => {
-    call.hangup();
+webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    webrtcCall.hangup();
 });
 
-call.on('hangup', _ => {
-    console.log(`End time: ${call.endTime()}`);
+webrtcCall.on(CallsApiEvent.HANGUP, _ => {
+    console.log(`End time: ${calwebrtcCalll.endTime()}`);
 });
 ```
 
 \
 \
-<a name="local-video"></a>
+<a name="mute"></a>
 
-## `localVideo(localVideo)`
+## `mute(shouldMute)`
 
 ### Description
 
-Controls whether the local video should be enabled. For video calls it is enabled by default.
+Toggles mute option.
 
 ### Arguments
 
-- `localVideo`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-  Whether local video should be enabled.
+- `shouldMute`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+  Whether the audio should be muted after this action.
 
 ### Returns
 
@@ -519,121 +233,23 @@ Controls whether the local video should be enabled. For video calls it is enable
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
-call.on('established', _ => {
-    call.localVideo(true)
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    webrtcCall.mute(true)
         .catch(error => console.log("Error: {}", error));
 });
 ```
 
 \
 \
-<a name="has-local-video"></a>
+<a name="muted"></a>
 
-## `hasLocalVideo()`
-
-### Description
-
-Returns information whether the current call has local video.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if the
-  call has local video, otherwise `false`.
-
-### Example
-
-```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let callOptions = CallOptions.builder().setVideo(true).build();
-let outgoingCall = infobipRTC.call('alice', callOptions);
-let callType = outgoingCall.hasLocalVideo() ? 'video' : 'audio';
-console.log(`Making ${callType} outgoing call.`);
-```
-
-\
-\
-<a name="has-remote-video"></a>
-
-## `hasRemoteVideo()`
+## `muted()`
 
 ### Description
 
-Returns information whether the current call has remote video.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if the
-  call has remote video, otherwise `false`.
-
-### Example
-
-```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-infobipRTC.on('incoming-call', function (incomingCallEvent) {
-    let incomingCall = incomingCallEvent.incomingCall;
-    let callType = incomingCall.hasRemoteVideo() ? 'video' : 'audio';
-    console.log(`Received ${callType} incoming call.`);
-});
-```
-
-\
-\
-<a name="share-screen"></a>
-
-## `screenShare(screenShare)`
-
-### Description
-
-Toggles sharing the screen during the call.
-
-After one participant in the call toggles this option and starts sharing their screen, the `updated` event will be
-triggered on both sides.
-
-This method is not available in mobile versions of browsers.
-
-### Arguments
-
-- `screenShare`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-  Controls whether the screen sharing should be started or stopped.
-
-### Returns
-
-- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
-  that resolves to `void`.
-
-### Example
-
-```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
-call.on('established', _ => {
-    call.screenShare(true)
-        .catch(error => console.log("Error: {}", error));
-});
-call.on('updated', _ => {
-    console.log('Started sharing screen');
-})
-```
-
-\
-\
-<a name="has-screen-share"></a>
-
-## `hasScreenShare()`
-
-### Description
-
-Returns information whether screen is being shared with remote peer.
+Returns information whether the audio is muted.
 
 ### Arguments
 
@@ -642,21 +258,50 @@ Returns information whether screen is being shared with remote peer.
 ### Returns
 
 - [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if
-  screen is being share, otherwise `false`.
+  audio is muted, otherwise `false`.
 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
-call.on('established', _ => {
-    call.screenShare(true);
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    webrtcCall.mute(true);
+    let muted = webrtcCall.muted() ? "muted" : "not muted";
+    console.log(`Audio is ${muted}`);
 });
-call.on('updated', _ => {
-    if (call.hasScreenShare()) {
-        console.log('Sharing screen...');
-    }
-})
+```
+
+\
+\
+<a name="send-dtmf"></a>
+
+## `sendDTMF(dtmf)`
+
+### Description
+
+Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
+
+### Arguments
+- dtmf: [`String`](https://developer.apple.com/documentation/swift/string) - One of the allowed DTMF characters:
+  - digits: 0 to 9
+  - letters: A to D
+  - symbols: * and #
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves to `void`.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    webrtcCall.sendDTMF('1')
+        .catch(error => console.log("Error: {}", error));
+});
 ```
 
 \
@@ -667,7 +312,7 @@ call.on('updated', _ => {
 
 ### Description
 
-Returns the user who originated the call.
+Returns the endpoint from which the call originated.
 
 ### Arguments
 
@@ -675,15 +320,15 @@ Returns the user who originated the call.
 
 ### Returns
 
-- [`User`](./User) - User who initiated the call.
+- [`Endpoint`](./Endpoint) - Endpoint which initiated the call.
 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-infobipRTC.on('incoming-call', function (incomingCallEvent) {
-    const incomingCall = incomingCallEvent.incomingCall;
-    console.log(`Received incoming call from: ${incomingCall.source().identity()}`);
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    console.log("Source of currently established call: {}", webrtcCall.source().identifier);
 });
 ```
 
@@ -695,7 +340,7 @@ infobipRTC.on('incoming-call', function (incomingCallEvent) {
 
 ### Description
 
-Returns the user who is receiving the call.
+Returns the endpoint that received the call.
 
 ### Arguments
 
@@ -703,25 +348,27 @@ Returns the user who is receiving the call.
 
 ### Returns
 
-- [`User`](./User) - User who received the call.
+- [`Endpoint`](./Endpoint) - Endpoint which received the call.
 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let outgoingCall = infobipRTC.call('alice');
-console.log(`Calling ${outgoingCall.destination().identity()}`);
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    console.log("Destination of currently established call: {}", webrtcCall.destination().identifier);
+});
 ```
 
 \
 \
-<a name="get-recording-options"></a>
+<a name="counterpart"></a>
 
-## `getRecordingOptions()`
+## `counterpart()`
 
 ### Description
 
-Returns call recording options indicating whether audio and/or video stream is being recorded.
+Returns the remote endpoint relating to this call. This isn't dependent on where the call originated, but who is calling this method.
 
 ### Arguments
 
@@ -729,15 +376,44 @@ Returns call recording options indicating whether audio and/or video stream is b
 
 ### Returns
 
-- [`RecordingOptions`](./RecordingOptions) - Recording options.
+- [`Endpoint`](./Endpoint) - Remote endpoint with which the user is connected
 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
-call.on('established', _ => {
-    console.log(`Call audio is being recorded: ${call.getRecordingOptions().audio()}`);
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    console.log("Remote side of currently established call: {}", webrtcCall.counterpart().identifier);
+});
+```
+
+\
+\
+<a name="hangup"></a>
+
+## `hangup()`
+
+### Description
+
+Hangs up a call, which ends up in both parties receiving a `hangup` event, after the hangup is processed by Infobip
+WebRTC platform.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    webrtcCall.hangup();
 });
 ```
 
@@ -764,54 +440,51 @@ Sets the audio input device with the given id to be used during the call.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice');
-call.on('established', _ => {
-    call.setAudioInputDevice('audioDeviceId')
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    webrtcCall.setAudioInputDevice('audioDeviceId')
         .catch(error => console.log("Error: {}", error));
 });
 ```
 
 \
 \
-<a name="set-video-input-device"></a>
+<a name="set-audio-filter"></a>
 
-## `setVideoInputDevice(deviceId)`
+## `setAudioFilter(audioFilter)`
 
 ### Description
 
-Sets the video input device with the given id to be used during the call.
+Sets the audio filter to be used during the call.
 
 ### Arguments
 
-- `deviceId`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
-  Video input device identifier.
+- `audioFilter`: [`AudioFilter`](./AudioFilter) - An object instance which implements the `AudioFilter` interface.
 
 ### Returns
 
 - [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
-  that resolves to `void`.
+  that resolves once the filter has been applied to the current audio stream.
 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let call = infobipRTC.call('alice', CallOptions.Builder.setVideo(true).build());
-call.on('established', _ => {
-    call.setVideoInputDevice('videoDeviceId')
-        .catch(error => console.log("Error: {}", error));
-});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+let audioFilter = createAudioFilterImplementation();
+webrtcCall.setAudioFilter(audioFilter);
 ```
 
 \
 \
-<a name="camera-orientation"></a>
+<a name="audio-filter"></a>
 
-## `cameraOrientation()`
+## `audioFilter()`
 
 ### Description
 
-Returns current camera orientation.
+Returns the audio filter that is used during the call.
 
 ### Arguments
 
@@ -819,42 +492,119 @@ Returns current camera orientation.
 
 ### Returns
 
-- [`CameraOrientation`](./CameraOrientation) - Enum value which corresponds to the camera orientation.
+- [`AudioFilter`](./AudioFilter) - An object instance which implements the `AudioFilter` interface.
 
 ### Example
 
 ```javascript
-let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
-let callOptions = CallOptions.builder().setVideo(true).setVideoOptions(videoOptions).build();
-let call = infobipRTC.call('alice', callOptions);
-console.log(`Camera orientation is: ${call.cameraOrientation()}`);
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.setAudioFilter(createAudioFilterImplementation());
+let audioFilter = webrtcCall.audioFilter();
 ```
 
 \
 \
-<a name="set-camera-orientation"></a>
+<a name="on-call"></a>
 
-## `setCameraOrientation(cameraOrientation)`
+## `on(eventName, eventHandler)`
 
 ### Description
 
-Sets a local camera orientation to the given enum value.
+Configures the event handler for call events.
 
 ### Arguments
 
-- [`CameraOrientation`](./CameraOrientation) - Enum value which corresponds to the camera orientation.
+- `eventName`: [`CallsApiEvent`](./CallsApiEvent) -
+  Name of the application call event. Allowed values are a subset of [`CallsApiEvent`](./CallsApiEvent).
+- `eventHandler`: `CallsEventHandlers` - Function that will be called when specified event occurs, with exactly one parameter being
+  passed to the function containing event information. Depending on the event, the passed parameter will contain a set
+  of fields that will describe the event, namely:
+
+  - [`RINGING`](./CallsApiEvent#ringing) - No additional data is provided in the event object.
+
+      ```javascript
+      event = {}
+      ```
+
+  - [`EARLY_MEDIA`](./CallsApiEvent#early-media) -
+      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media
+      being played is received in the event object.
+
+      ```javascript
+      event = {stream: MediaStream}
+      ```
+
+  - [`ESTABLISHED`](./CallsApiEvent#established) -
+      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
+      the call is received in the event object.
+
+      ```javascript
+      event = {stream: MediaStream}
+      ```
+
+  - [`HANGUP`](./CallsApiEvent#hangup) - Error code data is received in the event object containing three
+      [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values that
+      describe why the call hung up.
+
+      ```javascript
+      event = {id: string, name: string, description: string}
+      ```
+
+  - [`ERROR`](./CallsApiEvent#error) - Error code data is received in the event object containing three
+      [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values that
+      describe what caused the error.
+
+      ```javascript
+      event = {id: string, name: string, description: string}
+      ```
+
+  - [`NETWORK_QUALITY_CHANGED`](./CallsApiEvent#network-quality-changed) - A [NetworkQuality](./NetworkQuality) object
+      is received in the event describing the network quality of a local participant.
+
+      ```javascript
+      event = NetworkQuality
+      ```
+
+  - [`REMOTE_NETWORK_QUALITY_CHANGED`](./CallsApiEvent#remote-network-quality-changed) - A [NetworkQuality](./NetworkQuality) object
+      is received in the event describing the network quality of a remote participant.
+
+      ```javascript
+      event = NetworkQuality
+      ```
 
 ### Returns
 
-- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
-  that resolves to `void`.
+- `N/A`
 
 ### Example
 
+Let's assume you have an audio HTML element with the id `callAudio`.
+
 ```javascript
-let call = infobipRTC.call('alice', CallOptions.Builder.setVideo(true).build());
-call.on('established', _ => {
-    call.setCameraOrientation(CameraOrientation.BACK)
-        .catch(error => console.log("Error: {}", error));
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+
+webrtcCall.on(CallsApiEvent.RINGING, () => {
+    console.log('Ringing...');
+});
+webrtcCall.on(CallsApiEvent.EARLY_MEDIA, (event) => {
+    console.log('Ringtone playing...');
+    $('#callAudio').srcObject = event.stream;
+});
+webrtcCall.on(CallsApiEvent.ESTABLISHED, (event) => {
+    $('#callAudio').srcObject = event.stream;
+});
+webrtcCall.on(CallsApiEvent.HANGUP, (event) => {
+    console.log(`Call finished. Status: ${event.name}`);
+});
+webrtcCall.on(CallsApiEvent.ERROR, (event) => {
+    console.log(`An error has occurred. Error: ${event.name}`);
+});
+webrtcCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
+    console.log(`Local network quality is: ${NetworkQuality[event]}`);
+});
+webrtcCall.on(CallsApiEvent.REMOTE_NETWORK_QUALITY_CHANGED, (event) => {
+    console.log(`Remote network quality is: ${NetworkQuality[event]}`);
 });
 ```

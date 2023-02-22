@@ -17,12 +17,12 @@ Creates a new instance of `SipEndpoint`.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```javascript
 let sipEndpoint = new SipEndpoint();
 sipEndpoint.username = "username";
-console.log(`This endpoints identifier is: ${sipEndpoint.identifier()} and the display identifier is: ${sipEndpoint.displayIdentifier()`);
+console.log(`This endpoints identifier is: ${sipEndpoint.identifier} and the display identifier is: ${sipEndpoint.displayIdentifier()`);
 ```

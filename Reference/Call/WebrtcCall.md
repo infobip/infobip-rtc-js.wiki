@@ -1,0 +1,644 @@
+# `extends` [`Call`](./Call)
+
+- [`options(): WebrtcCallOptions`](#options)
+- [`customData(): CustomData`](#custom-data)
+- [`pauseIncomingVideo(): void`](#pause-incoming-video)
+- [`resumeIncomingVideo(): void`](#resume-incoming-video)
+- [`cameraVideo(cameraVideo: boolean): Promise<void>`](#camera-video)
+- [`hasCameraVideo(): boolean`](#has-camera-video)
+- [`hasRemoteCameraVideo(): boolean`](#has-remote-camera-video)
+- [`screenShare(screenShare: boolean): Promise<void>`](#share-screen)
+- [`hasScreenShare(): boolean`](#has-screen-share)
+- [`hasRemoteScreenShare(): boolean`](#has-remote-screen-share)
+- [`setVideoInputDevice(deviceId: string): Promise<void>`](#set-video-input-device)
+- [`cameraOrientation(): CameraOrientation`](#camera-orientation)
+- [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
+- [`setVideoFilter(videoFilter: VideoFilter): Promise<void>`](#set-video-filter)
+- [`videoFilter(): VideoFilter`](#video-filter)
+- [`on(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
+
+\
+\
+<a name="options"></a>
+
+## `options()`
+
+### Description
+
+Returns the call options this call was started with.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`WebrtcCallOptions`](./WebrtcCallOptions) - Call options the call was started with.
+
+\
+\
+<a name="custom-data"></a>
+
+## `customData()`
+
+### Description
+
+Getter for the `customData` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`CustomData`](./CustomData) - Value of the `customData` field that is defined as an object of key-value string pairs.
+
+### Example
+
+```javascript
+let webrtcCallOptions = WebrtcCallOptions.builder().setCustomData({"city": "New York"}).build();
+console.log(`WebRTC call with customData options: ${JSON.stringify(webrtcCallOptions.customData)}`);
+```
+
+\
+\
+<a name="pause-incoming-video"></a>
+
+## `pauseIncomingVideo()`
+
+### Description
+
+Stop receiving the video media of the remote participant.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== 'visible') {
+            console.log('Browser lost focus, stop showing remote video media.');
+            webrtcCall.pauseIncomingVideo();
+        }
+    });
+});
+```
+
+\
+\
+<a name="resume-incoming-video"></a>
+
+## `resumeIncomingVideo()`
+
+### Description
+
+Start receiving the video media of the remote participant.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === 'visible') {
+            console.log('Browser got focus back, start showing remote video media again.');
+            webrtcCall.resumeIncomingVideo();
+        }
+    });
+});
+```
+
+\
+\
+<a name="camera-video"></a>
+
+## `cameraVideo(cameraVideo)`
+
+### Description
+
+Controls whether the local camera video should be enabled. For video calls it is enabled by default.
+
+### Arguments
+
+- `cameraVideo`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+  Whether local camera video should be enabled.
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves to `void`.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    webrtcCall.cameraVideo(true)
+        .catch(error => console.log("Error: {}", error));
+});
+```
+
+\
+\
+<a name="has-camera-video"></a>
+
+## `hasCameraVideo()`
+
+### Description
+
+Returns information whether the current call has local camera video.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if the
+  call has local camera video, otherwise `false`.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCallOptions = WebrtcCallOptions.builder().setVideo(true).build();
+let webrtcCall = infobipRTC.callWebrtc('alice', webrtcCallOptions);
+let callType = webrtcCall.hasCameraVideo() ? 'video' : 'audio';
+console.log(`Making ${callType} WebRTC call.`);
+```
+
+\
+\
+<a name="has-remote-camera-video"></a>
+
+## `hasRemoteCameraVideo()`
+
+### Description
+
+Returns information whether the current call has remote video.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if the
+  call has remote video, otherwise `false`.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    let remoteVideo = webrtcCall.hasRemoteCameraVideo() ? 'has camera video' : 'doesn\'t have camera video';
+    console.log(`Remote user ${remoteVideo}.`);
+});
+```
+
+\
+\
+<a name="share-screen"></a>
+
+## `screenShare(screenShare)`
+
+### Description
+
+Toggles sharing the screen during the call.
+
+This method is not available in mobile versions of browsers.
+
+### Arguments
+
+- `screenShare`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+  Controls whether the screen sharing should be started or stopped.
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves to `void`.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on('established', _ => {
+    webrtcCall.screenShare(true)
+        .catch(error => console.log("Error: {}", error));
+});
+webrtcCall.on('screen-share-added', _ => {
+    console.log('Started sharing screen');
+})
+```
+
+\
+\
+<a name="has-screen-share"></a>
+
+## `hasScreenShare()`
+
+### Description
+
+Returns information whether screen is being shared with remote peer.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if
+  screen is being shared, otherwise `false`.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on('established', _ => {
+    webrtcCall.screenShare(true);
+});
+webrtcCall.on('screen-share-added', _ => {
+    if (webrtcCall.hasScreenShare()) {
+        console.log('Sharing screen...');
+    }
+})
+```
+
+\
+\
+<a name="has-remote-screen-share"></a>
+
+## `hasRemoteScreenShare()`
+
+### Description
+
+Returns information whether the remote user is sharing their screen.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if
+  screen is being shared, otherwise `false`.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on('remote-screen-share-added', _ => {
+    if (webrtcCall.hasRemoteScreenShare()) {
+        console.log('Remote user sharing screen...');
+    }
+})
+```
+
+\
+\
+<a name="set-video-input-device"></a>
+
+## `setVideoInputDevice(deviceId)`
+
+### Description
+
+Sets the video input device with the given id to be used during the call.
+
+### Arguments
+
+- `deviceId`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+  Video input device identifier.
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves to `void`.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice', WebrtcCallOptions.Builder.setVideo(true).build());
+webrtcCall.on('established', _ => {
+    webrtcCall.setVideoInputDevice('videoDeviceId')
+        .catch(error => console.log("Error: {}", error));
+});
+```
+
+\
+\
+<a name="camera-orientation"></a>
+
+## `cameraOrientation()`
+
+### Description
+
+Returns current camera orientation.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`CameraOrientation`](./CameraOrientation) - Enum value which corresponds to the camera orientation.
+
+### Example
+
+```javascript
+let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
+let webrtcCallOptions = WebrtcCallOptions.builder().setVideo(true).setVideoOptions(videoOptions).build();
+let webrtcCall = infobipRTC.callWebrtc('alice', webrtcCallOptions);
+console.log(`Camera orientation is: ${webrtcCall.cameraOrientation()}`);
+```
+
+\
+\
+<a name="set-camera-orientation"></a>
+
+## `setCameraOrientation(cameraOrientation)`
+
+### Description
+
+Sets a local camera orientation to the given enum value.
+
+### Arguments
+
+- [`CameraOrientation`](./CameraOrientation) - Enum value which corresponds to the camera orientation.
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves to `void`.
+
+### Example
+
+```javascript
+let webrtcCall = infobipRTC.callWebrtc('alice', WebrtcCallOptions.builder().setVideo(true).build());
+webrtcCall.on('established', _ => {
+    webrtcCall.setCameraOrientation(CameraOrientation.BACK)
+        .catch(error => console.log("Error: {}", error));
+});
+```
+
+\
+\
+<a name="set-video-filter"></a>
+
+## `setVideoFilter(videoFilter)`
+
+### Description
+
+Sets the video filter to be used during the video call.
+
+### Arguments
+
+- `videoFilter`: [`VideoFilter`](./VideoFilter) - An object instance which implements the `VideoFilter` interface.
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves once the filter has been applied to the current video stream.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice', WebrtcCallOptions.builder().setVideo(true).build());
+let videoFilter = createVideoFilterImplementation();
+webrtcCall.setVideoFilter(videoFilter);
+```
+
+\
+\
+<a name="video-filter"></a>
+
+## `videoFilter()`
+
+### Description
+
+Gets the video filter that has been set for the video call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`VideoFilter`](./VideoFilter) - An object instance which implements the `VideoFilter` interface.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice', WebrtcCallOptions.builder().setVideo(true).build());
+let videoFilter = createVideoFilterImplementation();
+webrtcCall.setVideoFilter(videoFilter);
+let currentVideoFilter = webrtcCall.videoFilter();
+```
+
+\
+\
+<a name="on-call"></a>
+
+## `on(eventName, eventHandler)`
+
+### Description
+
+Configures the event handler for call events.
+
+### Arguments
+
+- `eventName`: [`CallsApiEvent`](./CallsApiEvent) -
+  Name of the application call event. Allowed values are a subset of [`CallsApiEvent`](./CallsApiEvent).
+- `eventHandler`: `CallsEventHandlers` - Function that will be called when specified event occurs, with exactly one parameter being
+  passed to the function containing event information. Depending on the event, the passed parameter will contain a set
+  of fields that will describe the event, namely:
+
+  - [`RINGING`](./CallsApiEvent#ringing) - No additional data is provided in the event object.
+
+      ```javascript
+      event = {}
+      ```
+
+  - [`EARLY_MEDIA`](./CallsApiEvent#early-media) -
+      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media
+      being played is received in the event object.
+
+      ```javascript
+      event = {stream: MediaStream}
+      ```
+
+  - [`ESTABLISHED`](./CallsApiEvent#established) -
+      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
+      the call is received in the event object.
+
+      ```javascript
+      event = {stream: MediaStream}
+      ```
+
+  - [`HANGUP`](./CallsApiEvent#hangup) - Error code data is received in the event object containing three
+      [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values that
+      describe why the call hung up.
+
+      ```javascript
+      event = {id: string, name: string, description: string}
+      ```
+
+  - [`ERROR`](./CallsApiEvent#error) - Error code data is received in the event object containing three
+      [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values that
+      describe what caused the error.
+
+      ```javascript
+      event = {id: string, name: string, description: string}
+      ```
+  
+  - [`CAMERA_VIDEO_ADDED`](./CallsApiEvent#camera-video-added) -
+      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
+      the call is received in the event object.
+
+      ```javascript
+      event = {stream: MediaStream}
+      ```
+
+  - [`CAMERA_VIDEO_UPDATED`](./CallsApiEvent#camera-video-updated) -
+      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
+      the call is received in the event object.
+
+      ```javascript
+      event = {stream: MediaStream}
+      ```
+
+  - [`CAMERA_VIDEO_REMOVED`](./CallsApiEvent#camera-video-removed) - No additional data is provided in the
+      event object.
+
+      ```javascript
+      event = {}
+      ```
+
+  - [`SCREEN_SHARE_ADDED`](./CallsApiEvent#screen-share-added) -
+      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
+      the call is received in the event object.
+
+      ```javascript
+      event = {stream: MediaStream}
+      ```
+
+  - [`SCREEN_SHARE_REMOVED`](./CallsApiEvent#screen-share-removed) - No additional data is provided in the
+      event object.
+
+      ```javascript
+      event = {}
+      ```
+
+  - [`REMOTE_MUTED`](./CallsApiEvent#remote-muted) - No additional data is provided in the event object.
+
+      ```javascript
+      event = {}
+      ```
+
+  - [`REMOTE_UNMUTED`](./CallsApiEvent#remote-unmuted) - No additional data is provided in the event object.
+
+      ```javascript
+      event = {}
+      ```
+
+  - [`REMOTE_CAMERA_VIDEO_ADDED`](./CallsApiEvent#remote-camera-video-added) -
+      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
+      object representing the remote user's camera video stream.
+
+      ```javascript
+      event = {stream: MediaStream}
+      ```
+
+  - [`REMOTE_CAMERA_VIDEO_REMOVED`](./CallsApiEvent#remote-camera-video-removed) - No additional data is provided in the event object.
+
+      ```javascript
+      event = {}
+      ```
+
+  - [`REMOTE_SCREEN_SHARE_ADDED`](./CallsApiEvent#remote-screen-share-added) -
+      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
+      object representing the remote user's screen share stream.
+
+      ```javascript
+      event = {stream: MediaStream}
+      ```
+
+  - [`REMOTE_SCREEN_SHARE_REMOVED`](./CallsApiEvent#remote-screen-share-removed) - No additional data is provided in the event object.
+
+      ```javascript
+      event = {}
+      ```
+
+### Returns
+
+- `N/A`
+
+### Example
+
+Let's assume you have an audio HTML element with the id `callAudio` and video HTML elements with the ids `cameraVideo`, `remoteCameraVideo`,
+`screenShareVideo`, and `remoteScreenShareVideo`.
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+
+webrtcCall.on(CallsApiEvent.RINGING, () => {
+    console.log('Ringing...');
+});
+webrtcCall.on(CallsApiEvent.EARLY_MEDIA, (event) => {
+    console.log('Ringtone playing...');
+    $('#callAudio').srcObject = event.stream;
+});
+webrtcCall.on(CallsApiEvent.ESTABLISHED, (event) => {
+    $('#callAudio').srcObject = event.stream;
+});
+webrtcCall.on(CallsApiEvent.HANGUP, (event) => {
+    console.log(`Call finished. Status: ${event.name}`);
+});
+webrtcCall.on(CallsApiEvent.ERROR, (event) => {
+    console.log(`An error has occurred. Error: ${event.name}`);
+});
+webrtcCall.on(CallsApiEvent.CAMERA_VIDEO_ADDED, (event) => {
+    $('#cameraVideo').srcObject = event.stream;
+});
+webrtcCall.on(CallsApiEvent.REMOTE_CAMERA_VIDEO_ADDED, (event) => {
+    $('#remoteCameraVideo').srcObject = event.stream;
+});
+webrtcCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, (event) => {
+    $('#screenShareVideo').srcObject = event.stream;
+});
+webrtcCall.on(CallsApiEvent.REMOTE_SCREEN_SHARE_ADDED, (event) => {
+    $('#remoteScreenShareVideo').srcObject = event.stream;
+});
+webrtcCall.on(CallsApiEvent.REMOTE_MUTED, (event) => {
+    console.log(`Remote user is muted`);
+});
+webrtcCall.on(CallsApiEvent.REMOTE_UNMUTED, (event) => _ => {
+    console.log(`Remote user is unmuted`);
+});
+```

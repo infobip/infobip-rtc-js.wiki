@@ -1,17 +1,15 @@
-# `extends` [`Call`](./Call)
+- [`accept(options?: CallOptions): void`](#accept)
+- [`decline(options?: DeclineOptions): void`](#decline)
 
-- [`accept(options?: CallOptions): void`](#accept-with-options)
-- [`decline(): void`](#decline)
 \
 \
-<a name="accept-with-options"></a>
+<a name="accept"></a>
 
-## `accept(options?)`
+## `accept(options)`
 
 ### Description
 
-Accepts the incoming call with additional call options, which ends up in both parties receiving the `established` event,
-after accept is processed by Infobip WebRTC platform.
+Accepts the incoming call.
 
 ### Arguments
 
@@ -19,14 +17,14 @@ after accept is processed by Infobip WebRTC platform.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-infobipRTC.on('incoming-call', (incomingCallEvent) => {
-    incomingCallEvent.incomingCall.accept(CallOptions.builder().setVideo(true).build());
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.on('incoming-webrtc-call', (incomingWebrtcCallEvent) => {
+    incomingWebrtcCallEvent.incomingCall.accept(WebrtcCallOptions.builder().setVideo(true).build());
 });
 ```
 
@@ -34,26 +32,25 @@ infobipRTC.on('incoming-call', (incomingCallEvent) => {
 \
 <a name="decline"></a>
 
-## `decline()`
+## `decline(options)`
 
 ### Description
 
-Declines the incoming call, which ends up in both parties receiving the `hangup` event,
-after decline is processed by Infobip WebRTC platform.
+Declines the incoming call.
 
 ### Arguments
 
-- `none`
+- `options`: [`DeclineOptions`](./DeclineOptions) - Optional additional option to decline an incoming call on all devices.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-infobipRTC.on('incoming-call', function (incomingCallEvent) {
-    incomingCallEvent.incomingCall.decline();
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.on('incoming-webrtc-call', (incomingWebrtcCallEvent) => {
+    incomingWebrtcCallEvent.incomingCall.decline(DeclineOptions.builder().setDeclineOnAllDevices(true).build());
 });
 ```

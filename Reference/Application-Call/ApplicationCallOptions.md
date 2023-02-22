@@ -1,10 +1,9 @@
-- [`static builder(): CallOptionsBuilder`](#builder)
+- [`static builder(): ApplicationCallOptionsBuilder`](#builder)
 - [`audio(): boolean`](#audio)
 - [`video(): boolean`](#video)
-- [`recording(): RecordingOptions`](#recording)
 - [`audioOptions(): AudioOptions`](#audio-options)
 - [`videoOptions(): VideoOptions`](#video-options)
-- [`customData(): any`](#custom-data)
+- [`customData(): CustomData`](#custom-data)
 \
 \
 <a name="builder"></a>
@@ -13,7 +12,7 @@
 
 ### Description
 
-Creates a builder instance used to build a new instance of `CallOptions`.
+Creates a builder instance used to build a new instance of `ApplicationCallOptions`.
 
 ### Arguments
 
@@ -21,13 +20,13 @@ Creates a builder instance used to build a new instance of `CallOptions`.
 
 ### Returns
 
-- [`CallOptionsBuilder`](./CallOptionsBuilder) - Instance of the builder.
+- [`ApplicationCallOptionsBuilder`](./ApplicationCallOptionsBuilder) - Instance of the builder.
 
 ### Example
 
 ```javascript
-let callOptionsBuilder = CallOptions.builder();
-let callOptions = callOptionsBuilder.build();
+let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
+let applicationCallOptions = applicationCallOptionsBuilder.build();
 ```
 
 \
@@ -52,8 +51,8 @@ Value of the `audio` field indicating whether the call should include local audi
 ### Example
 
 ```javascript
-let callOptions = CallOptions.builder().setAudio(false).build();
-console.log(`Call with muted audio: ${callOptions.audio}`);
+let applicationCallOptions = ApplicationCallOptions.builder().setAudio(false).build();
+console.log(`Call with muted audio: ${applicationCallOptions.audio}`);
 ```
 
 \
@@ -78,34 +77,8 @@ Value of the `video` field indicating whether the call should include local vide
 ### Example
 
 ```javascript
-let callOptions = CallOptions.builder().setVideo(true).build();
-console.log(`Call with video: ${callOptions.video}`);
-```
-
-\
-\
-<a name="recording"></a>
-
-## `recording()`
-
-### Description
-
-Getter for the `recording` field.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`RecordingOptions`](./RecordingOptions) -
-Value of the `RecordingOptions` field indicating what recording configuration should be used for the call.
-
-### Example
-
-```javascript
-let recordingOptions = RecordingOptions.builder().setAudio(true).setVideo(true).build();
-let callOptions = CallOptions.builder().setVideo(true).setRecording(recordingOptions).build();
+let applicationCallOptions = ApplicationCallOptions.builder().setVideo(true).build();
+console.log(`Call with video: ${applicationCallOptions.video}`);
 ```
 
 \
@@ -131,7 +104,7 @@ Getter for the `audioOptions` field.
 
 ```javascript
 let audioOptions = AudioOptions.builder().setAudio(true).build();
-let callOptions = CallOptions.builder().setAudioOptions(audioOptions).build();
+let applicationCallOptions = ApplicationCallOptions.builder().setAudioOptions(audioOptions).build();
 ```
 
 \
@@ -157,7 +130,7 @@ Getter for the `videoOptions` field.
 
 ```javascript
 let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
-let callOptions = CallOptions.builder().setVideo(true).setVideoOptions(videoOptions).build();
+let applicationCallOptions = ApplicationCallOptions.builder().setVideo(true).setVideoOptions(videoOptions).build();
 ```
 
 \
@@ -176,11 +149,11 @@ Getter for the `customData` field.
 
 ### Returns
 
-- `any` - Value of the `customData` field containing custom additional information.
+- [`CustomData`](./CustomData) - Value of the `customData` field, defined as an object of key-value string pairs, containing custom additional information.
 
 ### Example
 
 ```javascript
-let callOptions = CallOptions.builder().setCustomData({city: "New York"}).build();
-console.log(`Call with customData options: ${JSON.stringify(callOptions.customData)}`);
+let applicationCallOptions = ApplicationCallOptions.builder().setCustomData({"city": "New York"}).build();
+console.log(`Call with customData options: ${JSON.stringify(applicationCallOptions.customData)}`);
 ```

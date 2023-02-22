@@ -1,5 +1,5 @@
 - [`id(): String`](#id)
-- [`on(applicationCallApiEvent: ApplicationCallApiEvents, eventHandler: any): void`](#on-call)
+- [`on(applicationCallApiEvent: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
 - [`status(): CallStatus`](#status)
 - [`duration(): number`](#duration)
 - [`startTime(): Date`](#start-time)
@@ -44,7 +44,7 @@ Returns a unique call identifier.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 console.log(`Call ID: ${applicationCall.id()}`);
 ```
@@ -61,20 +61,20 @@ Configures the event handler for application call events.
 
 ### Arguments
 
-- `eventName`: [`ApplicationCallApiEvents`](./ApplicationCallApiEvents) -
+- `eventName`: [`CallsApiEvent`](./CallsApiEvent) -
   Name of the application call event. Allowed values are shown
-  in [`ApplicationCallApiEvents`](./ApplicationCallApiEvents).
-- `eventHandler`: `any` - Function that will be called when specified event occurs, with exactly one parameter being
+  in [`CallsApiEvent`](./CallsApiEvent).
+- `eventHandler`: `CallsEventHandlers` - Function that will be called when specified event occurs, with exactly one parameter being
   passed to the function containing event information. Depending on the event, the passed parameter will contain a set
   of fields that will describe the event, namely:
 
-  - [`RINGING`](./ApplicationCallApiEvents#ringing) - No additional data is provided in the event object.
+  - [`RINGING`](./CallsApiEvent#ringing) - No additional data is provided in the event object.
 
       ```javascript
       event = {}
       ```
 
-  - [`EARLY_MEDIA`](./ApplicationCallApiEvents#early-media) -
+  - [`EARLY_MEDIA`](./CallsApiEvent#early-media) -
       A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media
       being played is received in the event object.
 
@@ -82,7 +82,7 @@ Configures the event handler for application call events.
       event = {stream: MediaStream}
       ```
 
-  - [`ESTABLISHED`](./ApplicationCallApiEvents#established) -
+  - [`ESTABLISHED`](./CallsApiEvent#established) -
       A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
       the call is received in the event object.
 
@@ -90,7 +90,7 @@ Configures the event handler for application call events.
       event = {stream: MediaStream}
       ```
 
-  - [`HANGUP`](./ApplicationCallApiEvents#hangup) - Error code data is received in the event object containing three
+  - [`HANGUP`](./CallsApiEvent#hangup) - Error code data is received in the event object containing three
       [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values that
       describe why the call hung up.
 
@@ -98,7 +98,7 @@ Configures the event handler for application call events.
       event = {id: string, name: string, description: string}
       ```
 
-  - [`ERROR`](./ApplicationCallApiEvents#error) - Error code data is received in the event object containing three
+  - [`ERROR`](./CallsApiEvent#error) - Error code data is received in the event object containing three
       [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values that
       describe what caused the error.
 
@@ -106,7 +106,7 @@ Configures the event handler for application call events.
       event = {id: string, name: string, description: string}
       ```
 
-  - [`CAMERA_VIDEO_ADDED`](./ApplicationCallApiEvents#camera-video-added) -
+  - [`CAMERA_VIDEO_ADDED`](./CallsApiEvent#camera-video-added) -
       A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
       the call is received in the event object.
 
@@ -114,7 +114,7 @@ Configures the event handler for application call events.
       event = {stream: MediaStream}
       ```
 
-  - [`CAMERA_VIDEO_UPDATED`](./ApplicationCallApiEvents#camera-video-updated) -
+  - [`CAMERA_VIDEO_UPDATED`](./CallsApiEvent#camera-video-updated) -
       A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
       the call is received in the event object.
 
@@ -122,14 +122,14 @@ Configures the event handler for application call events.
       event = {stream: MediaStream}
       ```
 
-  - [`CAMERA_VIDEO_REMOVED`](./ApplicationCallApiEvents#camera-video-removed) - No additional data is provided in the
+  - [`CAMERA_VIDEO_REMOVED`](./CallsApiEvent#camera-video-removed) - No additional data is provided in the
       event object.
 
       ```javascript
       event = {}
       ```
 
-  - [`SCREEN_SHARE_ADDED`](./ApplicationCallApiEvents#screen-share-added) -
+  - [`SCREEN_SHARE_ADDED`](./CallsApiEvent#screen-share-added) -
       A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
       the call is received in the event object.
 
@@ -137,14 +137,14 @@ Configures the event handler for application call events.
       event = {stream: MediaStream}
       ```
 
-  - [`SCREEN_SHARE_REMOVED`](./ApplicationCallApiEvents#screen-share-removed) - No additional data is provided in the
+  - [`SCREEN_SHARE_REMOVED`](./CallsApiEvent#screen-share-removed) - No additional data is provided in the
       event object.
 
       ```javascript
       event = {}
       ```
 
-  - [`CONFERENCE_JOINED`](./ApplicationCallApiEvents#conference-joined) - Data containing conference information is
+  - [`CONFERENCE_JOINED`](./CallsApiEvent#conference-joined) - Data containing conference information is
       received in the event object. It contains conference id, name and array of [`Participant`](./Participant) objects
       representing the participants that are already in the conference.
 
@@ -152,79 +152,79 @@ Configures the event handler for application call events.
       event = {id: string, name: string, participants: Participant[]}
       ```
 
-  - [`CONFERENCE_LEFT`](./ApplicationCallApiEvents#conference-left) - Error code data is received in the event object
+  - [`CONFERENCE_LEFT`](./CallsApiEvent#conference-left) - Error code data is received in the event object
       containing
       three [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values
-      that describe why user left the conference.
+      that describe why the participant left the conference.
 
       ```javascript
       event = {id: string, name: string, description: string}
       ```
 
-  - [`PARTICIPANT_JOINING`](./ApplicationCallApiEvents#participant-joining) - A [`Participant`](./Participant)
+  - [`PARTICIPANT_JOINING`](./CallsApiEvent#participant-joining) - A [`Participant`](./Participant)
       object representing the participant joining the conference.
 
       ```javascript
       event = {participant: Participant}
       ```
 
-  - [`PARTICIPANT_JOINED`](./ApplicationCallApiEvents#participant-joined) - A [`Participant`](./Participant)
+  - [`PARTICIPANT_JOINED`](./CallsApiEvent#participant-joined) - A [`Participant`](./Participant)
       object representing the participant that joined the conference.
 
       ```javascript
       event = {participant: Participant}
       ```
 
-  - [`PARTICIPANT_MUTED`](./ApplicationCallApiEvents#participant-muted) - A [`Participant`](./Participant)
+  - [`PARTICIPANT_MUTED`](./CallsApiEvent#participant-muted) - A [`Participant`](./Participant)
       object representing the participant that was muted.
 
       ```javascript
       event = {participant: Participant}
       ```
 
-  - [`PARTICIPANT_UNMUTED`](./ApplicationCallApiEvents#participant-unmuted) - A [`Participant`](./Participant)
+  - [`PARTICIPANT_UNMUTED`](./CallsApiEvent#participant-unmuted) - A [`Participant`](./Participant)
       object representing the participant that was unmuted.
 
       ```javascript
       event = {participant: Participant}
       ```
 
-  - [`PARTICIPANT_DEAF`](./ApplicationCallApiEvents#participant-deaf) - A [`Participant`](./Participant)
+  - [`PARTICIPANT_DEAF`](./CallsApiEvent#participant-deaf) - A [`Participant`](./Participant)
       object representing the participant that was deafened.
 
       ```javascript
       event = {participant: Participant}
       ```
 
-  - [`PARTICIPANT_UNDEAF`](./ApplicationCallApiEvents#participant-undeaf) - A [`Participant`](./Participant)
+  - [`PARTICIPANT_UNDEAF`](./CallsApiEvent#participant-undeaf) - A [`Participant`](./Participant)
       object representing the participant that was undeafened.
 
       ```javascript
       event = {participant: Participant}
       ```
 
-  - [`PARTICIPANT_STARTED_TALKING`](./ApplicationCallApiEvents#participant-started-talking) -
+  - [`PARTICIPANT_STARTED_TALKING`](./CallsApiEvent#participant-started-talking) -
       A [`Participant`](./Participant) object representing the participant that started talking.
 
       ```javascript
       event = {participant: Participant}
       ```
 
-  - [`PARTICIPANT_STOPPED_TALKING`](./ApplicationCallApiEvents#participant-stopped-talking) -
+  - [`PARTICIPANT_STOPPED_TALKING`](./CallsApiEvent#participant-stopped-talking) -
       A [`Participant`](./Participant) object representing the participant that stopped talking.
 
       ```javascript
       event = {participant: Participant}
       ```
 
-  - [`PARTICIPANT_LEFT`](./ApplicationCallApiEvents#participant-left) - A [`Participant`](./Participant)
+  - [`PARTICIPANT_LEFT`](./CallsApiEvent#participant-left) - A [`Participant`](./Participant)
       object representing the participant that left the conference.
 
       ```javascript
       event = {participant: Participant}
       ```
 
-  - [`PARTICIPANT_CAMERA_VIDEO_ADDED`](./ApplicationCallApiEvents#participant-camera-video-added) -
+  - [`PARTICIPANT_CAMERA_VIDEO_ADDED`](./CallsApiEvent#participant-camera-video-added) -
       A [`Participant`](./Participant) and [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
       object representing the participant and their camera video stream.
 
@@ -232,14 +232,14 @@ Configures the event handler for application call events.
       event = {participant: Participant, stream: MediaStream}
       ```
 
-  - [`PARTICIPANT_CAMERA_VIDEO_REMOVED`](./ApplicationCallApiEvents#participant-camera-video-removed) -
+  - [`PARTICIPANT_CAMERA_VIDEO_REMOVED`](./CallsApiEvent#participant-camera-video-removed) -
       A [`Participant`](./Participant) object representing the participant that removed their camera video.
 
       ```javascript
       event = {participant: Participant}
       ```
 
-  - [`PARTICIPANT_SCREEN_SHARE_ADDED`](./ApplicationCallApiEvents#participant-screen-share-added) -
+  - [`PARTICIPANT_SCREEN_SHARE_ADDED`](./CallsApiEvent#participant-screen-share-added) -
       A [`Participant`](./Participant) and [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
       object representing the participant and their screen share stream.
 
@@ -247,7 +247,7 @@ Configures the event handler for application call events.
       event = {participant: Participant, stream: MediaStream}
       ```
 
-  - [`PARTICIPANT_SCREEN_SHARE_REMOVED`](./ApplicationCallApiEvents#participant-screen-share-removed) -
+  - [`PARTICIPANT_SCREEN_SHARE_REMOVED`](./CallsApiEvent#participant-screen-share-removed) -
       A [`Participant`](./Participant) object representing the participant that removed their screen share.
 
       ```javascript
@@ -256,7 +256,7 @@ Configures the event handler for application call events.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
@@ -264,37 +264,45 @@ Let's assume you have an audio HTML element with the id `callAudio` and video HT
 and `remoteVideo`.
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 
-call.on(ApplicationCallApiEvents.RINGING, () => {
+applicationCall.on(CallsApiEvent.RINGING, () => {
     console.log('Ringing...');
 });
-call.on(ApplicationCallApiEvents.EARLY_MEDIA, (event) => {
+
+applicationCall.on(CallsApiEvent.EARLY_MEDIA, (event) => {
     console.log('Ringtone playing...');
     $('#callAudio').srcObject = event.stream;
 });
-call.on(ApplicationCallApiEvents.ESTABLISHED, (event) => {
+
+applicationCall.on(CallsApiEvent.ESTABLISHED, (event) => {
     $('#callAudio').srcObject = event.stream;
 });
-call.on(ApplicationCallApiEvents.CAMERA_VIDEO_ADDED, (event) => {
+
+applicationCall.on(CallsApiEvent.CAMERA_VIDEO_ADDED, (event) => {
     $('#localVideo').srcObject = event.stream;
 });
-call.on(ApplicationCallApiEvents.PARTICIPANT_CAMERA_VIDEO_ADDED, (event) => {
+
+applicationCall.on(CallsApiEvent.PARTICIPANT_CAMERA_VIDEO_ADDED, (event) => {
     console.log(`Participant: ${event.participant.endpoint.identifier} turned on their camera`);
     $('#remoteVideo').srcObject = event.stream;
 });
-call.on(ApplicationCallApiEvents.PARTICIPANT_MUTED, (event) => {
+
+applicationCall.on(CallsApiEvent.PARTICIPANT_MUTED, (event) => {
     console.log(`Participant: ${event.participant.endpoint.identifier} is muted`);
 });
-call.on(ApplicationCallApiEvents.PARTICIPANT_MUTED, (event) => _ => {
+
+applicationCall.on(CallsApiEvent.PARTICIPANT_UNMUTED, (event) => _ => {
     console.log(`Participant: ${event.participant.endpoint.identifier} is unmuted`);
 });
-call.on(ApplicationCallApiEvents.HANGUP, (event) => {
+
+applicationCall.on(CallsApiEvent.HANGUP, (event) => {
     console.log(`Call finished. Status: ${event.name}`);
 });
-call.on(ApplicationCallApiEvents.ERROR, (event) => {
-    console.log(`Call finished. Error: ${event.name}`);
+
+applicationCall.on(CallsApiEvent.ERROR, (event) => {
+    console.log(`An error has occurred. Error: ${event.name}`);
 });
 ```
 
@@ -319,7 +327,7 @@ Returns current call status.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 console.log(`Call status: ${applicationCall.status()}`);
 ```
@@ -336,7 +344,7 @@ Returns call duration in seconds calculated from the time call was established. 
 
 ### Arguments
 
-- `none`
+- `N/A`
 
 ### Returns
 
@@ -346,9 +354,9 @@ Returns call duration in seconds calculated from the time call was established. 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-applicationCall.on(ApplicationCallApiEvents.HANGUP, _ => {
+applicationCall.on(CallsApiEvent.HANGUP, _ => {
     let durationInSeconds = applicationCall.duration();
     let seconds = ('0' + Math.floor(durationInSeconds % 60)).slice(-2);
     let minutes = ('0' + (Math.floor(durationInSeconds / 60) % 60)).slice(-2);
@@ -379,7 +387,7 @@ Returns the time when the call started (but not yet established). Initially, sta
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 console.log(`Start time: ${applicationCall.startTime()}`);
 ```
@@ -406,9 +414,9 @@ Returns the time when the call was established. Initially, establishTime is `und
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     console.log(`Establish time: ${applicationCall.establishTime()}`);
 });
 ```
@@ -435,14 +443,14 @@ Returns the time when the call finished. Initially, endTime is `undefined`.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 
-applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.hangup();
 });
 
-applicationCall.on(ApplicationCallApiEvents.HANGUP, _ => {
+applicationCall.on(CallsApiEvent.HANGUP, _ => {
     console.log(`End time: ${applicationCall.endTime()}`);
 });
 ```
@@ -468,7 +476,7 @@ Returns a unique application identifier associated with your backend application
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 console.log(`Application ID: ${applicationCall.applicationId()}`);
 ```
@@ -496,9 +504,9 @@ Toggles mute option.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.mute(true)
         .catch(error => console.log("Error: {}", error));
 });
@@ -526,9 +534,9 @@ Returns information whether the audio is muted.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.mute(true);
     let muted = applicationCall.muted() ? "muted" : "not muted";
     console.log(`Audio is ${muted}`);
@@ -561,9 +569,9 @@ Simulates key-press by sending DTMF (Dual-Tone Multi-Frequency) entry.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.sendDTMF('1')
         .catch(error => console.log("Error: {}", error));
 });
@@ -585,14 +593,14 @@ Stop receiving the video media of other participants.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     document.addEventListener("visibilitychange", () => {
         if (document.visibilityState !== 'visible') {
             console.log('Browser lost focus, stop showing remote video media.');
@@ -618,14 +626,14 @@ Start receiving the video media of other participants.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === 'visible') {
             console.log('Browser got focus back, start showing remote video media again.');
@@ -658,9 +666,9 @@ Controls whether the local camera video should be enabled. For video calls it is
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.cameraVideo(true)
         .catch(error => console.log("Error: {}", error));
 });
@@ -688,9 +696,9 @@ Returns information whether the current call has local camera video.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let callOptions = CallOptions.builder().setVideo(true).build();
-let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', callOptions);
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCallOptions = ApplicationCallOptions.builder().setVideo(true).build();
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', applicationCallOptions);
 let callType = applicationCall.hasLocalVideo() ? 'video' : 'audio';
 console.log(`Making ${callType} application call.`);
 ```
@@ -723,13 +731,13 @@ This method is not available in mobile versions of browsers.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.screenShare(true)
         .catch(error => console.log("Error: {}", error));
 });
-applicationCall.on(ApplicationCallApiEvents.SCREEN_SHARE_ADDED, _ => {
+applicationCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
     console.log('Started sharing screen');
 })
 ```
@@ -751,17 +759,17 @@ Returns information whether screen is being shared with remote peer.
 ### Returns
 
 - [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true` if
-  screen is being share, otherwise `false`.
+  the screen is being shared, otherwise `false`.
 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.screenShare(true);
 });
-applicationCall.on(ApplicationCallApiEvents.SCREEN_SHARE_ADDED, _ => {
+applicationCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
     if (applicationCall.hasScreenShare()) {
         console.log('Sharing screen...');
     }
@@ -791,9 +799,9 @@ Sets the audio input device with the given id to be used during the call.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.setAudioInputDevice('audioDeviceId')
         .catch(error => console.log("Error: {}", error));
 });
@@ -822,9 +830,9 @@ Sets the video input device with the given id to be used during the call.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', CallOptions.Builder.setVideo(true).build());
-applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', ApplicationCallOptions.builder().setVideo(true).build());
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.setVideoInputDevice('videoDeviceId')
         .catch(error => console.log("Error: {}", error));
 });
@@ -852,7 +860,7 @@ Sets the audio filter to be used during the call.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 let audioFilter = createAudioFilterImplementation();
 applicationCall.setAudioFilter(audioFilter);
@@ -880,8 +888,8 @@ Sets the video filter to be used during the video call.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', CallOptions.Builder.setVideo(true).build());
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', ApplicationCallOptions.builder().setVideo(true).build());
 let videoFilter = createVideoFilterImplementation();
 applicationCall.setVideoFilter(videoFilter);
 ```
@@ -908,8 +916,8 @@ Returns current camera orientation.
 
 ```javascript
 let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
-let callOptions = CallOptions.builder().setVideo(true).setVideoOptions(videoOptions).build();
-let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', callOptions);
+let applicationCallOptions = ApplicationCallOptions.builder().setVideo(true).setVideoOptions(videoOptions).build();
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', applicationCallOptions);
 console.log(`Camera orientation is: ${applicationCall.cameraOrientation()}`);
 ```
 
@@ -935,8 +943,8 @@ Sets a local camera orientation to the given enum value.
 ### Example
 
 ```javascript
-let call = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', CallOptions.Builder.setVideo(true).build());
-applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', ApplicationCallOptions.builder().setVideo(true).build());
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.setCameraOrientation(CameraOrientation.BACK)
         .catch(error => console.log("Error: {}", error));
 });
@@ -951,7 +959,7 @@ applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
 ### Description
 
 Hangs up a call, which ends up in the party receiving
-a [`ApplicationCallApiEvents.HANGUP`](./ApplicationCallApiEvents#hangup) event, after the hangup is processed by
+a [`CallsApiEvent.HANGUP`](./CallsApiEvent#hangup) event, after the hangup is processed by
 Infobip's platform.
 
 ### Arguments
@@ -960,14 +968,14 @@ Infobip's platform.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.hangup();
 });
 ```

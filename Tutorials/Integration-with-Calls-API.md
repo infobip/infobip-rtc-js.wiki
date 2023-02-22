@@ -63,7 +63,7 @@ To make a call towards your backend application,
 the application using our Javascript SDK should call the [`callApplication`](./InfobipRTC#call-application) method with the correct `applicationId`.
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 ```
 
@@ -77,9 +77,9 @@ When receiving such a call on your web application as an incoming call, you can 
 method to answer the call.
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
-    incomingApplicationCallEvent.incomingCall().accept();
+    incomingApplicationCallEvent.incomingCall.accept();
 });
 ```
 
@@ -90,14 +90,14 @@ Whenever you want to hang up the call, as earlier, you can do it both from the S
 
 From the Calls API side, this is done by sending an HTTP POST request to our platform to the
 [`/calls/1/calls/:id/hangup`](https://www.infobip.com/docs/api#channels/calls/hangup-call) endpoint.
-This will of course trigger a [`HANGUP`](./ApplicationCallApiEvents#hangup) on the SDK side, to inform you that the call has been hung up.
+This will of course trigger a [`HANGUP`](./CallsApiEvent#hangup) on the SDK side, to inform you that the call has been hung up.
 
 From the SDK side, you can use the [`hangup`](./ApplicationCall#hangup) method to perform the hang up action.
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-applicationCall.on(ApplicationCallApiEvents.ESTABLISHED, _ => {
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.hangup();
 });
 ```

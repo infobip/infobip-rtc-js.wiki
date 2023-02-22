@@ -1,11 +1,11 @@
-- [`constructor(incomingCall: IncomingApplicationCall, customData: Map<string, string>)`](#constructor)
+- [`constructor(incomingCall: IncomingApplicationCall, customData: CustomData`](#constructor)
 - [`incomingCall(): IncomingApplicationCall`](#incoming-call)
 - [`customData(): CustomData`](#custom-data)
 \
 \
 <a name="constructor"></a>
 
-## `constructor(incomingCall: IncomingApplicationCall, customData: CustomData)`
+## `constructor(incomingCall, customData)`
 
 ### Description
 
@@ -14,12 +14,12 @@ Creates a new instance of `IncomingApplicationCallEvent`.
 ### Arguments
 
 - `incomingCall`: [`IncomingApplicationCall`](./IncomingApplicationCall) - The incoming call object for this event.
-- `customData`: `CustomData` - Custom data type that is defined as an object of key-value string pairs
+- `customData`: [`CustomData`](./CustomData) - Custom data type that is defined as an object of key-value string pairs
 The custom data sent with this incoming call.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
@@ -48,9 +48,9 @@ Getter for the `incomingCall` field.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
-    incomingApplicationCallEvent.incomingCall().accept();
+    incomingApplicationCallEvent.incomingCall.accept();
 });
 ```
 
@@ -70,12 +70,12 @@ Getter for the `customData` field.
 
 ### Returns
 
-- `CustomData` - Value of the `customData` field, defined as an object of key-value string pairs, containing custom additional information.
+- [`CustomData`](./CustomData) - Value of the `customData` field, defined as an object of key-value string pairs, containing custom additional information.
 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.on('incoming-application-call', function (incomingApplicationCallEvent) {
     console.log(`Incoming application call custom data: ${JSON.stringify(incomingApplicationCallEvent.customData)}`);
 });

@@ -20,7 +20,7 @@ Creates a new instance of `WebrtcEndpoint`.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
@@ -28,7 +28,7 @@ Creates a new instance of `WebrtcEndpoint`.
 let webrtcEndpoint = new WebrtcEndpoint();
 webrtcEndpoint.identifier = "identifier";
 webrtcEndpoint.displayIdentifier = "displayIdentifier";
-console.log(`This endpoints identifier is: ${webrtcEndpoint.identifier()} and the display identifier is: ${webrtcEndpoint.displayIdentifier()`);
+console.log(`This endpoints identifier is: ${webrtcEndpoint.identifier} and the display identifier is: ${webrtcEndpoint.displayIdentifier()`);
 ```
 
 \

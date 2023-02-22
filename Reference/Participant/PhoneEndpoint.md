@@ -17,12 +17,12 @@ Creates a new instance of `PhoneEndpoint`.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```javascript
 let phoneEndpoint = new PhoneEndpoint();
 phoneEndpoint.phoneNumber = "phoneNumber";
-console.log(`This endpoints identifier is: ${phoneEndpoint.identifier()} and the display identifier is: ${phoneEndpoint.displayIdentifier()`);
+console.log(`This endpoints identifier is: ${phoneEndpoint.identifier} and the display identifier is: ${phoneEndpoint.displayIdentifier()`);
 ```

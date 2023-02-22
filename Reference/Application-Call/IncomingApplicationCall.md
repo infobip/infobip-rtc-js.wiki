@@ -2,7 +2,7 @@
 
 - [`from(): String`](#from)
 - [`fromDisplayName(): String`](#from-display-name)
-- [`accept(options?: CallOptions): void`](#accept)
+- [`accept(options?: ApplicationCallOptions): void`](#accept)
 - [`decline(options?: DeclineOptions): void`](#decline)
 \
 \
@@ -26,9 +26,9 @@ Represents the identifier of the caller.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
-    let incomingCall = incomingApplicationCallEvent.incomingCall();
+    let incomingCall = incomingApplicationCallEvent.incomingCall;
     console.log(`Incoming call caller name: ${incomingCall.from()}`);
 });
 ```
@@ -41,7 +41,7 @@ infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
 
 ### Description
 
-Returns the display identifier of the caller that made the call.
+Returns the display identifier of the caller.
 
 ### Arguments
 
@@ -55,9 +55,9 @@ Represents the display identifier of the caller.
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
-    let incomingCall = incomingApplicationCallEvent.incomingCall();
+    let incomingCall = incomingApplicationCallEvent.incomingCall;
     console.log(`Incoming call caller name: ${incomingCall.fromDisplayName()}`);
 });
 ```
@@ -66,7 +66,7 @@ infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
 \
 <a name="accept"></a>
 
-## `accept(options?: CallOptions)`
+## `accept(options)`
 
 ### Description
 
@@ -74,18 +74,18 @@ Accepts the incoming call:
 
 ### Arguments
 
-- `options`: [`CallOptions`](./CallOptions) - Optional additional options to be used when accepting an incoming call.
+- `options`: [`ApplicationCallOptions`](./ApplicationCallOptions) - Optional additional options to be used when accepting an incoming call.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
-    incomingApplicationCallEvent.incomingCall().accept(CallOptions.builder().setVideo(true).build());
+    incomingApplicationCallEvent.incomingCall.accept(ApplicationCallOptions.builder().setVideo(true).build());
 });
 ```
 
@@ -93,7 +93,7 @@ infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
 \
 <a name="decline"></a>
 
-## `decline(options?: DeclineOptions)`
+## `decline(options)`
 
 ### Description
 
@@ -105,13 +105,13 @@ Declines the incoming call.
 
 ### Returns
 
-- `none`
+- `N/A`
 
 ### Example
 
 ```javascript
-let infobipRTC = new InfobipRTC('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
-    incomingApplicationCallEvent.incomingCall().decline(DeclineOptions.builder().setDeclineOnAllDevices(true).build());
+    incomingApplicationCallEvent.incomingCall.decline(DeclineOptions.builder().setDeclineOnAllDevices(true).build());
 });
 ```

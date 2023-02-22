@@ -1,0 +1,162 @@
+- [`setAudio(audio: boolean): WebrtcCallOptionsBuilder`](#set-audio)
+- [`setAudioOptions(audioOptions: AudioOptions): WebrtcCallOptionsBuilder`](#set-audio-options)
+- [`setVideo(video: boolean): WebrtcCallOptionsBuilder`](#set-video)
+- [`setVideoOptions(videoOptions: VideoOptions): WebrtcCallOptionsBuilder`](#set-video-options)
+- [`setCustomData(customData: CustomData): WebrtcCallOptionsBuilder`](#set-custom-data)
+- [`build(): WebrtcCallOptions`](#build)
+
+\
+\
+<a name="set-audio"></a>
+
+## `setAudio(audio)`
+
+### Description
+
+Setter for the `audio` field.
+
+### Arguments
+
+- `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+`true` if the local audio should be enabled. Enabled by default.
+Note, access to the microphone will still be requested even if audio is `false`.
+
+### Returns
+
+- [`WebrtcCallOptionsBuilder`](./WebrtcCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
+webrtcCallOptionsBuilder.setAudio(false);
+```
+
+\
+\
+<a name="set-audio-options"></a>
+
+## `setAudioOptions(audioOptions)`
+
+### Description
+
+Setter for the `audioOptions` field.
+
+### Arguments
+
+- `audioOptions`: [`AudioOptions`](./AudioOptions) - Configuration used for the audio in the call.
+
+### Returns
+
+- [`WebrtcCallOptionsBuilder`](./WebrtcCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let audioOptions = AudioOptions.builder().setAudioFilter(audioFilterObject).build()
+let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
+webrtcCallOptionsBuilder.setAudioOptions(audioOptions);
+```
+
+\
+\
+<a name="set-video"></a>
+
+## `setVideo(video)`
+
+### Description
+
+Setter for the `video` field.
+
+### Arguments
+
+- `video`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+`true` if the video should be enabled. Disabled by default.
+
+### Returns
+
+- [`WebrtcCallOptionsBuilder`](./WebrtcCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
+webrtcCallOptionsBuilder.setVideo(true);
+```
+
+\
+\
+<a name="set-video-options"></a>
+
+## `setVideoOptions(videoOptions)`
+
+### Description
+
+Setter for the `videoOptions` field.
+
+### Arguments
+
+- `videoOptions`: [`VideoOptions`](./VideoOptions) - Configuration used for the local video in the call.
+
+### Returns
+
+- [`WebrtcCallOptionsBuilder`](./WebrtcCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build()
+let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
+webrtcCallOptionsBuilder.setVideoOptions(videoOptions);
+```
+
+\
+\
+<a name="set-custom-data"></a>
+
+## `setCustomData(customData)`
+
+### Description
+
+Setter for the `customData` field.
+
+### Arguments
+
+- `customData`: [`CustomData`](./CustomData) - Object containing custom additional information. Empty by default. This object will be forwarded to the other peer
+in the incoming call event.
+
+### Returns
+
+- [`WebrtcCallOptionsBuilder`](./WebrtcCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
+webrtcCallOptionsBuilder.setCustomData({"city": "New York"});
+```
+
+\
+\
+<a name="build"></a>
+
+## `build()`
+
+### Description
+
+Builds a new instance of the `WebrtcCallOptions`.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`WebrtcCallOptions`](./WebrtcCallOptions) - Instance of the `WebrtcCallOptions`.
+
+### Example
+
+```javascript
+let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
+let webrtcCallOptions = webrtcCallOptionsBuilder.build();
+```

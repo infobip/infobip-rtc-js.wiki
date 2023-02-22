@@ -4,53 +4,80 @@
   - [First-time setup](Setup)
   - [Getting SDK](Getting-SDK)
   - [Authentication](Authentication)
-- [Events](Events)
+  - [Creating the client](Creating-InfobipRTC-Client)
 - [Video distribution](Video-distribution)
 - [Local video/audio filters](Local-video-and-audio-filters)
 - [Integration with Calls API](Integration-with-Calls-API)
 
+## Migration guides
+
+- [Overview](Migration-overview)
+- [WebRTC calls](WebRTC-to-WebRTC-calls-migration-guide)
+- [Phone calls](WebRTC-to-Phone-calls-migration-guide)
+- [Room calls](Room-calls-migration-guide)
+
 ## Reference documentation
 
 - [InfobipRTC](InfobipRTC)
+- [InfobipRTCFactory](InfobipRTCFactory)
 - [Call](Call)
-- [IncomingCall](IncomingCall)
-- [OutgoingCall](OutgoingCall)
 - [CallOptions](CallOptions)
 - [CallOptionsBuilder](CallOptionsBuilder)
-- [RecordingOptions](RecordingOptions)
-- [RecordingOptionsBuilder](RecordingOptionsBuilder)
+
+- [WebrtcCall](WebrtcCall)
+- [IncomingWebrtcCall](IncomingWebrtcCall)
+- [WebrtcCallOptions](WebrtcCallOptions)
+- [WebrtcCallOptionsBuilder](WebrtcCallOptionsBuilder)
+
+- [PhoneCall](PhoneCall)
+- [PhoneCallOptions](PhoneCallOptions)
+- [PhoneCallOptionsBuilder](PhoneCallOptionsBuilder)
+
+- [ViberCall](ViberCall)
+- [ViberCallOptions](ViberCallOptions)
+- [ViberCallOptionsBuilder](ViberCallOptionsBuilder)
+
+- [RoomCall](RoomCall)
+- [RoomCallOptions](RoomCallOptions)
+- [RoomCallOptionsBuilder](RoomCallOptionsBuilder)
+
+- [ApplicationCall](ApplicationCall)
+- [IncomingApplicationCall](IncomingApplicationCall)
+- [ApplicationCallOptions](ApplicationCallOptions)
+- [ApplicationCallOptionsBuilder](ApplicationCallOptionsBuilder)
+- [InfobipApplication](InfobipApplication)
+
+- [AudioOptions](AudioOptions)
+- [AudioOptionsBuilder](AudioOptionsBuilder)
+- [AudioFilter](AudioFilter)
+- [AudioFilterFactory](AudioFilterFactory)
+
 - [VideoOptions](VideoOptions)
 - [VideoOptionsBuilder](VideoOptionsBuilder)
-- [CameraOrientation](CameraOrientation)
-- [CallPhoneNumberOptions](CallPhoneNumberOptions)
-- [CallPhoneNumberOptionsBuilder](CallPhoneNumberOptionsBuilder)
+- [VideoFilter](VideoFilter)
+- [VideoFilterFactory](VideoFilterFactory)
+
 - [DeclineOptions](DeclineOptions)
 - [DeclineOptionsBuilder](DeclineOptionsBuilder)
+
+- [CameraOrientation](CameraOrientation)
+
+- [CallsApiEvent](CallsApiEvent)
+- [IncomingWebrtcCallEvent](IncomingWebrtcCallEvent)
+- [IncomingApplicationCallEvent](IncomingApplicationCallEvent)
+
+- [Participant](Participant)
+- [State](State)
+- [Media](Media)
+
+- [Endpoint](Endpoint)
+- [EndpointType](EndpointType)
+- [WebrtcEndpoint](WebrtcEndpoint)
+- [PhoneEndpoint](PhoneEndpoint)
+- [SipEndpoint](SipEndpoint)
+
+- [Audio](Audio)
 - [CallStatus](CallStatus)
 - [HangupStatus](HangupStatus)
-- [User](User)
-- [IncomingCallEvent](IncomingCallEvent)
-- [Conference](Conference)
-- [ConferenceOptions](ConferenceOptions)
-- [ConferenceOptionsBuilder](ConferenceOptionsBuilder)
-- [ConferenceUser](ConferenceUser)
+
 - [NetworkQuality](NetworkQuality)
-- [ApplicationCall](ApplicationCall) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [IncomingApplicationCall](IncomingApplicationCall) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [ApplicationCallApiEvents](ApplicationCallApiEvents) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [IncomingApplicationCallEvent](IncomingApplicationCallEvent) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [Participant](Participant) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [State](State) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [Media](Media) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [Audio](Audio) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [Endpoint](Endpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [EndpointType](EndpointType) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [WebrtcEndpoint](WebrtcEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [PhoneEndpoint](PhoneEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [SipEndpoint](SipEndpoint) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [AudioOptions](AudioOptions) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [AudioOptionsBuilder](AudioOptionsBuilder) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [AudioFilter](AudioFilter) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [AudioFilterFactory](AudioFilterFactory) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [VideoFilter](VideoFilter) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
-- [VideoFilterFactory](VideoFilterFactory) <img src="https://img.shields.io/badge/-Calls-orange" height="15" />
