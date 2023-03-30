@@ -413,6 +413,7 @@ webrtcCall.on('established', _ => {
 ### Description
 
 Sets the video filter to be used during the video call.
+Passing `null` will remove and release any already existing video filter.
 
 ### Arguments
 

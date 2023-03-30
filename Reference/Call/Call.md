@@ -456,7 +456,8 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 ### Description
 
-Sets the audio filter to be used during the call.
+Sets the audio filter to be used during the call. 
+Passing `null` will remove and release any already existing audio filter. 
 
 ### Arguments
 

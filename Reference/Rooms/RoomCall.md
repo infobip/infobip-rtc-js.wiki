@@ -612,6 +612,7 @@ let audioFilter = roomCall.audioFilter();
 ### Description
 
 Sets the audio filter to be used during the room call.
+Passing `null` will remove and release any already existing audio filter.
 
 ### Arguments
 
@@ -667,6 +668,7 @@ let videoFilter = roomCall.videoFilter();
 ### Description
 
 Sets the video filter to be used during the video room call.
+Passing `null` will remove and release any already existing video filter.
 
 ### Arguments
 

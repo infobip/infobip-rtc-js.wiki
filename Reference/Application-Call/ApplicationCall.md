@@ -847,6 +847,7 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 ### Description
 
 Sets the audio filter to be used during the call.
+Passing `null` will remove and release any already existing audio filter.
 
 ### Arguments
 
@@ -875,6 +876,7 @@ applicationCall.setAudioFilter(audioFilter);
 ### Description
 
 Sets the video filter to be used during the video call.
+Passing `null` will remove and release any already existing video filter.
 
 ### Arguments
 
