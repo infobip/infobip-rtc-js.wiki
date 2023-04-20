@@ -18,8 +18,10 @@
 - [`setVideoInputDevice(deviceId: string): Promise<void>`](#set-video-input-device)
 - [`audioFilter(): AudioFilter`](#audio-filter)
 - [`setAudioFilter(audioFilter: AudioFilter): Promise<void>`](#set-audio-filter)
+- [`clearAudioFilter(): Promise<void>`](#clear-audio-filter)
 - [`videoFilter(): VideoFilter`](#video-filter)
 - [`setVideoFilter(videoFilter: VideoFilter): Promise<void>`](#set-video-filter)
+- [`clearVideoFilter(): Promise<void>`](#clear-video-filter)
 - [`cameraOrientation(): CameraOrientation`](#camera-orientation)
 - [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
 - [`leave(): void`](#leave)
@@ -634,6 +636,36 @@ roomCall.setAudioFilter(audioFilter);
 
 \
 \
+<a name="clear-audio-filter"></a>
+
+## `clearAudioFilter()`
+
+### Description
+
+Convenience method that is used to remove the audio filter if it is present.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves once the filter has been removed.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
+let audioFilter = createAudioFilterImplementation();
+roomCall.setAudioFilter(audioFilter);
+
+roomCall.clearAudioFilter();
+```
+
+\
+\
 <a name="video-filter"></a>
 
 ## `videoFilter()`
@@ -686,6 +718,36 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().setVideo(true).build());
 let videoFilter = createVideoFilterImplementation();
 roomCall.setVideoFilter(videoFilter);
+```
+
+\
+\
+<a name="clear-video-filter"></a>
+
+## `clearVideoFilter()`
+
+### Description
+
+Convenience method that is used to remove the video filter if it is present.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves once the filter has been removed.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().setVideo(true).build());
+let videoFilter = createVideoFilterImplementation();
+roomCall.setVideoFilter(videoFilter);
+
+roomCall.clearVideoFilter();
 ```
 
 \

@@ -15,6 +15,7 @@
 - [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
 - [`setVideoFilter(videoFilter: VideoFilter): Promise<void>`](#set-video-filter)
 - [`videoFilter(): VideoFilter`](#video-filter)
+- [`clearVideoFilter(): Promise<void>`](#clear-video-filter)
 - [`on(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
 
 \
@@ -459,6 +460,36 @@ let webrtcCall = infobipRTC.callWebrtc('alice', WebrtcCallOptions.builder().setV
 let videoFilter = createVideoFilterImplementation();
 webrtcCall.setVideoFilter(videoFilter);
 let currentVideoFilter = webrtcCall.videoFilter();
+```
+
+\
+\
+<a name="clear-video-filter"></a>
+
+## `clearVideoFilter()`
+
+### Description
+
+Convenience method that is used to remove the video filter if it is present.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves once the filter has been removed.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice', WebrtcCallOptions.builder().setVideo(true).build());
+let videoFilter = createVideoFilterImplementation();
+webrtcCall.setVideoFilter(videoFilter);
+
+webrtcCall.clearVideoFilter();
 ```
 
 \

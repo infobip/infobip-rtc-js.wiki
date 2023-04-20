@@ -15,6 +15,7 @@
 - [`setAudioInputDevice(deviceId: string): Promise<void>`](#set-audio-input-device)
 - [`setAudioFilter(audioFilter: AudioFilter): Promise<void>`](#set-audio-filter)
 - [`audioFilter(): AudioFilter`](#audio-filter)
+- [`clearAudioFilter(): Promise<void>`](#clear-audio-filter)
 - [`on(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
 
 \
@@ -502,6 +503,35 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.setAudioFilter(createAudioFilterImplementation());
 let audioFilter = webrtcCall.audioFilter();
+```
+
+\
+\
+<a name="clear-audio-filter"></a>
+
+## `clearAudioFilter()`
+
+### Description
+
+Convenience method that is used to remove the audio filter if it is present.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves once the filter has been removed.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.setAudioFilter(createAudioFilterImplementation());
+
+webrtcCall.clearAudioFilter();
 ```
 
 \
