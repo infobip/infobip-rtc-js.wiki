@@ -911,11 +911,11 @@ Configures the event handler for room call events.
       event = {stream: MediaStream}
       ```
 
-  - [`SCREEN_SHARE_REMOVED`](./CallsApiEvent#screen-share-removed) - No additional data is provided in the
-    event object.
+  - [`SCREEN_SHARE_REMOVED`](./CallsApiEvent#screen-share-removed) - A [`VideoRemovalReason`](./VideoRemovalReason) enum
+    value giving additional info on the reason for removing the screen share.
 
       ```javascript
-      event = {}
+      event = {reason: VideoRemovalReason}
       ```
 
   - [`PARTICIPANT_JOINING`](./CallsApiEvent#participant-joining) - A [`Participant`](./Participant)

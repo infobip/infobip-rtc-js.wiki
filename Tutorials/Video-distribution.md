@@ -11,7 +11,7 @@ user platform.
 
 There are three streaming modes currently available:
 
-- Presentation mode - which is active when there is at least one screen share active
+- Presentation mode - which is active when there is one screen share active
 - Focus mode - which is the default mode and is active when there are no screen shares present
 - Grid mode - legacy mode which displays all videos, disabled by default
 
@@ -21,7 +21,8 @@ The number of videos in each mode and their quality is determined by the SDK pla
   - Displays 1 screen share in the highest quality
   - Displays screen sharing user's camera in low quality and 3 (web) or 1 (mobile) additional users' cameras in low quality
   - Screen sharing user's screen share and camera are pinned
-  - If multiple users are screen sharing, only user that started screen sharing latest will be pinned
+  - If another user requests screen sharing, currently active screen share is removed and replaced by a new one. 
+    Only one screen share can be active at the time. 
   - Additional camera streams are ordered based on user activity
 - Focus
   - Displays 3 (web) or 1 (mobile) users' cameras in high quality

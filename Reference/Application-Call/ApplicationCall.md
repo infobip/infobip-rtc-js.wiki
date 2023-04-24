@@ -139,11 +139,11 @@ Configures the event handler for application call events.
       event = {stream: MediaStream}
       ```
 
-  - [`SCREEN_SHARE_REMOVED`](./CallsApiEvent#screen-share-removed) - No additional data is provided in the
-      event object.
+  - [`SCREEN_SHARE_REMOVED`](./CallsApiEvent#screen-share-removed) - A [`VideoRemovalReason`](./VideoRemovalReason) enum 
+    value giving additional info on the reason for removing the screen share. 
 
       ```javascript
-      event = {}
+      event = {reason: VideoRemovalReason}
       ```
 
   - [`CONFERENCE_JOINED`](./CallsApiEvent#conference-joined) - Data containing conference information is

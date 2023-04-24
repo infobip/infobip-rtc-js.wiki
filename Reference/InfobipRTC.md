@@ -25,7 +25,7 @@
 There are two types of events in Infobip RTC API:
 
 - [`RTC events`](#on) - Ones that are configured globally, per connection basis. Allowed values are: `connected`,
-  `disconnected`, `reconnecting`, `reconnected`, and `incoming-webrtc-call`.
+  `disconnected`, `reconnecting`, `reconnected`, `incoming-application-call`, and `incoming-webrtc-call`.
 - [`Calls API events`](./CallsApiEvent) - Ones that are configured per call basis. Allowed values are: `ringing`, 
   `early-media`, `established`, `hangup`, `error`, `camera-video-added`, `camera-video-updated`, `camera-video-removed`
   `screen-share-added`, `screen-share-removed`, `room-joined`, `room-left`, `conference-joined`, `conference-left`,
@@ -107,7 +107,7 @@ Configures the event handler for RTC events, ones that are configured globally, 
 
 - `eventName`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
   Name of the RTC event. Name of RTC event. Allowed values are:
-  `connected`, `disconnected`, `reconnecting`, `reconnected` and `incoming-call`.
+  `connected`, `disconnected`, `reconnecting`, `reconnected`, `incoming-application-call` and `incoming-webrtc-call`.
 - `eventHandler`: `any` - Function that will be called when specified event occurs,
 with exactly one parameter being passed to the function containing event information.
 Depending on the event, the passed parameter will contain a set of fields that will describe the event, namely:
@@ -135,6 +135,13 @@ Depending on the event, the passed parameter will contain a set of fields that w
 
     ```javascript
     event = {}
+    ```
+
+  - `incoming-application-call` - Incoming application call event (instance of [`IncomingApplicationCallEvent`](./IncomingApplicationCallEvent) class),
+    containing incoming application call (instance of [`IncomingApplicationCall`](./IncomingApplicationCall) class) and custom data, will be provided.
+
+    ```javascript
+    event = {incomingCall: IncomingApplicationCall, customData: CustomData}
     ```
 
   - `incoming-webrtc-call` - Incoming WebRTC call event (instance of [`IncomingWebrtcCallEvent`](./IncomingWebrtcCallEvent) class),

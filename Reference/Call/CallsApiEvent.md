@@ -191,7 +191,7 @@ Event triggered when screen sharing has been stopped locally on a call.
 ### Payload
 
 ```javascript
-event = {}
+event = {reason: VideoRemovalReason}
 ```
 
 \

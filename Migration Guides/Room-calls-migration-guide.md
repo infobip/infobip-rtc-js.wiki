@@ -133,7 +133,8 @@ Events that are emitted when calling [`cameraVideo(cameraVideo)`](./RoomCall#cam
 * [`SCREEN_SHARE_ADDED`](./CallsApiEvent#screen-share-added) instead of `local-screen-share-added`,
 * [`SCREEN_SHARE_REMOVED`](./CallsApiEvent#screen-share-removed) instead of `local-screen-share-added`.
 
-There are no changes to the payloads of listed events.
+Payload of [`SCREEN_SHARE_REMOVED`](./CallsApiEvent#screen-share-removed) event has changed, and now includes a 
+[`VideoRemovalReason`](./VideoRemovalReason) enum value.
 
 ### Participants' state events
 
