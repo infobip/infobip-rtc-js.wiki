@@ -1,6 +1,7 @@
 - [`static builder(): VideoOptionsBuilder`](#builder)
 - [`cameraOrientation(): CameraOrientation`](#camera-orientation)
 - [`videoFilterFactory(): VideoFilterFactory`](#video-filter-factory)
+- [`videoMode(): VideoMode`](#video-mode)
 
 \
 \
@@ -78,4 +79,29 @@ let videoOptions = VideoOptions.builder().setVideoFilterFactory(() => createVide
 
 let createVideoFilter = videoOptions.videoFilterFactory;
 let videoFilter = createVideoFilter();
+```
+
+\
+\
+<a name="video-mode"></a>
+
+## `videoMode()`
+
+### Description
+
+Getter for the `videoMode` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`VideoMode`](./VideoMode) - Value of the `videoMode` field.
+
+### Example
+
+```javascript
+let videoOptions = VideoOptions.builder().setVideoMode(VideoMode.PRESENTATION).build();
+console.log(`The current video mode is: ${videoOptions.videoMode}`);
 ```

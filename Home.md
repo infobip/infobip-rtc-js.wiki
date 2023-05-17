@@ -66,6 +66,7 @@ Reference documentation is also available:
 - [VideoOptionsBuilder](VideoOptionsBuilder)
 - [VideoFilter](VideoFilter)
 - [VideoFilterFactory](VideoFilterFactory)
+- [VideoMode](VideoMode)
 
 - [DeclineOptions](DeclineOptions)
 - [DeclineOptionsBuilder](DeclineOptionsBuilder)
