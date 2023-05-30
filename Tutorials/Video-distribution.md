@@ -1,5 +1,3 @@
-# WebRTC Video Distribution
-
 When making room or application calls, number of incoming video streams is limited, which are prioritized based on the 
 user activity. This document describes limits and processes which are used for video distribution.
 
@@ -35,11 +33,11 @@ The number of videos in each mode and their quality is determined by the SDK pla
   - All streams are ordered based on user activity 
   - Only one screen share can be active at the time (if another user requests screen sharing, currently active screen
     share is removed and replaced by a new one)
-  
+
 Ordering streams based on user activity is done by using volume detection. If user's microphone volume exceeds certain
-threshold, the user is considered active/talking, thus user-talking event is sent and it's video feeds get prioritized (
-which can change which video streams other users are receiving). Once user's microphone volume dips below the threshold,
-user is no longer considered active/talking, so user-stopped-talking event is sent.
+threshold, the user is considered active/talking, thus participant-started-talking event is sent and it's video feeds get
+prioritized (which can change which video streams other users are receiving). Once user's microphone volume dips below
+the threshold, user is no longer considered active/talking, so participant-stopped-talking event is sent.
 
 Changes in video subscriptions are automatically handled by the SDK. User will receive information on streams via the
 participant-camera-video-added, participant-camera-video-removed, participant-screenshare-added and 
