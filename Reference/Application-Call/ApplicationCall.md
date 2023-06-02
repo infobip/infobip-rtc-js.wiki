@@ -21,6 +21,8 @@
 - [`clearAudioFilter(): Promise<void>`](#clear-audio-filter)
 - [`setVideoFilter(videoFilter: VideoFilter): Promise<void>`](#set-video-filter)
 - [`clearVideoFilter(): Promise<void>`](#clear-video-filter)
+- [`localCapturer(): LocalCapturer`](#local-capturer)
+- [`serverCapturer(): ServerCapturer`](#server-capturer)
 - [`cameraOrientation(): CameraOrientation`](#camera-orientation)
 - [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
 - [`hangup(): void`](#hangup)
@@ -956,6 +958,79 @@ let videoFilter = createVideoFilterImplementation();
 applicationCall.setVideoFilter(videoFilter);
 
 applicationCall.clearVideoFilter();
+```
+
+\
+\
+<a name="local-capturer"></a>
+
+## `localCapturer()`
+
+### Description
+
+Gets an instance of [`LocalCapturer`](./LocalCapturer), which can be used to take screenshots of participants' videos and download them directly to the machine.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`LocalCapturer`](./LocalCapturer) - Returns an instance of a capturer used for storing screenshots locally.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', ApplicationCallOptions.builder().setVideo(true).build());
+let identity = "capture_test_identity";
+let videoType = VideoType.CAMERA;
+
+// we take a screenshot of the participant's camera, and download it to the local machine as a `.png` file
+applicationCall.localCapturer().takeScreenshot(identity, videoType)
+    .then(url => {
+        const link = document.createElement('a');
+        link.download = `${identity}_${videoType.toString().toLowerCase()}.png`;
+        link.href = url;
+        link.click();
+        link.remove();
+    });
+```
+
+\
+\
+<a name="server-capturer"></a>
+
+## `serverCapturer()`
+
+### Description
+
+Gets an instance of [`ServerCapturer`](./ServerCapturer), which is used to upload screenshots of participants' videos to the cloud.
+These screenshots can subsequently be retrieved using the [WebRTC Files API](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc).
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`ServerCapturer`](./ServerCapturer) - Returns an instance of a capturer used for uploading screenshots to the cloud.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', ApplicationCallOptions.builder().setVideo(true).build());
+let identity = "capture_test_identity";
+let videoType = VideoType.SCREENSHARE;
+
+// we take a screenshot of the participant's screen share, which is directly uploaded to the server (cloud)
+applicationCall.serverCapturer().takeScreenshot(identity, videoType)
+    .then(fileResponse => {
+        console.log(`Screenshot uploaded to the server with id: ${fileResponse.id}, and name: ${fileResponse.name}`);
+    }).catch(err => {
+        console.log("There was an error uploading a screenshot to the server!");
+    });
 ```
 
 \

@@ -92,3 +92,13 @@ Reference documentation is also available:
 - [HangupStatus](HangupStatus)
 
 - [NetworkQuality](NetworkQuality)
+
+- [FileFormat](FileFormat)
+- [FileResponse](FileResponse)
+- [Capturer](Capturer)
+- [LocalCapturer](LocalCapturer)
+- [ServerCapturer](ServerCapturer)
+- [WebrtcCapturer](WebrtcCapturer)
+- [LocalWebrtcCapturer](LocalWebrtcCapturer)
+- [ServerWebrtcCapturer](ServerWebrtcCapturer)
+- [VideoType](VideoType)
