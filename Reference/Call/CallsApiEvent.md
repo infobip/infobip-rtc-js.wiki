@@ -33,6 +33,8 @@
 - [`REMOTE_SCREEN_SHARE_REMOVED`](#remote-screen-share-removed)
 - [`NETWORK_QUALITY_CHANGED`](#network-quality-changed)
 - [`REMOTE_NETWORK_QUALITY_CHANGED`](#remote-network-quality-changed)
+- [`DIALOG_JOINED`](#dialog-joined)
+- [`DIALOG_LEFT`](#dialog-left)
 \
 \
 <a name="ringing"></a>
@@ -592,4 +594,36 @@ Event triggered when another participant's network quality has changed.
 
 ```javascript
 event = NetworkQuality
+```
+
+\
+\
+<a name="dialog-joined"></a>
+
+## `DIALOG_JOINED`
+
+### Description
+
+Event triggered when the call joins a dialog.
+
+### Payload
+
+```javascript
+event = {id: string, remote: Participant}
+```
+
+\
+\
+<a name="dialog-left"></a>
+
+## `DIALOG_LEFT`
+
+### Description
+
+Event triggered when the call leaves the dialog.
+
+### Payload
+
+```javascript
+event = {id: string, name: string, description: string}
 ```

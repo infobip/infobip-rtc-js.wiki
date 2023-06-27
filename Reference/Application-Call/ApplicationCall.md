@@ -257,7 +257,24 @@ Configures the event handler for application call events.
       ```javascript
       event = {participant: Participant}
       ```
+    
+  - [`DIALOG_JOINED`](./CallsApiEvent#dialog-joined) - Dialog information is
+    received in the event object. It contains dialog id and a [`Participant`](./Participant) object
+    representing the remote participant of the dialog.
 
+      ```javascript
+      event = {id: string, remote: Participant}
+      ```
+
+  - [`DIALOG_LEFT`](./CallsApiEvent#dialog-left) - Error code data is received in the event object
+    containing
+    three [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values
+    that describe why the participant left the dialog.
+
+      ```javascript
+      event = {id: string, name: string, description: string}
+      ```
+    
 ### Returns
 
 - `N/A`
