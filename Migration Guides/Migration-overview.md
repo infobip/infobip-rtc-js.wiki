@@ -8,10 +8,10 @@ before the end of service date.
 
 ## Before you start
 
-Start your migration process by updating **infobip-rtc** dependency to version 2.0.0 or newer. As before, we publish
+Start your migration process by updating **infobip-rtc** dependency to version 2.1.0 or newer. As before, we publish
 it as an NPM package and as a standalone JS file hosted on a CDN.
 
-## RTC SDK 2.0 changes and deprecations
+## RTC SDK 2.x changes and deprecations
 
 With the release of SDK 2.0, several elements are changing or are being deprecated. In summary:
 

@@ -64,7 +64,13 @@ the application using our Javascript SDK should call the [`callApplication`](./I
 
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
+let applicationCall;
+
+infobipRTC.connect();
+
+infobipRTC.on('connected', function (event) {
+  applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
+});
 ```
 
 When this code is triggered, your backend application will receive the `CALL_RECEIVED` event on its event webhook
@@ -77,7 +83,6 @@ When receiving such a call on your web application as an incoming call, you can 
 method to answer the call.
 
 ```javascript
-let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
     incomingApplicationCallEvent.incomingCall.accept();
 });
@@ -95,8 +100,6 @@ This will of course trigger a [`HANGUP`](./CallsApiEvent#hangup) on the SDK side
 From the SDK side, you can use the [`hangup`](./ApplicationCall#hangup) method to perform the hang up action.
 
 ```javascript
-let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.hangup();
 });
