@@ -102,7 +102,12 @@ event = {stream: MediaStream}
 
 ### [`HANGUP`](./CallsApiEvent#hangup) event
 
-There are no changes to the payload of the [`HANGUP`](./CallsApiEvent#hangup) event.
+The payload of the [`HANGUP`](./CallsApiEvent#hangup) event has been expanded with the [`TotalMediaStats`](./TotalMediaStats).
+
+```javascript 
+//Payload of CallsApiEvent.HANGUP event in SDK 2.0
+event = {id: string, name: string, description: string, totalMediaStats: TotalMediaStats}
+```
 
 ### [`ERROR`](./CallsApiEvent#error) event
 

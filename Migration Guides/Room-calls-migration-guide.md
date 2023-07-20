@@ -81,12 +81,12 @@ how to handle them:
 [`ROOM_JOINED`](./CallsApiEvent#room-joined) event replaces the previously emitted `joined` event, and its payload is expanded. 
 
 ```javascript
-//Payloads of `joined` event in SDK 1.x
+//Payload of `joined` event in SDK 1.x
 event = {stream: MediaStream, users: ConferenceUser[]}
 ```
 
 ```javascript 
-//Payloads of CallsApiEvent.ROOM_JOINED event in SDK 2.0
+//Payload of CallsApiEvent.ROOM_JOINED event in SDK 2.0
 event = {id: string, name: string, participants: Participant[], stream: MediaStream}
 ```
 
@@ -95,13 +95,13 @@ event = {id: string, name: string, participants: Participant[], stream: MediaStr
 [`ROOM_LEFT`](./CallsApiEvent#room-left) event replaces the previously emitted `left` event, and its payload is expanded.
 
 ```javascript
-//Payloads of `left` event in SDK 1.x
+//Payload of `left` event in SDK 1.x
 event = {}
 ```
 
 ```javascript 
-//Payloads of CallsApiEvent.ROOM_LEFT event in SDK 2.0
-event = {id: string, name: string, description: string}
+//Payload of CallsApiEvent.ROOM_LEFT event in SDK 2.0
+event = {id: string, name: string, description: string, totalMediaStats: TotalMediaStats}
 ```
 
 ### [`ERROR`](./CallsApiEvent#error) event
@@ -113,12 +113,12 @@ When using SDK 2.0, you may encounter
 and [`WebRTC error codes`](https://www.infobip.com/docs/essentials/response-status-and-error-codes#webrtc-error-codes).
 
 ```javascript
-//Payloads of `error` event in SDK 1.x
+//Payload of `error` event in SDK 1.x
 event = {}
 ```
 
 ```javascript 
-//Payloads of CallsApiEvent.ERROR event in SDK 2.0
+//Payload of CallsApiEvent.ERROR event in SDK 2.0
 event = {id: string, name: string, description: string}
 ```
 
@@ -151,12 +151,12 @@ configuring the event handler that should be made:
 The payloads of listed events represent the [`Participant`](./Participant) object, instead of the previously used `ConferenceUser`.
 
 ```javascript
-//Payloads of participant events in SDK 1.x
+//Payload of the participants' state events in SDK 1.x
 event = {user: ConferenceUser}
 ```
 
 ```javascript 
-//Payloads of participant events in SDK 2.0
+//Payload of the participants' state events in SDK 2.0
 event = {participant: Participant}
 ```
 

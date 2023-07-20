@@ -97,7 +97,7 @@ This covers both normal hang up and when a call has been hung up because of an e
 ### Payload
 
 ```javascript
-event = {id: string, name: string, description: string}
+event = {id: string, name: string, description: string, totalMediaStats: TotalMediaStats}
 ```
 
 \
@@ -225,7 +225,7 @@ Event triggered when the participant has left a room.
 ### Payload
 
 ```javascript
-event = {id: string, name: string, description: string}
+event = {id: string, name: string, description: string, totalMediaStats: TotalMediaStats}
 ```
 
 \
@@ -577,7 +577,7 @@ Event triggered when the participant's network quality has changed.
 ### Payload
 
 ```javascript
-event = NetworkQuality
+event = {networkQuality: NetworkQuality, currentMediaStats: CurrentMediaStats}
 ```
 
 \

@@ -80,12 +80,12 @@ The payload of the [`EARLY_MEDIA`](./CallsApiEvent#early-media) event has change
 establishing a call.
 
 ```javascript
-//Payloads of `early-media` event in SDK 1.x
+//Payload of `early-media` event in SDK 1.x
 event = {localStream: streamObject, remoteStream: streamObject}
 ```
 
 ```javascript 
-//Payloads of CallsApiEvent.EARLY_MEDIA event in SDK 2.0
+//Payload of CallsApiEvent.EARLY_MEDIA event in SDK 2.0
 event = {stream: MediaStream}
 ```
 
@@ -127,7 +127,12 @@ Consult [`CallsApiEvent`](./CallsApiEvent) documentation to get familiar with pa
 
 ### [`HANGUP`](./CallsApiEvent#hangup) event
 
-There are no changes to the payload of the [`HANGUP`](./CallsApiEvent#hangup) event.
+The payload of the [`HANGUP`](./CallsApiEvent#hangup) event has been expanded with the [`TotalMediaStats`](./TotalMediaStats).
+
+```javascript 
+//Payload of CallsApiEvent.HANGUP event in SDK 2.0
+event = {id: string, name: string, description: string, totalMediaStats: TotalMediaStats}
+```
 
 ### [`ERROR`](./CallsApiEvent#error) event
 

@@ -77,6 +77,10 @@ Reference documentation is also available:
 - [IncomingWebrtcCallEvent](IncomingWebrtcCallEvent)
 - [IncomingApplicationCallEvent](IncomingApplicationCallEvent)
 
+- [AudioStats](AudioStats)
+- [TotalMediaStats](TotalMediaStats)
+- [CurrentMediaStats](CurrentMediaStats)
+
 - [Participant](Participant)
 - [State](State)
 - [Media](Media)
