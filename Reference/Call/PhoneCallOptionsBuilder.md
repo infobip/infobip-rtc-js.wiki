@@ -1,6 +1,7 @@
 - [`setFrom(from: string): PhoneCallOptionsBuilder`](#set-from)
 - [`setAudio(audio: boolean): PhoneCallOptionsBuilder`](#set-audio)
 - [`setAudioOptions(audioOptions: AudioOptions): PhoneCallOptionsBuilder`](#set-audio-options)
+- [`setCustomData(customData: CustomData): PhoneCallOptionsBuilder`](#set-custom-data)
 - [`build(): WebrtcCallOptions`](#build)
 
 \
@@ -80,6 +81,31 @@ Setter for the `audioOptions` field.
 let audioOptions = AudioOptions.builder().setAudioFilter(audioFilterObject).build()
 let phoneCallOptionsBuilder = PhoneCallOptions.builder();
 phoneCallOptionsBuilder.setAudioOptions(audioOptions);
+```
+
+\
+\
+<a name="set-custom-data"></a>
+
+## `setCustomData(customData)`
+
+### Description
+
+Setter for the `customData` field.
+
+### Arguments
+
+- `customData`: [`CustomData`](./CustomData) - Object containing custom additional information. Empty by default. 
+
+### Returns
+
+- [`PhoneCallOptionsBuilder`](./PhoneCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let phoneCallOptionsBuilder = PhoneCallOptions.builder();
+phoneCallOptionsBuilder.setCustomData({"city": "New York"});
 ```
 
 \

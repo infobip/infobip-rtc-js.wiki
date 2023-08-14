@@ -1,5 +1,6 @@
 - [`setAudio(audio: boolean): ViberCallOptionsBuilder`](#set-audio)
 - [`setAudioOptions(audioOptions: AudioOptions): ViberCallOptionsBuilder`](#set-audio-options)
+- [`setCustomData(customData: CustomData): ViberCallOptionsBuilder`](#set-custom-data)
 - [`build(): WebrtcCallOptions`](#build)
 
 \
@@ -53,6 +54,31 @@ Setter for the `audioOptions` field.
 let audioOptions = AudioOptions.builder().setAudioFilter(audioFilterObject).build()
 let viberCallOptionsBuilder = ViberCallOptions.builder();
 viberCallOptionsBuilder.setAudioOptions(audioOptions);
+```
+
+\
+\
+<a name="set-custom-data"></a>
+
+## `setCustomData(customData)`
+
+### Description
+
+Setter for the `customData` field.
+
+### Arguments
+
+- `customData`: [`CustomData`](./CustomData) - Object containing custom additional information. Empty by default.
+
+### Returns
+
+- [`ViberCallOptionsBuilder`](./ViberCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let viberCallOptionsBuilder = ViberCallOptions.builder();
+viberCallOptionsBuilder.setCustomData({"city": "New York"});
 ```
 
 \

@@ -4,6 +4,7 @@
 - [`audioOptions(): AudioOptions`](#audio-options)
 - [`videoOptions(): VideoOptions`](#video-options)
 - [`customData(): CustomData`](#custom-data)
+- [`dataChannel(): boolean`](#data-channel)
 \
 \
 <a name="builder"></a>
@@ -156,4 +157,30 @@ Getter for the `customData` field.
 ```javascript
 let applicationCallOptions = ApplicationCallOptions.builder().setCustomData({"city": "New York"}).build();
 console.log(`Call with customData options: ${JSON.stringify(applicationCallOptions.customData)}`);
+```
+
+\
+\
+<a name="data-channel"></a>
+
+## `dataChannel()`
+
+### Description
+
+Getter for the `dataChannel` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+  Value of the `dataChannel` field indicating whether the data channel should be created for the call.
+
+### Example
+
+```javascript
+let applicationCallOptions = ApplicationCallOptions.builder().setDataChannel(true).build();
+console.log(`Call with data channel: ${applicationCallOptions.dataChannel}`);
 ```

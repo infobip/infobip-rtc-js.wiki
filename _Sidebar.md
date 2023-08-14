@@ -96,3 +96,6 @@
 - [LocalWebrtcCapturer](LocalWebrtcCapturer)
 - [ServerWebrtcCapturer](ServerWebrtcCapturer)
 - [VideoType](VideoType)
+
+- [DataChannel](DataChannel)
+- [DataChannelEvent](DataChannelEvent)
