@@ -2,7 +2,6 @@
 - [`setAudioOptions(audioOptions: AudioOptions): RoomCallOptionsBuilder`](#set-audio-options)
 - [`setVideo(video: boolean): RoomCallOptionsBuilder`](#set-video)
 - [`setVideoOptions(videoOptions: VideoOptions): RoomCallOptionsBuilder`](#set-video-options)
-- [`setDataChannel(dataChannel: boolean): RoomCallOptionsBuilder`](#set-data-channel)
 - [`build(): RoomCallOptions`](#build)
 
 \
@@ -108,32 +107,6 @@ Setter for the `videoOptions` field.
 let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build()
 let roomCallOptionsBuilder = RoomCallOptions.builder();
 roomCallOptionsBuilder.setVideoOptions(videoOptions);
-```
-
-\
-\
-<a name="set-data-channel"></a>
-
-## `setDataChannel(dataChannel)`
-
-### Description
-
-Setter for the `dataChannel` field.
-
-### Arguments
-
-- `dataChannel`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-  `true` if the data channel should be created for the room call. Disabled by default.
-
-### Returns
-
-- [`RoomCallOptionsBuilder`](./RoomCallOptionsBuilder) - Instance of the builder.
-
-### Example
-
-```javascript
-let roomCallOptionsBuilder = RoomCallOptions.builder();
-roomCallOptionsBuilder.setDataChannel(true);
 ```
 
 \

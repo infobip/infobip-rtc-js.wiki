@@ -3,7 +3,7 @@
 - [`static builder(): WebrtcCallOptionsBuilder`](#builder)
 - [`video(): boolean`](#video)
 - [`videoOptions(): VideoOptions`](#video-options)
-- [`dataChannel(): boolean`](#data-channel)
+- [`customData(): CustomData`](#custom-data)
 \
 \
 <a name="builder"></a>
@@ -84,13 +84,13 @@ let webrtcCallVideoOptions = webrtcCallOptions.videoOptions;
 
 \
 \
-<a name="data-channel"></a>
+<a name="custom-data"></a>
 
-## `dataChannel()`
+## `customData()`
 
 ### Description
 
-Getter for the `dataChannel` field.
+Getter for the `customData` field.
 
 ### Arguments
 
@@ -98,12 +98,11 @@ Getter for the `dataChannel` field.
 
 ### Returns
 
-- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-  Value of the `dataChannel` field indicating whether the data channel should be created for the call.
+- [`CustomData`](./CustomData) - Value of the `customData` field that is defined as an object of key-value string pairs.
 
 ### Example
 
 ```javascript
-let webrtcCallOptions = WebrtcCallOptions.builder().setDataChannel(true).build();
-console.log(`WebRTC call with data channel: ${webrtcCallOptions.dataChannel}`);
+let webrtcCallOptions = WebrtcCallOptions.builder().setCustomData({"city": "New York"}).build();
+console.log(`WebRTC call with customData options: ${JSON.stringify(webrtcCallOptions.customData)}`);
 ```

@@ -3,7 +3,6 @@
 - [`audioOptions(): AudioOptions`](#audio-options)
 - [`video(): boolean`](#video)
 - [`videoOptions(): VideoOptions`](#video-options)
-- [`dataChannel(): boolean`](#data-channel)
 
 \
 \
@@ -134,30 +133,4 @@ Getter for the `videoOptions` field.
 let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
 let roomCallOptions = RoomCallOptions.builder().setVideo(true).setVideoOptions(videoOptions).build();
 let roomCallVideoOptions = roomCallOptions.videoOptions;
-```
-
-\
-\
-<a name="data-channel"></a>
-
-## `dataChannel()`
-
-### Description
-
-Getter for the `dataChannel` field.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-  Value of the `dataChannel` field indicating whether the data channel should be created for the room call.
-
-### Example
-
-```javascript
-let roomCallOptions = RoomCallOptions.builder().setDataChannel(true).build();
-console.log(`Room call with data channel: ${roomCallOptions.dataChannel}`);
 ```

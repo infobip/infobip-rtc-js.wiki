@@ -106,6 +106,3 @@ Reference documentation is also available:
 - [LocalWebrtcCapturer](LocalWebrtcCapturer)
 - [ServerWebrtcCapturer](ServerWebrtcCapturer)
 - [VideoType](VideoType)
-
-- [DataChannel](DataChannel)
-- [DataChannelEvent](DataChannelEvent)
