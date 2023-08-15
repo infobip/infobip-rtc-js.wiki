@@ -25,6 +25,7 @@
 - [`serverCapturer(): ServerCapturer`](#server-capturer)
 - [`cameraOrientation(): CameraOrientation`](#camera-orientation)
 - [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
+- [`lowDatMode(enabled: boolean): void`](#low-data-mode)
 - [`hangup(): void`](#hangup)
 
 \
@@ -1103,6 +1104,34 @@ let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', App
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.setCameraOrientation(CameraOrientation.BACK)
         .catch(error => console.log("Error: {}", error));
+});
+```
+
+\
+\
+<a name="low-data-mode"></a>
+
+## `lowDataMode(enabled)`
+
+### Description
+
+Sets data consumption for audio calls based on the `enabled` argument.
+If `enabled` is set to `true`, audio quality will worsen, as data consumption will be lower.
+
+### Arguments
+
+- [`enabled`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - boolean value which sets the data consumption mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```javascript
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', ApplicationCallOptions.builder().setVideo(true).build());
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    applicationCall.lowDataMode(true)
 });
 ```
 

@@ -1,5 +1,6 @@
 - [`static builder(): AudioOptionsBuilder`](#builder)
 - [`audioFilterFactory(): AudioFilterFactory`](#audio-filter-factory)
+- [`lowDataMode(): boolean`](#low-data-mode)
 
 \
 \
@@ -53,3 +54,32 @@ let audioOptions = AudioOptions.builder().setAudioFilterFactory(() => createAudi
 let createAudioFilter = audioOptions.audioFilterFactory;
 let audioFilter = createAudioFilter();
 ```
+
+\
+\
+<a name="low-data-mode"></a>
+
+## `lowDataMode()`
+
+### Description
+
+Getter for the `lowDataMode` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of the `lowDataMode` field representing whether low data consumption mode for audio has been set. If low data mode is enabled, audio quality will be poorer, as less data will be consumed.
+
+### Example
+
+```javascript
+let audioOptions = AudioOptions.builder().
+        .setLowDataMode(true)
+        .build();
+
+let isLowDataMode = audioOptions.lowDataMode;
+```
+

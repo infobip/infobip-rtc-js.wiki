@@ -26,6 +26,7 @@
 - [`serverCapturer(): ServerCapturer`](#server-capturer)
 - [`cameraOrientation(): CameraOrientation`](#camera-orientation)
 - [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
+- [`lowDataMode(enabled: boolean): void`](#low-data-mode)
 - [`leave(): void`](#leave)
 - [`on(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on)
 
@@ -879,6 +880,35 @@ let call = infobipRTC.joinRoom('test_room', RoomCallOptions.builder.setVideo(tru
 roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
     roomCall.setCameraOrientation(CameraOrientation.BACK)
         .catch(error => console.log("Error: {}", error));
+});
+```
+
+\
+\
+<a name="low-data-mode"></a>
+
+## `lowDataMode(enabled)`
+
+### Description
+
+Sets data consumption for audio calls based on the `enabled` argument.
+
+### Arguments
+
+- [`enabled`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - boolean value which sets the data consumption mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
+  If `enabled` is set to `true`, audio quality will worsen, as data consumption will be lower.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
+roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
+  roomCall.lowDatMode(true);
 });
 ```
 
