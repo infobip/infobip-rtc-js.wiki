@@ -93,7 +93,7 @@ Reference documentation is also available:
 
 - [Audio](Audio)
 - [CallStatus](CallStatus)
-- [HangupStatus](HangupStatus)
+- [ErrorCode](ErrorCode)
 
 - [NetworkQuality](NetworkQuality)
 

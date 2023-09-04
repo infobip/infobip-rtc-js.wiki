@@ -83,7 +83,7 @@
 
 - [Audio](Audio)
 - [CallStatus](CallStatus)
-- [HangupStatus](HangupStatus)
+- [ErrorCode](ErrorCode)
 
 - [NetworkQuality](NetworkQuality)
 
