@@ -12,7 +12,7 @@
 
 ID of this error code.
 
-For a list of possible values, take a look at our [Voice and WebRTC error codes.](https://www.infobip.com/docs/essentials/response-status-and-error-codes#voice-and-webrtc-error-codes)
+For a list of possible values, take a look at our [Voice and WebRTC error codes](https://www.infobip.com/docs/essentials/response-status-and-error-codes#voice-and-webrtc-error-codes).
 
 \
 \

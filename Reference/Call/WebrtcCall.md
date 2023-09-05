@@ -605,20 +605,19 @@ Configures the event handler for call events.
       event = {stream: MediaStream}
       ```
 
-  - [`HANGUP`](./CallsApiEvent#hangup) - Error code data is received in the event object containing three
-      [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values that
-      describe why the call hung up.
+  - [`HANGUP`](./CallsApiEvent#hangup) - A received [`ErrorCode`](./ErrorCode) object provides details about the reason
+    for the call hang-up, along with a [`TotalMediaStats`](./TotalMediaStats) object that offers a comprehensive summary
+    of the call's audio statistics.
 
       ```javascript
-      event = {id: string, name: string, description: string}
+      event = {errorCode: ErrorCode, totalMediaStats: TotalMediaStats}
       ```
 
-  - [`ERROR`](./CallsApiEvent#error) - Error code data is received in the event object containing three
-      [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values that
-      describe what caused the error.
+  - [`ERROR`](./CallsApiEvent#error) - A received [`ErrorCode`](./ErrorCode) object provides details about the reason
+    for the error occurrence.
 
       ```javascript
-      event = {id: string, name: string, description: string}
+      event = {errorCode: ErrorCode}
       ```
   
   - [`CAMERA_VIDEO_ADDED`](./CallsApiEvent#camera-video-added) -
@@ -723,10 +722,10 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, (event) => {
     $('#callAudio').srcObject = event.stream;
 });
 webrtcCall.on(CallsApiEvent.HANGUP, (event) => {
-    console.log(`Call finished. Status: ${event.name}`);
+    console.log(`Call finished. Status: ${event.errorCode.name}`);
 });
 webrtcCall.on(CallsApiEvent.ERROR, (event) => {
-    console.log(`An error has occurred. Error: ${event.name}`);
+    console.log(`An error has occurred. Error: ${event.errorCode.name}`);
 });
 webrtcCall.on(CallsApiEvent.CAMERA_VIDEO_ADDED, (event) => {
     $('#cameraVideo').srcObject = event.stream;

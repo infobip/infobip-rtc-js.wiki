@@ -101,7 +101,7 @@ event = {}
 
 ```javascript 
 //Payload of CallsApiEvent.ROOM_LEFT event in SDK 2.0
-event = {id: string, name: string, description: string, totalMediaStats: TotalMediaStats}
+event = {errorCode: ErrorCode, totalMediaStats: TotalMediaStats}
 ```
 
 ### [`ERROR`](./CallsApiEvent#error) event
@@ -119,7 +119,7 @@ event = {}
 
 ```javascript 
 //Payload of CallsApiEvent.ERROR event in SDK 2.0
-event = {id: string, name: string, description: string}
+event = {errorCode: ErrorCode}
 ```
 
 ### Local video events

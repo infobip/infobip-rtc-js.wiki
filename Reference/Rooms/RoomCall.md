@@ -969,21 +969,19 @@ Configures the event handler for room call events.
       event = {id: string, name: string, participants: Participant[], stream: MediaStream}
       ```
 
-  - [`ROOM_LEFT`](./CallsApiEvent#room-left) - Error code data is received in the event object
-    containing
-    three [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values
-    that describe why the participant left the roomCall.
+  - [`ROOM_LEFT`](./CallsApiEvent#room-left) - A received [`ErrorCode`](./ErrorCode) object provides details about the 
+    reason for the participant leaving the call, along with a [`TotalMediaStats`](./TotalMediaStats) object that offers 
+    a comprehensive summary of the call's audio statistics.
 
       ```javascript
-      event = {id: string, name: string, description: string}
+      event = {errorCode: ErrorCode, totalMediaStats: TotalMediaStats}
       ```
 
-  - [`ERROR`](./CallsApiEvent#error) - Error code data is received in the event object containing three
-    [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values that
-    describe what caused the error.
+  - [`ERROR`](./CallsApiEvent#error) - A received [`ErrorCode`](./ErrorCode) object provides details about the reason
+    for the error occurrence.
 
       ```javascript
-      event = {id: string, name: string, description: string}
+      event = {errorCode: ErrorCode}
       ```
 
   - [`CAMERA_VIDEO_ADDED`](./CallsApiEvent#camera-video-added) -

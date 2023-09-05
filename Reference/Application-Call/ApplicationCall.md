@@ -95,20 +95,19 @@ Configures the event handler for application call events.
       event = {stream: MediaStream}
       ```
 
-  - [`HANGUP`](./CallsApiEvent#hangup) - Error code data is received in the event object containing three
-      [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values that
-      describe why the call hung up.
+  - [`HANGUP`](./CallsApiEvent#hangup) - A received [`ErrorCode`](./ErrorCode) object provides details about the reason 
+    for the call hang-up, along with a [`TotalMediaStats`](./TotalMediaStats) object that offers a comprehensive summary 
+    of the call's audio statistics.
 
       ```javascript
-      event = {id: string, name: string, description: string}
+      event = {errorCode: ErrorCode, totalMediaStats: TotalMediaStats}
       ```
 
-  - [`ERROR`](./CallsApiEvent#error) - Error code data is received in the event object containing three
-      [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values that
-      describe what caused the error.
+  - [`ERROR`](./CallsApiEvent#error) - A received [`ErrorCode`](./ErrorCode) object provides details about the reason
+    for the error occurrence.
 
       ```javascript
-      event = {id: string, name: string, description: string}
+      event = {errorCode: ErrorCode}
       ```
 
   - [`CAMERA_VIDEO_ADDED`](./CallsApiEvent#camera-video-added) -
@@ -157,13 +156,11 @@ Configures the event handler for application call events.
       event = {id: string, name: string, participants: Participant[]}
       ```
 
-  - [`CONFERENCE_LEFT`](./CallsApiEvent#conference-left) - Error code data is received in the event object
-      containing
-      three [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values
-      that describe why the participant left the conference.
+  - [`CONFERENCE_LEFT`](./CallsApiEvent#conference-left) - A received [`ErrorCode`](./ErrorCode) object provides details 
+    about the reason for the participant leaving the conference.
 
       ```javascript
-      event = {id: string, name: string, description: string}
+      event = {errorCode: ErrorCode}
       ```
 
   - [`PARTICIPANT_JOINING`](./CallsApiEvent#participant-joining) - A [`Participant`](./Participant)
@@ -267,13 +264,11 @@ Configures the event handler for application call events.
       event = {id: string, remote: Participant}
       ```
 
-  - [`DIALOG_LEFT`](./CallsApiEvent#dialog-left) - Error code data is received in the event object
-    containing
-    three [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) values
-    that describe why the participant left the dialog.
+  - [`DIALOG_LEFT`](./CallsApiEvent#dialog-left) - A received [`ErrorCode`](./ErrorCode) object provides details about 
+    the reason for the participant leaving the dialog.
 
       ```javascript
-      event = {id: string, name: string, description: string}
+      event = {errorCode: ErrorCode}
       ```
     
 ### Returns
@@ -320,11 +315,11 @@ applicationCall.on(CallsApiEvent.PARTICIPANT_UNMUTED, (event) => _ => {
 });
 
 applicationCall.on(CallsApiEvent.HANGUP, (event) => {
-    console.log(`Call finished. Status: ${event.name}`);
+    console.log(`Call finished. Status: ${event.errorCode.name}`);
 });
 
 applicationCall.on(CallsApiEvent.ERROR, (event) => {
-    console.log(`An error has occurred. Error: ${event.name}`);
+    console.log(`An error has occurred. Error: ${event.errorCode.name}`);
 });
 ```
 

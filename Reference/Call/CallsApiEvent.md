@@ -35,6 +35,7 @@
 - [`REMOTE_NETWORK_QUALITY_CHANGED`](#remote-network-quality-changed)
 - [`DIALOG_JOINED`](#dialog-joined)
 - [`DIALOG_LEFT`](#dialog-left)
+
 \
 \
 <a name="ringing"></a>
@@ -97,7 +98,7 @@ This covers both normal hang up and when a call has been hung up because of an e
 ### Payload
 
 ```javascript
-event = {id: string, name: string, description: string, totalMediaStats: TotalMediaStats}
+event = {errorCode: ErrorCode, totalMediaStats: TotalMediaStats}
 ```
 
 \
@@ -113,7 +114,7 @@ Event triggered when a call has encountered an error which does not hang up the 
 ### Payload
 
 ```javascript
-event = {id: string, name: string, description: string}
+event = {errorCode: ErrorCode}
 ```
 
 \
@@ -225,7 +226,7 @@ Event triggered when the participant has left a room.
 ### Payload
 
 ```javascript
-event = {id: string, name: string, description: string, totalMediaStats: TotalMediaStats}
+event = {errorCode: ErrorCode, totalMediaStats: TotalMediaStats}
 ```
 
 \
@@ -257,7 +258,7 @@ Event triggered when the call has left a conference.
 ### Payload
 
 ```javascript
-event = {id: string, name: string, description: string}
+event = {errorCode: ErrorCode}
 ```
 
 \
@@ -625,5 +626,5 @@ Event triggered when the call leaves the dialog.
 ### Payload
 
 ```javascript
-event = {id: string, name: string, description: string}
+event = {errorCode: ErrorCode}
 ```

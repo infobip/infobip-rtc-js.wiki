@@ -131,7 +131,7 @@ The payload of the [`HANGUP`](./CallsApiEvent#hangup) event has been expanded wi
 
 ```javascript 
 //Payload of CallsApiEvent.HANGUP event in SDK 2.0
-event = {id: string, name: string, description: string, totalMediaStats: TotalMediaStats}
+event = {errorCode: ErrorCode, totalMediaStats: TotalMediaStats}
 ```
 
 ### [`ERROR`](./CallsApiEvent#error) event
@@ -168,10 +168,10 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, (event) => {
      $('#callAudio').srcObject = event.stream;
 });
 webrtcCall.on(CallsApiEvent.HANGUP, (event) => {
-    console.log(`Call finished. Status: ${event.name}`);
+    console.log(`Call finished. Status: ${event.errorCode.name}`);
 });
 webrtcCall.on(CallsApiEvent.ERROR, (event) => {
-    console.log(`An error has occurred. Error: ${event.name}`);
+    console.log(`An error has occurred. Error: ${event.errorCode.name}`);
 });
 webrtcCall.on(CallsApiEvent.CAMERA_VIDEO_ADDED, (event) => {
     $('#cameraVideo').srcObject = event.stream;
