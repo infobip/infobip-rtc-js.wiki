@@ -7,10 +7,10 @@ and actual phone device.
 We have prepared few tutorials for you to get started:
 
 - [Prerequisites](Prerequisites)
-  - [First-time setup](Setup)
-  - [Getting the SDK](Getting-SDK)
-  - [Authentication](Authentication)
-  - [Creating the client](Creating-InfobipRTC-Client)
+    - [First-time setup](Setup)
+    - [Getting the SDK](Getting-SDK)
+    - [Authentication](Authentication)
+    - [Creating the client](Creating-InfobipRTC-Client)
 - [Video Distribution](Video-distribution)
 - [Local video/audio filters](Local-video-and-audio-filters)
 - [Integration with Calls API](Integration-with-Calls-API)
@@ -67,6 +67,17 @@ Reference documentation is also available:
 - [VideoFilter](VideoFilter)
 - [VideoFilterFactory](VideoFilterFactory)
 - [VideoMode](VideoMode)
+
+- [RecordingOptions](RecordingOptions)
+- [RoomCallRecordingOptions](RoomCallRecordingOptions)
+- [WebrtcCallRecordingOptions](WebrtcCallRecordingOptions)
+- [PhoneCallRecordingOptions](PhoneCallRecordingOptions)
+- [ViberCallRecordingOptions](ViberCallRecordingOptions)
+- [RecordingType](RecordingType)
+- [RoomCallRecordingType](RoomCallRecordingType)
+- [WebrtcCallRecordingType](WebrtcCallRecordingType)
+- [PhoneCallRecordingType](PhoneCallRecordingType)
+- [ViberCallRecordingType](ViberCallRecordingType)
 
 - [DeclineOptions](DeclineOptions)
 - [DeclineOptionsBuilder](DeclineOptionsBuilder)

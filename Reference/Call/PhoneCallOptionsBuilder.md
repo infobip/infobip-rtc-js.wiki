@@ -1,6 +1,7 @@
 - [`setFrom(from: string): PhoneCallOptionsBuilder`](#set-from)
 - [`setAudio(audio: boolean): PhoneCallOptionsBuilder`](#set-audio)
 - [`setAudioOptions(audioOptions: AudioOptions): PhoneCallOptionsBuilder`](#set-audio-options)
+- [`setRecordingOptions(recordingOptions: PhoneCallRecordingOptions): PhoneCallOptionsBuilder`](#set-recording-options)
 - [`build(): WebrtcCallOptions`](#build)
 
 \
@@ -80,6 +81,33 @@ Setter for the `audioOptions` field.
 let audioOptions = AudioOptions.builder().setAudioFilter(audioFilterObject).build()
 let phoneCallOptionsBuilder = PhoneCallOptions.builder();
 phoneCallOptionsBuilder.setAudioOptions(audioOptions);
+```
+
+\
+\
+<a name="set-recording-options"></a>
+
+## `setRecordingOptions(recordingOptions)`
+
+### Description
+
+Setter for the `recordingOptions` field.
+
+### Arguments
+
+- `recordingOptions`: [`PhoneCallRecordingOptions`](./PhoneCallRecordingOptions) - Recording configuration to be used
+  for the call.
+
+### Returns
+
+- [`PhoneCallOptionsBuilder`](./PhoneCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let recordingOptions = new PhoneCallRecordingOptions("AUDIO_AND_VIDEO");
+let phoneCallOptionsBuilder = PhoneCallOptions.builder();
+phoneCallOptionsBuilder.setRecordingOptions(recordingOptions);
 ```
 
 \

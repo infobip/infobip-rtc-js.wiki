@@ -3,6 +3,7 @@
 - [`audioOptions(): AudioOptions`](#audio-options)
 - [`video(): boolean`](#video)
 - [`videoOptions(): VideoOptions`](#video-options)
+- [`recordingOptions(): RoomCallRecordingOptions`](#recording-options)
 
 \
 \
@@ -45,8 +46,8 @@ Getter for the `audio` field.
 
 ### Returns
 
-- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-  Value of the `audio` field indicating whether the call should include local audio.
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of
+  the `audio` field indicating whether the call should include local audio.
 
 ### Example
 
@@ -71,7 +72,7 @@ Getter for the `audioOptions` field.
 
 ### Returns
 
-- [`AudioOptions`](./AudioOptions) - Value of the `AudioOptions` field indicating what configuration should be used for
+- [`AudioOptions`](./AudioOptions) - Value of the `audioOptions` field indicating what configuration should be used for
   the audio.
 
 ### Example
@@ -98,8 +99,8 @@ Getter for the `video` field.
 
 ### Returns
 
-- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-  Value of the `video` field indicating whether the call should include local video.
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of
+  the `video` field indicating whether the call should include local video.
 
 ### Example
 
@@ -124,7 +125,7 @@ Getter for the `videoOptions` field.
 
 ### Returns
 
-- [`VideoOptions`](./VideoOptions) - Value of the `VideoOptions` field indicating what configuration should be used for
+- [`VideoOptions`](./VideoOptions) - Value of the `videoOptions` field indicating what configuration should be used for
   the local video.
 
 ### Example
@@ -133,4 +134,31 @@ Getter for the `videoOptions` field.
 let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
 let roomCallOptions = RoomCallOptions.builder().setVideo(true).setVideoOptions(videoOptions).build();
 let roomCallVideoOptions = roomCallOptions.videoOptions;
+```
+
+\
+\
+<a name="recording-options"></a>
+
+## `recordingOptions()`
+
+### Description
+
+Getter for the `recordingOptions` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`RoomCallRecordingOptions`](./RoomCallRecordingOptions) - Value of the `recordingOptions` field representing the
+  recording configuration to be used for this room call.
+
+### Example
+
+```javascript
+let recordingOptions = new RoomCallRecordingOptions("AUDIO_AND_VIDEO");
+let roomCallOptions = RoomCallOptions.builder().setRecordingOptions(recordingOptions).build();
+let roomCallRecordingOptions = roomCallOptions.recordingOptions;
 ```

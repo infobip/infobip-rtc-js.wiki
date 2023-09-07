@@ -1,6 +1,7 @@
 - [`constructor(incomingCall: IncomingApplicationCall, customData: CustomData`](#constructor)
 - [`incomingCall(): IncomingApplicationCall`](#incoming-call)
 - [`customData(): CustomData`](#custom-data)
+
 \
 \
 <a name="constructor"></a>
@@ -14,17 +15,12 @@ Creates a new instance of `IncomingApplicationCallEvent`.
 ### Arguments
 
 - `incomingCall`: [`IncomingApplicationCall`](./IncomingApplicationCall) - The incoming call object for this event.
-- `customData`: [`CustomData`](./CustomData) - Custom data type that is defined as an object of key-value string pairs
-The custom data sent with this incoming call.
-
-### Returns
-
-- `N/A`
+- `customData`: [`CustomData`](./CustomData) - Custom data type that is defined as an object of key-value string pairs.
 
 ### Example
 
 ```javascript
-let incomingApplicationCallEvent = new IncomingApplicationCallEvent(incomingCall, {"city":"New York"});
+let incomingApplicationCallEvent = new IncomingApplicationCallEvent(incomingCall, {"city": "New York"});
 ```
 
 \
@@ -70,7 +66,8 @@ Getter for the `customData` field.
 
 ### Returns
 
-- [`CustomData`](./CustomData) - Value of the `customData` field, defined as an object of key-value string pairs, containing custom additional information.
+- [`CustomData`](./CustomData) - Value of the `customData` field, defined as an object of key-value string pairs,
+  containing custom additional information.
 
 ### Example
 

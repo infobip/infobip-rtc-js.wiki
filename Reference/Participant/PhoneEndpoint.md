@@ -1,6 +1,7 @@
 # `extends` [`Endpoint`](./Endpoint)
 
 - [`constructor()`](#constructor)
+
 \
 \
 <a name="constructor"></a>
@@ -14,10 +15,6 @@ Creates a new instance of `PhoneEndpoint`.
 ### Arguments
 
 - `none`
-
-### Returns
-
-- `N/A`
 
 ### Example
 

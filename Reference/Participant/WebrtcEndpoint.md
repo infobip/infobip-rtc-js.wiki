@@ -4,6 +4,7 @@
 
 - [`identifier: String`](#identifier)
 - [`displayIdentifier: String`](#display-identifier)
+
 \
 \
 <a name="constructor"></a>
@@ -17,10 +18,6 @@ Creates a new instance of `WebrtcEndpoint`.
 ### Arguments
 
 - `none`
-
-### Returns
-
-- `N/A`
 
 ### Example
 

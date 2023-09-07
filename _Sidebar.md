@@ -1,10 +1,10 @@
 ## Tutorials
 
 - [Prerequisites](Prerequisites)
-  - [First-time setup](Setup)
-  - [Getting SDK](Getting-SDK)
-  - [Authentication](Authentication)
-  - [Creating the client](Creating-InfobipRTC-Client)
+    - [First-time setup](Setup)
+    - [Getting SDK](Getting-SDK)
+    - [Authentication](Authentication)
+    - [Creating the client](Creating-InfobipRTC-Client)
 - [Video distribution](Video-distribution)
 - [Local video/audio filters](Local-video-and-audio-filters)
 - [Integration with Calls API](Integration-with-Calls-API)
@@ -57,6 +57,17 @@
 - [VideoFilter](VideoFilter)
 - [VideoFilterFactory](VideoFilterFactory)
 - [VideoMode](VideoMode)
+
+- [RecordingOptions](RecordingOptions)
+- [RoomCallRecordingOptions](RoomCallRecordingOptions)
+- [WebrtcCallRecordingOptions](WebrtcCallRecordingOptions)
+- [PhoneCallRecordingOptions](PhoneCallRecordingOptions)
+- [ViberCallRecordingOptions](ViberCallRecordingOptions)
+- [RecordingType](RecordingType)
+- [RoomCallRecordingType](RoomCallRecordingType)
+- [WebrtcCallRecordingType](WebrtcCallRecordingType)
+- [PhoneCallRecordingType](PhoneCallRecordingType)
+- [ViberCallRecordingType](ViberCallRecordingType)
 
 - [DeclineOptions](DeclineOptions)
 - [DeclineOptionsBuilder](DeclineOptionsBuilder)

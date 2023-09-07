@@ -3,6 +3,7 @@
 - [`setVideo(video: boolean): WebrtcCallOptionsBuilder`](#set-video)
 - [`setVideoOptions(videoOptions: VideoOptions): WebrtcCallOptionsBuilder`](#set-video-options)
 - [`setCustomData(customData: CustomData): WebrtcCallOptionsBuilder`](#set-custom-data)
+- [`setRecordingOptions(recordingOptions: WebrtcCallRecordingOptions): WebrtcCallOptionsBuilder`](#set-recording-options)
 - [`build(): WebrtcCallOptions`](#build)
 
 \
@@ -17,9 +18,9 @@ Setter for the `audio` field.
 
 ### Arguments
 
-- `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-`true` if the local audio should be enabled. Enabled by default.
-Note, access to the microphone will still be requested even if audio is `false`.
+- `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true`
+  if the local audio should be enabled. Enabled by default. Note, access to the microphone will still be requested even
+  if audio is `false`.
 
 ### Returns
 
@@ -70,8 +71,8 @@ Setter for the `video` field.
 
 ### Arguments
 
-- `video`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-`true` if the video should be enabled. Disabled by default.
+- `video`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true`
+  if the video should be enabled. Disabled by default.
 
 ### Returns
 
@@ -122,8 +123,8 @@ Setter for the `customData` field.
 
 ### Arguments
 
-- `customData`: [`CustomData`](./CustomData) - Object containing custom additional information. Empty by default. This object will be forwarded to the other peer
-in the incoming call event.
+- `customData`: [`CustomData`](./CustomData) - Object containing custom additional information. Empty by default. This
+  object will be forwarded to the other peer in the incoming call event.
 
 ### Returns
 
@@ -134,6 +135,33 @@ in the incoming call event.
 ```javascript
 let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
 webrtcCallOptionsBuilder.setCustomData({"city": "New York"});
+```
+
+\
+\
+<a name="set-recording-options"></a>
+
+## `setRecordingOptions(recordingOptions)`
+
+### Description
+
+Setter for the `recordingOptions` field.
+
+### Arguments
+
+- `recordingOptions`: [`WebrtcCallRecordingOptions`](./WebrtcCallRecordingOptions) - Recording configuration to be used
+  for the call.
+
+### Returns
+
+- [`WebrtcCallOptionsBuilder`](./WebrtcCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let recordingOptions = new WebrtcCallRecordingOptions("AUDIO_AND_VIDEO");
+let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
+webrtcCallOptionsBuilder.setRecordingOptions(recordingOptions);
 ```
 
 \

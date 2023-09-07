@@ -1,6 +1,7 @@
 - [`constructor(incomingCall: IncomingWebrtcCall, customData: CustomData`](#constructor)
 - [`incomingCall(): IncomingWebrtcCall`](#incoming-call)
 - [`customData(): CustomData`](#custom-data)
+
 \
 \
 <a name="constructor"></a>
@@ -16,14 +17,10 @@ Creates a new instance of `IncomingWebrtcCallEvent`.
 - `incomingCall`: [`IncomingWebrtcCall`](./IncomingWebrtcCall) - The incoming call object for this event.
 - `customData`: [`CustomData`](./CustomData) - Custom data type that is defined as an object of key-value string pairs.
 
-### Returns
-
-- `N/A`
-
 ### Example
 
 ```javascript
-let incomingWebrtcCallEvent = new IncomingWebrtcCallEvent(incomingCall, {"city":"New York"});
+let incomingWebrtcCallEvent = new IncomingWebrtcCallEvent(incomingCall, {"city": "New York"});
 ```
 
 \
@@ -69,7 +66,8 @@ Getter for the `customData` field.
 
 ### Returns
 
-- [`CustomData`](./CustomData) - Value of the `customData` field, defined as an object of key-value string pairs, containing custom additional information.
+- [`CustomData`](./CustomData) - Value of the `customData` field, defined as an object of key-value string pairs,
+  containing custom additional information.
 
 ### Example
 

@@ -1,5 +1,6 @@
 - [`setAudio(audio: boolean): ViberCallOptionsBuilder`](#set-audio)
 - [`setAudioOptions(audioOptions: AudioOptions): ViberCallOptionsBuilder`](#set-audio-options)
+- [`setRecordingOptions(recordingOptions: ViberCallRecordingOptions): ViberCallOptionsBuilder`](#set-recording-options)
 - [`build(): WebrtcCallOptions`](#build)
 
 \
@@ -53,6 +54,33 @@ Setter for the `audioOptions` field.
 let audioOptions = AudioOptions.builder().setAudioFilter(audioFilterObject).build()
 let viberCallOptionsBuilder = ViberCallOptions.builder();
 viberCallOptionsBuilder.setAudioOptions(audioOptions);
+```
+
+\
+\
+<a name="set-recording-options"></a>
+
+## `setRecordingOptions(recordingOptions)`
+
+### Description
+
+Setter for the `recordingOptions` field.
+
+### Arguments
+
+- `recordingOptions`: [`ViberCallRecordingOptions`](./ViberCallRecordingOptions) - Recording configuration to be used
+  for the call.
+
+### Returns
+
+- [`ViberCallOptionsBuilder`](./ViberCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let recordingOptions = new ViberCallRecordingOptions("AUDIO_AND_VIDEO");
+let viberCallOptionsBuilder = ViberCallOptions.builder();
+viberCallOptionsBuilder.setRecordingOptions(recordingOptions);
 ```
 
 \

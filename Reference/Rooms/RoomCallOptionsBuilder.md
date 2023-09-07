@@ -2,6 +2,7 @@
 - [`setAudioOptions(audioOptions: AudioOptions): RoomCallOptionsBuilder`](#set-audio-options)
 - [`setVideo(video: boolean): RoomCallOptionsBuilder`](#set-video)
 - [`setVideoOptions(videoOptions: VideoOptions): RoomCallOptionsBuilder`](#set-video-options)
+- [`setRecordingOptions(recordingOptions: RoomCallRecordingOptions): RoomCallOptionsBuilder`](#set-recording-options)
 - [`build(): RoomCallOptions`](#build)
 
 \
@@ -107,6 +108,33 @@ Setter for the `videoOptions` field.
 let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build()
 let roomCallOptionsBuilder = RoomCallOptions.builder();
 roomCallOptionsBuilder.setVideoOptions(videoOptions);
+```
+
+\
+\
+<a name="set-recording-options"></a>
+
+## `setRecordingOptions(recordingOptions)`
+
+### Description
+
+Setter for the `recordingOptions` field.
+
+### Arguments
+
+- `recordingOptions`: [`RoomCallRecordingOptions`](./RoomCallRecordingOptions) - Recording configuration to be used for
+  the call.
+
+### Returns
+
+- [`RoomCallOptionsBuilder`](./RoomCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let recordingOptions = new RoomCallRecordingOptions("AUDIO_AND_VIDEO");
+let roomCallOptionsBuilder = RoomCallOptions.builder();
+roomCallOptionsBuilder.setRecordingOptions(recordingOptions);
 ```
 
 \
