@@ -4,6 +4,7 @@
 - [`video(): boolean`](#video)
 - [`videoOptions(): VideoOptions`](#video-options)
 - [`recordingOptions(): RoomCallRecordingOptions`](#recording-options)
+- [`customData(): CustomData`](#custom-data)
 
 \
 \
@@ -27,7 +28,6 @@ Creates a builder instance used to build a new instance of `RoomCallOptions`.
 
 ```javascript
 let roomCallOptionsBuilder = RoomCallOptions.builder();
-let roomCallOptions = roomCallOptionsBuilder.build();
 ```
 
 \
@@ -53,7 +53,7 @@ Getter for the `audio` field.
 
 ```javascript
 let roomCallOptions = RoomCallOptions.builder().setAudio(false).build();
-console.log(`Room call with audio: ${roomCallOptions.audio}`);
+let audio = roomCallOptions.audio;
 ```
 
 \
@@ -78,9 +78,10 @@ Getter for the `audioOptions` field.
 ### Example
 
 ```javascript
-let audioOptions = AudiooOptions.builder().build();
-let roomCallOptions = RoomCallOptions.builder().setAudioOptions(audioOptions).build();
-let roomCallAudioOptions = roomCallOptions.audioOptions;
+let roomCallOptions = RoomCallOptions.builder()
+    .setAudioOptions(AudioOptions.builder().lowDataMode(true).build())
+    .build();
+let audioOptions = roomCallOptions.audioOptions;
 ```
 
 \
@@ -106,7 +107,7 @@ Getter for the `video` field.
 
 ```javascript
 let roomCallOptions = RoomCallOptions.builder().setVideo(true).build();
-console.log(`Room call with video: ${roomCallOptions.video}`);
+let video = roomCallOptions.video;
 ```
 
 \
@@ -131,9 +132,11 @@ Getter for the `videoOptions` field.
 ### Example
 
 ```javascript
-let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
-let roomCallOptions = RoomCallOptions.builder().setVideo(true).setVideoOptions(videoOptions).build();
-let roomCallVideoOptions = roomCallOptions.videoOptions;
+let roomCallOptions = RoomCallOptions.builder()
+    .setVideo(true)
+    .setVideoOptions(VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build())
+    .build();
+let videoOptions = roomCallOptions.videoOptions;
 ```
 
 \
@@ -161,4 +164,30 @@ Getter for the `recordingOptions` field.
 let recordingOptions = new RoomCallRecordingOptions("AUDIO_AND_VIDEO");
 let roomCallOptions = RoomCallOptions.builder().setRecordingOptions(recordingOptions).build();
 let roomCallRecordingOptions = roomCallOptions.recordingOptions;
+```
+
+\
+\
+<a name="custom-data"></a>
+
+## `customData()`
+
+### Description
+
+Getter for the `customData` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`CustomData`](./CustomData) - Value of the `customData` field that is defined as an object of key-value `string`
+  pairs.
+
+### Example
+
+```javascript
+let roomCallOptions = RoomCallOptions.builder().setCustomData({"city": "New York"}).build();
+let customData = roomCallOptions.customData;
 ```

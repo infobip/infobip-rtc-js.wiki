@@ -54,7 +54,7 @@ Getter for the `customData` field.
 
 ### Returns
 
-- [`CustomData`](./CustomData) - Value of the `customData` field that is defined as an object of key-value string pairs.
+- [`CustomData`](./CustomData) - Value of the `customData` field that is defined as an object of key-value `string` pairs.
 
 ### Example
 

@@ -14,8 +14,8 @@ Creates a new instance of `WebrtcCallRecordingOptions`.
 
 ### Arguments
 
-- `type`: [`WebrtcCallRecordingType`](./WebrtcCallRecordingType) - Optional string type literal representing recording
-  type preference. Default value is `"UNDEFINED"`.
+- `type`: [`WebrtcCallRecordingType`](./WebrtcCallRecordingType) - Optional `string` type literal representing recording
+  type preference. Default value is [`"UNDEFINED"`](./RecordingType#undefined).
 
 ### Example
 

@@ -2,8 +2,8 @@
 - [`setAudioOptions(audioOptions: AudioOptions): WebrtcCallOptionsBuilder`](#set-audio-options)
 - [`setVideo(video: boolean): WebrtcCallOptionsBuilder`](#set-video)
 - [`setVideoOptions(videoOptions: VideoOptions): WebrtcCallOptionsBuilder`](#set-video-options)
-- [`setCustomData(customData: CustomData): WebrtcCallOptionsBuilder`](#set-custom-data)
 - [`setRecordingOptions(recordingOptions: WebrtcCallRecordingOptions): WebrtcCallOptionsBuilder`](#set-recording-options)
+- [`setCustomData(customData: CustomData): WebrtcCallOptionsBuilder`](#set-custom-data)
 - [`build(): WebrtcCallOptions`](#build)
 
 \
@@ -54,7 +54,7 @@ Setter for the `audioOptions` field.
 ### Example
 
 ```javascript
-let audioOptions = AudioOptions.builder().setAudioFilter(audioFilterObject).build()
+let audioOptions = AudioOptions.builder().lowDataMode(true).build();
 let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
 webrtcCallOptionsBuilder.setAudioOptions(audioOptions);
 ```
@@ -113,32 +113,6 @@ webrtcCallOptionsBuilder.setVideoOptions(videoOptions);
 
 \
 \
-<a name="set-custom-data"></a>
-
-## `setCustomData(customData)`
-
-### Description
-
-Setter for the `customData` field.
-
-### Arguments
-
-- `customData`: [`CustomData`](./CustomData) - Object containing custom additional information. Empty by default. This
-  object will be forwarded to the other peer in the incoming call event.
-
-### Returns
-
-- [`WebrtcCallOptionsBuilder`](./WebrtcCallOptionsBuilder) - Instance of the builder.
-
-### Example
-
-```javascript
-let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
-webrtcCallOptionsBuilder.setCustomData({"city": "New York"});
-```
-
-\
-\
 <a name="set-recording-options"></a>
 
 ## `setRecordingOptions(recordingOptions)`
@@ -162,6 +136,32 @@ Setter for the `recordingOptions` field.
 let recordingOptions = new WebrtcCallRecordingOptions("AUDIO_AND_VIDEO");
 let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
 webrtcCallOptionsBuilder.setRecordingOptions(recordingOptions);
+```
+
+\
+\
+<a name="set-custom-data"></a>
+
+## `setCustomData(customData)`
+
+### Description
+
+Setter for the `customData` field.
+
+### Arguments
+
+- `customData`: [`CustomData`](./CustomData) - Object containing custom additional information. Empty by default. This
+  object will be forwarded to the other peer in the incoming call event.
+
+### Returns
+
+- [`WebrtcCallOptionsBuilder`](./WebrtcCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
+webrtcCallOptionsBuilder.setCustomData({"city": "New York"});
 ```
 
 \

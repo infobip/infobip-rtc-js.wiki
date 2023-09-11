@@ -13,8 +13,8 @@ Creates a new instance of `RecordingOptions`.
 
 ### Arguments
 
-- `recordingType`: [`RecordingType`](./RecordingType) - Optional string type literal representing recording type
-  preference. Default value is `"UNDEFINED"`.
+- `recordingType`: [`RecordingType`](./RecordingType) - Optional `string` type literal representing recording type
+  preference. Default value is [`"UNDEFINED"`](./RecordingType#undefined).
 
 ### Example
 

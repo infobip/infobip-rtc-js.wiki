@@ -13,8 +13,8 @@ Setter for the `audioFilterFactory` field.
 
 ### Arguments
 
-- `audioFilterFactory`: [`AudioFilterFactory`](./AudioFilterFactory) - Creator function which,
-  when called, returns a new object instance implementing the [`AudioFilter`](./AudioFilter) interface.
+- `audioFilterFactory`: [`AudioFilterFactory`](./AudioFilterFactory) - Creator function which, when called, returns a
+  new object instance implementing the [`AudioFilter`](./AudioFilter) interface.
 
 ### Returns
 

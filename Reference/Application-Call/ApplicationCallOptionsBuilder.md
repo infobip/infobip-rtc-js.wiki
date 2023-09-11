@@ -1,5 +1,5 @@
 - [`setAudio(_audio: boolean): ApplicationCallOptionsBuilder`](#set-audio)
-- [`setAudioOptions(_audioOptions: AudiooOptions): ApplicationCallOptionsBuilder`](#set-video-options)
+- [`setAudioOptions(_audioOptions: AudioOptions): ApplicationCallOptionsBuilder`](#set-video-options)
 - [`setVideo(_video: boolean): ApplicationCallOptionsBuilder`](#set-video)
 - [`setVideoOptions(_videoOptions: VideoOptions): ApplicationCallOptionsBuilder`](#set-video-options)
 - [`setCustomData(_customData: CustomData): ApplicationCallOptionsBuilder`](#set-custom-data)
@@ -17,9 +17,9 @@ Setter for the `audio` field.
 
 ### Arguments
 
-- `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-  `true` if the local audio should be enabled. Enabled by default.
-  Note, access to the microphone will still be requested even if audio is `false`.
+- `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -`true`
+  if the local audio should be enabled. Enabled by default. Note, access to the microphone will still be requested even
+  if audio is `false`.
 
 ### Returns
 
@@ -53,7 +53,7 @@ Setter for the `audioOptions` field.
 ### Example
 
 ```javascript
-let audioOptions = AudioOptions.builder().setAudioFilter(audioFilterObject).build()
+let audioOptions = AudioOptions.builder().lowDataMode(true).build();
 let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
 applicationCallOptionsBuilder.setAudioOptions(audioOptions);
 ```
@@ -70,8 +70,8 @@ Setter for the `video` field.
 
 ### Arguments
 
-- `video`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-`true` if the video should be enabled. Disabled by default.
+- `video`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -`true`
+  if the video should be enabled. Disabled by default.
 
 ### Returns
 
@@ -122,7 +122,8 @@ Setter for the `customData` field.
 
 ### Arguments
 
-- `customData`: [`CustomData`](./CustomData) - Object containing custom additional information. Empty by default. This object will be forwarded to the other peer in the incoming call event.
+- `customData`: [`CustomData`](./CustomData) - Object containing custom additional information. Empty by default. This
+  object will be forwarded to the backend application.
 
 ### Returns
 

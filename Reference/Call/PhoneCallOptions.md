@@ -2,6 +2,7 @@
 
 - [`static builder(): PhoneCallOptionsBuilder`](#builder)
 - [`from(): string`](#from)
+
 \
 \
 <a name="builder"></a>
@@ -24,7 +25,6 @@ Creates a builder instance used to build a new instance of the `PhoneCallOptions
 
 ```javascript
 let phoneCallOptionsBuilder = PhoneCallOptions.builder();
-let phoneCallOptions = phoneCallOptionsBuilder.build();
 ```
 
 \
@@ -50,5 +50,5 @@ Getter for the `from` field.
 
 ```javascript
 let phoneCallOptions = PhoneCallOptions.builder().setFrom('33712345678').build();
-console.log(`Call from number ${phoneCallOptions.from}`);
+let from = phoneCallOptions.from;
 ```

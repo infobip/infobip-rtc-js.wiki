@@ -15,7 +15,8 @@ Creates a new instance of `IncomingWebrtcCallEvent`.
 ### Arguments
 
 - `incomingCall`: [`IncomingWebrtcCall`](./IncomingWebrtcCall) - The incoming call object for this event.
-- `customData`: [`CustomData`](./CustomData) - Custom data type that is defined as an object of key-value string pairs.
+- `customData`: [`CustomData`](./CustomData) - Custom data type that is defined as an object of key-value `string`
+  pairs.
 
 ### Example
 
@@ -66,7 +67,7 @@ Getter for the `customData` field.
 
 ### Returns
 
-- [`CustomData`](./CustomData) - Value of the `customData` field, defined as an object of key-value string pairs,
+- [`CustomData`](./CustomData) - Value of the `customData` field, defined as an object of key-value `string` pairs,
   containing custom additional information.
 
 ### Example

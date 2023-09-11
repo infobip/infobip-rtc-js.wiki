@@ -2,7 +2,8 @@
 - [`setAudio(audio: boolean): PhoneCallOptionsBuilder`](#set-audio)
 - [`setAudioOptions(audioOptions: AudioOptions): PhoneCallOptionsBuilder`](#set-audio-options)
 - [`setRecordingOptions(recordingOptions: PhoneCallRecordingOptions): PhoneCallOptionsBuilder`](#set-recording-options)
-- [`build(): WebrtcCallOptions`](#build)
+- [`setCustomData(customData: CustomData): PhoneCallOptionsBuilder`](#set-custom-data)
+- [`build(): PhoneCallOptions`](#build)
 
 \
 \
@@ -16,8 +17,8 @@ Setter for the `from` field.
 
 ### Arguments
 
-- `from`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
-  Phone number used when making the call.
+- `from`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Phone
+  number used when making the call.
 
 ### Returns
 
@@ -42,9 +43,9 @@ Setter for the `audio` field.
 
 ### Arguments
 
-- `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-  `true` if the local audio should be enabled. Enabled by default.
-  Note, access to the microphone will still be requested even if audio is `false`.
+- `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -`true`
+  if the local audio should be enabled. Enabled by default. Note, access to the microphone will still be requested even
+  if audio is `false`.
 
 ### Returns
 
@@ -78,7 +79,7 @@ Setter for the `audioOptions` field.
 ### Example
 
 ```javascript
-let audioOptions = AudioOptions.builder().setAudioFilter(audioFilterObject).build()
+let audioOptions = AudioOptions.builder().lowDataMode(true).build();
 let phoneCallOptionsBuilder = PhoneCallOptions.builder();
 phoneCallOptionsBuilder.setAudioOptions(audioOptions);
 ```
@@ -105,9 +106,35 @@ Setter for the `recordingOptions` field.
 ### Example
 
 ```javascript
-let recordingOptions = new PhoneCallRecordingOptions("AUDIO_AND_VIDEO");
+let recordingOptions = new PhoneCallRecordingOptions("AUDIO");
 let phoneCallOptionsBuilder = PhoneCallOptions.builder();
 phoneCallOptionsBuilder.setRecordingOptions(recordingOptions);
+```
+
+\
+\
+<a name="set-custom-data"></a>
+
+## `setCustomData(customData)`
+
+### Description
+
+Setter for the `customData` field.
+
+### Arguments
+
+- `customData`: [`CustomData`](./CustomData) - Object containing custom additional information related to the outgoing
+  call. Empty by default.
+
+### Returns
+
+- [`RoomCallOptionsBuilder`](./RoomCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let phoneCallOptionsBuilder = PhoneCallOptions.builder();
+phoneCallOptionsBuilder.setCustomData({"city": "New York"});
 ```
 
 \

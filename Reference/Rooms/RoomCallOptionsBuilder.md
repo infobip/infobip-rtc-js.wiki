@@ -3,6 +3,7 @@
 - [`setVideo(video: boolean): RoomCallOptionsBuilder`](#set-video)
 - [`setVideoOptions(videoOptions: VideoOptions): RoomCallOptionsBuilder`](#set-video-options)
 - [`setRecordingOptions(recordingOptions: RoomCallRecordingOptions): RoomCallOptionsBuilder`](#set-recording-options)
+- [`setCustomData(customData: CustomData): RoomCallOptionsBuilder`](#set-custom-data)
 - [`build(): RoomCallOptions`](#build)
 
 \
@@ -17,9 +18,9 @@ Setter for the `audio` field.
 
 ### Arguments
 
-- `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-  `true` if the local audio should be enabled. Enabled by default.
-  Note, access to the microphone will still be requested even if audio is `false`.
+- `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - `true`
+  if the local audio should be enabled. Enabled by default. Note, access to the microphone will still be requested even
+  if audio is `false`.
 
 ### Returns
 
@@ -53,7 +54,7 @@ Setter for the `audioOptions` field.
 ### Example
 
 ```javascript
-let audioOptions = AudioOptions.builder().setAudioFilter(audioFilterObject).build()
+let audioOptions = AudioOptions.builder().lowDataMode(true).build();
 let roomCallOptionsBuilder = RoomCallOptions.builder();
 roomCallOptionsBuilder.setAudioOptions(audioOptions);
 ```
@@ -70,8 +71,8 @@ Setter for the `video` field.
 
 ### Arguments
 
-- `video`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-  `true` if the video should be enabled. Disabled by default.
+- `video`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -`true`
+  if the video should be enabled. Disabled by default.
 
 ### Returns
 
@@ -80,7 +81,7 @@ Setter for the `video` field.
 ### Example
 
 ```javascript
-let roomCallOptionsBuilder = CallOptions.builder();
+let roomCallOptionsBuilder = RoomCallOptions.builder();
 roomCallOptionsBuilder.setVideo(true);
 ```
 
@@ -135,6 +136,32 @@ Setter for the `recordingOptions` field.
 let recordingOptions = new RoomCallRecordingOptions("AUDIO_AND_VIDEO");
 let roomCallOptionsBuilder = RoomCallOptions.builder();
 roomCallOptionsBuilder.setRecordingOptions(recordingOptions);
+```
+
+\
+\
+<a name="set-custom-data"></a>
+
+## `setCustomData(customData)`
+
+### Description
+
+Setter for the `customData` field.
+
+### Arguments
+
+- `customData`: [`CustomData`](./CustomData) - Object containing custom additional information related to the outgoing
+  call. Empty by default.
+
+### Returns
+
+- [`RoomCallOptionsBuilder`](./RoomCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let roomCallOptionsBuilder = RoomCallOptions.builder();
+roomCallOptionsBuilder.setCustomData({"city": "New York"});
 ```
 
 \

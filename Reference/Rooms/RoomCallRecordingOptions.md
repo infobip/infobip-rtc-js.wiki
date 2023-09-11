@@ -14,8 +14,8 @@ Creates a new instance of `RoomCallRecordingOptions`.
 
 ### Arguments
 
-- `type`: [`RoomCallRecordingType`](./RoomCallRecordingType) - Optional string type literal representing recording
-  type preference. Default value is `"UNDEFINED"`.
+- `type`: [`RoomCallRecordingType`](./RoomCallRecordingType) - Optional `string` type literal representing recording
+  type preference. Default value is [`"UNDEFINED"`](./RecordingType#undefined).
 
 ### Example
 

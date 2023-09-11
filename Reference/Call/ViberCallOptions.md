@@ -24,5 +24,4 @@ Creates a builder instance used to build a new instance of the `ViberCallOptions
 
 ```javascript
 let viberCallOptionsBuilder = ViberCallOptions.builder();
-let viberCallOptions = viberCallOptionsBuilder.build();
 ```

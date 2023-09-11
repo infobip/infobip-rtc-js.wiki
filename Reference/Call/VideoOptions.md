@@ -25,7 +25,6 @@ Creates a builder instance used to build a new instance of `VideoOptions`.
 
 ```javascript
 let videoOptionsBuilder = VideoOptions.builder();
-let videoOptions = videoOptionsBuilder.build();
 ```
 
 \
@@ -50,7 +49,7 @@ Getter for the `cameraOrientation` field.
 
 ```javascript
 let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
-console.log(`Call with rear facing camera: ${videoOptions.cameraOrientation}`);
+let cameraOrientation = videoOptions.cameraOrientation;
 ```
 
 \
@@ -76,9 +75,7 @@ Getter for the `videoFilterFactory` field.
 
 ```javascript
 let videoOptions = VideoOptions.builder().setVideoFilterFactory(() => createVideoFilterImplementation()).build();
-
-let createVideoFilter = videoOptions.videoFilterFactory;
-let videoFilter = createVideoFilter();
+let videoFilterFactory = videoOptions.videoFilterFactory;
 ```
 
 \
@@ -97,11 +94,12 @@ Getter for the `videoMode` field.
 
 ### Returns
 
-- [`VideoMode`](./VideoMode) - Value of the `videoMode` field.
+- [`VideoMode`](./VideoMode) - Value of the `videoMode` field representing a configuration used for video subscriptions
+  in the call.
 
 ### Example
 
 ```javascript
-let videoOptions = VideoOptions.builder().setVideoMode(VideoMode.PRESENTATION).build();
-console.log(`The current video mode is: ${videoOptions.videoMode}`);
+let videoOptions = VideoOptions.builder().setVideoMode(VideoMode.GRID).build();
+let videoMode = videoOptions.videoMode;
 ```

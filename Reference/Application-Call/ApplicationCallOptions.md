@@ -4,6 +4,7 @@
 - [`audioOptions(): AudioOptions`](#audio-options)
 - [`videoOptions(): VideoOptions`](#video-options)
 - [`customData(): CustomData`](#custom-data)
+
 \
 \
 <a name="builder"></a>
@@ -26,7 +27,6 @@ Creates a builder instance used to build a new instance of `ApplicationCallOptio
 
 ```javascript
 let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
-let applicationCallOptions = applicationCallOptionsBuilder.build();
 ```
 
 \
@@ -45,14 +45,14 @@ Getter for the `audio` field.
 
 ### Returns
 
-- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-Value of the `audio` field indicating whether the call should include local audio.
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of
+  the `audio` field indicating whether the call should include local audio.
 
 ### Example
 
 ```javascript
 let applicationCallOptions = ApplicationCallOptions.builder().setAudio(false).build();
-console.log(`Call with muted audio: ${applicationCallOptions.audio}`);
+let audio = applicationCallOptions.audio;
 ```
 
 \
@@ -71,14 +71,14 @@ Getter for the `video` field.
 
 ### Returns
 
-- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-Value of the `video` field indicating whether the call should include local video.
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of
+  the `video` field indicating whether the call should include local video.
 
 ### Example
 
 ```javascript
 let applicationCallOptions = ApplicationCallOptions.builder().setVideo(true).build();
-console.log(`Call with video: ${applicationCallOptions.video}`);
+let video = applicationCallOptions.video;
 ```
 
 \
@@ -97,14 +97,16 @@ Getter for the `audioOptions` field.
 
 ### Returns
 
-- [`AudioOptions`](./AudioOptions) - Value of the `AudioOptions` field indicating what configuration should be used for
+- [`AudioOptions`](./AudioOptions) - Value of the `audioOptions` field indicating what configuration should be used for
   the audio.
 
 ### Example
 
 ```javascript
-let audioOptions = AudioOptions.builder().setAudio(true).build();
-let applicationCallOptions = ApplicationCallOptions.builder().setAudioOptions(audioOptions).build();
+let applicationCallOptions = ApplicationCallOptions.builder()
+    .setAudioOptions(AudioOptions.builder().setLowDataMode(true).build())
+    .build();
+let audioOptions = applicationCallOptions.audioOptions;
 ```
 
 \
@@ -123,14 +125,17 @@ Getter for the `videoOptions` field.
 
 ### Returns
 
-- [`VideoOptions`](./VideoOptions) - Value of the `VideoOptions` field indicating what configuration should be used for
+- [`VideoOptions`](./VideoOptions) - Value of the `videoOptions` field indicating what configuration should be used for
   the local video.
 
 ### Example
 
 ```javascript
-let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
-let applicationCallOptions = ApplicationCallOptions.builder().setVideo(true).setVideoOptions(videoOptions).build();
+let applicationCallOptions = ApplicationCallOptions.builder()
+    .setVideo(true)
+    .setVideoOptions(VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build())
+    .build();
+let videoOptions = applicationCallOptions.videoOptions;
 ```
 
 \
@@ -149,11 +154,12 @@ Getter for the `customData` field.
 
 ### Returns
 
-- [`CustomData`](./CustomData) - Value of the `customData` field, defined as an object of key-value string pairs, containing custom additional information.
+- [`CustomData`](./CustomData) - Value of the `customData` field, defined as an object of key-value `string` pairs,
+  containing custom additional information.
 
 ### Example
 
 ```javascript
 let applicationCallOptions = ApplicationCallOptions.builder().setCustomData({"city": "New York"}).build();
-console.log(`Call with customData options: ${JSON.stringify(applicationCallOptions.customData)}`);
+let customData = applicationCallOptions.customData;
 ```

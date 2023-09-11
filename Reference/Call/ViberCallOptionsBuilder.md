@@ -1,6 +1,7 @@
 - [`setAudio(audio: boolean): ViberCallOptionsBuilder`](#set-audio)
 - [`setAudioOptions(audioOptions: AudioOptions): ViberCallOptionsBuilder`](#set-audio-options)
 - [`setRecordingOptions(recordingOptions: ViberCallRecordingOptions): ViberCallOptionsBuilder`](#set-recording-options)
+- [`setCustomData(customData: CustomData): ViberCallOptionsBuilder`](#set-custom-data)
 - [`build(): WebrtcCallOptions`](#build)
 
 \
@@ -15,9 +16,9 @@ Setter for the `audio` field.
 
 ### Arguments
 
-- `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
-  `true` if the local audio should be enabled. Enabled by default.
-  Note, access to the microphone will still be requested even if audio is `false`.
+- `audio`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -`true`
+  if the local audio should be enabled. Enabled by default. Note, access to the microphone will still be requested even
+  if audio is `false`.
 
 ### Returns
 
@@ -51,7 +52,7 @@ Setter for the `audioOptions` field.
 ### Example
 
 ```javascript
-let audioOptions = AudioOptions.builder().setAudioFilter(audioFilterObject).build()
+let audioOptions = AudioOptions.builder().lowDataMode(true).build();
 let viberCallOptionsBuilder = ViberCallOptions.builder();
 viberCallOptionsBuilder.setAudioOptions(audioOptions);
 ```
@@ -78,9 +79,35 @@ Setter for the `recordingOptions` field.
 ### Example
 
 ```javascript
-let recordingOptions = new ViberCallRecordingOptions("AUDIO_AND_VIDEO");
+let recordingOptions = new ViberCallRecordingOptions("AUDIO");
 let viberCallOptionsBuilder = ViberCallOptions.builder();
 viberCallOptionsBuilder.setRecordingOptions(recordingOptions);
+```
+
+\
+\
+<a name="set-custom-data"></a>
+
+## `setCustomData(customData)`
+
+### Description
+
+Setter for the `customData` field.
+
+### Arguments
+
+- `customData`: [`CustomData`](./CustomData) - Object containing custom additional information related to the outgoing
+  call. Empty by default.
+
+### Returns
+
+- [`RoomCallOptionsBuilder`](./RoomCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let viberCallOptionsBuilder = ViberCallOptions.builder();
+viberCallOptionsBuilder.setCustomData({"city": "New York"});
 ```
 
 \

@@ -1,6 +1,7 @@
 - [`audio(): boolean`](#audio)
 - [`audioOptions(): AudioOptions`](#audio-options)
 - [`recordingOptions(): RecordingOptions`](#recording-options)
+- [`customData(): CustomData`](#custom-data)
 
 \
 \
@@ -21,6 +22,13 @@ Getter for the `audio` field.
 - [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of
   the `audio` field indicating whether the call should include local audio.
 
+### Example
+
+```javascript
+let phoneCallOptionsBuilder = PhoneCallOptions.builder().setAudio(false).build();
+let audio = phoneCallOptionsBuilder.audio;
+```
+
 \
 \
 <a name="audio-options"></a>
@@ -40,6 +48,15 @@ Getter for the `audioOptions` field.
 - [`AudioOptions`](./AudioOptions) - Value of the `audioOptions` field indicating what configuration should be used for
   the audio.
 
+### Example
+
+```javascript
+let phoneCallOptionsBuilder = PhoneCallOptions.builder()
+    .setAudioOptions(AudioOptions.builder().lowDataMode(true).build())
+    .build();
+let audioOptions = phoneCallOptionsBuilder.audioOptions;
+```
+
 \
 \
 <a name="recording-options"></a>
@@ -58,3 +75,38 @@ Getter for the `recordingOptions` field.
 
 - [`RecordingOptions`](./RecordingOptions) - Value of the `recordingOptions` field representing the recording
   configuration to be used for the call.
+
+### Example
+
+```javascript
+let phoneCallOptionsBuilder = PhoneCallOptions.builder()
+    .setRecordingOptions(new PhoneCallRecordingOptions("AUDIO"))
+    .build();
+let recordingOptions = phoneCallOptionsBuilder.recordingOptions;
+```
+
+\
+\
+<a name="custom-data"></a>
+
+## `customData()`
+
+### Description
+
+Getter for the `customData` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`CustomData`](./CustomData) - Value of the `customData` field that is defined as an object of key-value `string`
+  pairs.
+
+### Example
+
+```javascript
+let phoneCallOptionsBuilder = PhoneCallOptions.builder().setCustomData({"city": "New York"}).build();
+let customData = phoneCallOptionsBuilder.customData;
+```

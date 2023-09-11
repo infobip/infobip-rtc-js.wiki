@@ -24,7 +24,6 @@ Creates a builder instance used to build a new instance of `AudioOptions`.
 
 ```javascript
 let audioOptionsBuilder = AudioOptions.builder();
-let audioOptions = audioOptionsBuilder.build();
 ```
 
 \
@@ -50,9 +49,7 @@ Getter for the `audioFilterFactory` field.
 
 ```javascript
 let audioOptions = AudioOptions.builder().setAudioFilterFactory(() => createAudioFilterImplementation()).build();
-
-let createAudioFilter = audioOptions.audioFilterFactory;
-let audioFilter = createAudioFilter();
+let audioFilterFactory = audioOptions.audioFilterFactory;
 ```
 
 \
@@ -71,15 +68,13 @@ Getter for the `lowDataMode` field.
 
 ### Returns
 
-- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of the `lowDataMode` field representing whether low data consumption mode for audio has been set. If low data mode is enabled, audio quality will be poorer, as less data will be consumed.
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of
+  the `lowDataMode` field representing whether low data consumption mode for audio has been set. If low data mode is
+  enabled, audio quality will be poorer, as less data will be consumed.
 
 ### Example
 
 ```javascript
-let audioOptions = AudioOptions.builder().
-        .setLowDataMode(true)
-        .build();
-
-let isLowDataMode = audioOptions.lowDataMode;
+let audioOptions = AudioOptions.builder().setLowDataMode(true).build();
+let lowDataMode = audioOptions.lowDataMode;
 ```
-
