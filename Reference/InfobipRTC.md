@@ -1,5 +1,6 @@
 - [`connect()`](#connect)
 - [`disconnect()`](#disconnect)
+- [`connectedUser()`](#connected-user)
 - [`on(eventName: string, eventHandler: any)`](#on)
 
 ### Calls
@@ -91,6 +92,32 @@ Disconnects from Infobip's WebSocket API (WebRTC platform), if connected. Throws
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
 infobipRTC.disconnect();
+```
+
+\
+\
+<a name="connected-user"></a>
+
+## `connectedUser()`
+
+### Description
+
+Returns information about the currently connected user.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`User`](./User) - Instance of the `User` object
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+let user = infobipRTC.connectedUser();
 ```
 
 \
