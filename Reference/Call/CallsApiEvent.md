@@ -35,6 +35,10 @@
 - [`REMOTE_NETWORK_QUALITY_CHANGED`](#remote-network-quality-changed)
 - [`DIALOG_JOINED`](#dialog-joined)
 - [`DIALOG_LEFT`](#dialog-left)
+- [`ROOM_REJOINING`](#room-rejoining)
+- [`ROOM_REJOINED`](#room-rejoined)
+- [`RECONNECTING`](#reconnecting)
+- [`RECONNECTED`](#reconnected)
 
 \
 \
@@ -627,4 +631,68 @@ Event triggered when the call leaves the dialog.
 
 ```javascript
 event = {errorCode: ErrorCode}
+```
+
+\
+\
+<a name="room-rejoining"></a>
+
+## `ROOM_REJOINING`
+
+### Description
+
+Event triggered when the room call initiates rejoining process.
+
+### Payload
+
+```javascript
+event = {}
+```
+
+\
+\
+<a name="room-rejoined"></a>
+
+## `ROOM_REJOINED`
+
+### Description
+
+Event triggered when the room call has been successfully rejoined.
+
+### Payload
+
+```javascript
+event = {id: string, name: string, participants: Participant[], stream: MediaStream}
+```
+
+\
+\
+<a name="reconnecting"></a>
+
+## `RECONNECTING`
+
+### Description
+
+Event triggered when the call initiates reconnecting process.
+
+### Payload
+
+```javascript
+event = {}
+```
+
+\
+\
+<a name="reconnected"></a>
+
+## `RECONNECTED`
+
+### Description
+
+Event triggered when the call has been successfully reconnected.
+
+### Payload
+
+```javascript
+event = {stream: MediaStream}
 ```

@@ -5,6 +5,7 @@
 - [`videoOptions(): VideoOptions`](#video-options)
 - [`recordingOptions(): RoomCallRecordingOptions`](#recording-options)
 - [`customData(): CustomData`](#custom-data)
+- [`autoRejoin(): boolean`](#auto-rejoin)
 
 \
 \
@@ -190,4 +191,31 @@ Getter for the `customData` field.
 ```javascript
 let roomCallOptions = RoomCallOptions.builder().setCustomData({"city": "New York"}).build();
 let customData = roomCallOptions.customData;
+```
+
+\
+\
+<a name="auto-rejoin"></a>
+
+## `autoRejoin()`
+
+### Description
+
+Getter for the `autoRejoin` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of
+  the `autoRejoin` field indicating whether the room call should initiate rejoining process when connection
+  is lost.
+
+### Example
+
+```javascript
+let roomCallOptions = RoomCallOptions.builder().setAutoRejoin(true).build();
+let isAutoRejoin = roomCallOptions.autoRejoin;
 ```

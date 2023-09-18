@@ -26,6 +26,7 @@
 - [`cameraOrientation(): CameraOrientation`](#camera-orientation)
 - [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
 - [`lowDatMode(enabled: boolean): void`](#low-data-mode)
+- [`setReconnectHandler(reconnectHandler: ReconnectHandler): void`](#set-reconnect-handler)
 - [`hangup(): void`](#hangup)
 
 \
@@ -270,6 +271,20 @@ Configures the event handler for application call events.
       ```javascript
       event = {errorCode: ErrorCode}
       ```
+
+  - [`RECONNECTING`](./CallsApiEvent#reconnecting) - No additional data is provided in the
+    event object.
+
+      ```javascript
+      event = {}
+      ```
+
+  - [`RECONNECTED`](./CallsApiEvent#reconnected) - A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) 
+    object representing the media in the call is received in the event object.
+
+      ```javascript
+      event = {stream: MediaStream}
+      ```
     
 ### Returns
 
@@ -320,6 +335,17 @@ applicationCall.on(CallsApiEvent.HANGUP, (event) => {
 
 applicationCall.on(CallsApiEvent.ERROR, (event) => {
     console.log(`An error has occurred. Error: ${event.errorCode.name}`);
+});
+
+// make sure to set reconnect handler callback. This is required in order 
+// to receive RECONNECTING and RECONNECTED events.
+applicationCall.on(CallsApiEvent.RECONNECTING, function (event) {
+    console.log("Call is being reconnected, hang tight!");
+})
+
+applicationCall.on(CallsApiEvent.RECONNECTED, function (event) {
+    $('#remoteAudio').srcObject = event.stream;
+    console.log(`You have successfully reconnected the call!`);
 });
 ```
 
@@ -1128,6 +1154,43 @@ let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', App
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.lowDataMode(true)
 });
+```
+
+\
+\
+<a name="set-reconnect-handler"></a>
+
+## `setReconnectHandler(reconnectHandler)`
+
+### Description
+
+Setter for the [`ReconnectHandler`](./ReconnectHandler). This callback is **required** in order to enable reconnect
+functionality on the application call level (receive [`RECONNECTING`](./CallsApiEvent#reconnecting) and 
+[`RECONNECTED`](./CallsApiEvent#reconnected) events).
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
+
+applicationCall.setReconnectHandler((reconnectingCallId, reconnectingCallOptions) => {
+    // Add any custom data that will help you handle the reconnect flow on your backend application
+    reconnectingCallOptions.customData["reconnectingCallId"] = reconnectingCallId;
+    
+    // optionally turn off video
+    reconnectingCallOptions.video = false
+
+    return reconnectingCallOptions
+})
 ```
 
 \

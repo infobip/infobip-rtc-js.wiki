@@ -4,6 +4,7 @@
 - [`setVideoOptions(videoOptions: VideoOptions): RoomCallOptionsBuilder`](#set-video-options)
 - [`setRecordingOptions(recordingOptions: RoomCallRecordingOptions): RoomCallOptionsBuilder`](#set-recording-options)
 - [`setCustomData(customData: CustomData): RoomCallOptionsBuilder`](#set-custom-data)
+- [`setAutoRejoin(autoRejoin: boolean): RoomCallOptionsBuilder`](#set-auto-rejoin)
 - [`build(): RoomCallOptions`](#build)
 
 \
@@ -162,6 +163,34 @@ Setter for the `customData` field.
 ```javascript
 let roomCallOptionsBuilder = RoomCallOptions.builder();
 roomCallOptionsBuilder.setCustomData({"city": "New York"});
+```
+
+\
+\
+<a name="set-auto-rejoin"></a>
+
+## `setAutoRejoin(autoRejoin)`
+
+### Description
+
+Setter for the `autoRejoin` field.
+
+### Arguments
+
+- `autoRejoin`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -`true`
+  if the call should initiate rejoining process when the connection is lost. If successful, the call will be rejoined in the
+  state that it was in when rejoining was initiated. For example, if the call was muted and had no video at the moment 
+  rejoining started, the rejoined call will have that same configuration. Disabled by default.
+
+### Returns
+
+- [`RoomCallOptionsBuilder`](./RoomCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let roomCallOptionsBuilder = RoomCallOptions.builder();
+roomCallOptionsBuilder.setAutoRejoin(true);
 ```
 
 \
