@@ -107,3 +107,5 @@
 - [LocalWebrtcCapturer](LocalWebrtcCapturer)
 - [ServerWebrtcCapturer](ServerWebrtcCapturer)
 - [VideoType](VideoType)
+
+- [ReconnectHandler](ReconnectHandler)
