@@ -1170,7 +1170,8 @@ functionality on the application call level (receive [`RECONNECTING`](./CallsApi
 
 ### Arguments
 
-- `none`
+- [`ReconnectHandler`](./ReconnectHandler) - A function used to set the 
+  [`ApplicationCallOptions`](./ApplicationCallOptions) of the new (reconnected) call.
 
 ### Returns
 
