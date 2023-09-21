@@ -18,6 +18,7 @@
 - [`clearVideoFilter(): Promise<void>`](#clear-video-filter)
 - [`localCapturer(): LocalWebrtcCapturer`](#local-capturer)
 - [`serverCapturer(): ServerWebrtcCapturer`](#server-capturer)
+- [`dataChannel(): DataChannel`](#data-channel)
 - [`on(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
 
 \
@@ -562,6 +563,37 @@ webrtcCall.serverlCapturer().takeRemoteScreenshot(videoType)
         console.log(`Screenshot uploaded to the server with id: ${fileResponse.id}, and name: ${fileResponse.name}`);
     }).catch(err => {
         console.log("There was an error uploading a screenshot to the server!");
+    });
+```
+
+\
+\
+<a name="data-channel"></a>
+
+## `dataChannel()`
+
+### Description
+
+Gets an instance of [`DataChannel`](./DataChannel), that should be used to send and receive data during the current
+call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`DataChannel`](./DataChannel) - Returns an instance of a data channel.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice', WebrtcCallOptions.builder().setDataChannel(true).build());
+
+webrtcCall.dataChannel().send("Hello world!", webrtcCall.counterpart())
+    .then(id => {
+        console.log(`Sent text with id: ${id} to ${webrtcCall.counterpart().identifier}`)
     });
 ```
 

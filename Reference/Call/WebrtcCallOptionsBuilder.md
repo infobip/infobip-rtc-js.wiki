@@ -4,6 +4,7 @@
 - [`setVideoOptions(videoOptions: VideoOptions): WebrtcCallOptionsBuilder`](#set-video-options)
 - [`setRecordingOptions(recordingOptions: WebrtcCallRecordingOptions): WebrtcCallOptionsBuilder`](#set-recording-options)
 - [`setCustomData(customData: CustomData): WebrtcCallOptionsBuilder`](#set-custom-data)
+- [`setDataChannel(dataChannel: boolean): WebrtcCallOptionsBuilder`](#set-data-channel)
 - [`build(): WebrtcCallOptions`](#build)
 
 \
@@ -162,6 +163,32 @@ Setter for the `customData` field.
 ```javascript
 let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
 webrtcCallOptionsBuilder.setCustomData({"city": "New York"});
+```
+
+\
+\
+<a name="set-data-channel"></a>
+
+## `setDataChannel(dataChannel)`
+
+### Description
+
+Setter for the `dataChannel` field.
+
+### Arguments
+
+- `dataChannel`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+  `true` if the data channel should be created for the call. Disabled by default.
+
+### Returns
+
+- [`WebrtcCallOptionsBuilder`](./WebrtcCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
+webrtcCallOptionsBuilder.setDataChannel(true);
 ```
 
 \

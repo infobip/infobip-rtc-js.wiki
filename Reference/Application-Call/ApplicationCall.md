@@ -23,6 +23,7 @@
 - [`clearVideoFilter(): Promise<void>`](#clear-video-filter)
 - [`localCapturer(): LocalCapturer`](#local-capturer)
 - [`serverCapturer(): ServerCapturer`](#server-capturer)
+- [`dataChannel(): DataChannel`](#data-channel)
 - [`cameraOrientation(): CameraOrientation`](#camera-orientation)
 - [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
 - [`lowDatMode(enabled: boolean): void`](#low-data-mode)
@@ -1074,6 +1075,37 @@ applicationCall.serverCapturer().takeScreenshot(identity, videoType)
 
 \
 \
+<a name="data-channel"></a>
+
+## `dataChannel()`
+
+### Description
+
+Gets an instance of [`DataChannel`](./DataChannel), that should be used to send and receive data during the current
+call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`DataChannel`](./DataChannel) - Returns an instance of a data channel.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', ApplicationCallOptions.builder().setDataChannel(true).build());
+
+applicationCall.dataChannel().send("Hello world!")
+    .then(id => {
+        console.log(`Sent text with id: ${id}.`)
+    });
+```
+
+\
+\
 <a name="camera-orientation"></a>
 
 ## `cameraOrientation()`
@@ -1170,7 +1202,7 @@ functionality on the application call level (receive [`RECONNECTING`](./CallsApi
 
 ### Arguments
 
-- [`ReconnectHandler`](./ReconnectHandler) - A function used to set the 
+- [`reconnectHandler`](./ReconnectHandler) - A function used to set the 
   [`ApplicationCallOptions`](./ApplicationCallOptions) of the new (reconnected) call.
 
 ### Returns

@@ -119,3 +119,6 @@ Reference documentation is also available:
 - [VideoType](VideoType)
 
 - [ReconnectHandler](ReconnectHandler)
+
+- [DataChannel](DataChannel)
+- [DataChannelEvent](DataChannelEvent)

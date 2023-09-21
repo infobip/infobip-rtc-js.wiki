@@ -3,7 +3,7 @@
 - [`static builder(): WebrtcCallOptionsBuilder`](#builder)
 - [`video(): boolean`](#video)
 - [`videoOptions(): VideoOptions`](#video-options)
-
+- [`dataChannel(): boolean`](#data-channel)
 \
 \
 <a name="builder"></a>
@@ -77,8 +77,34 @@ Getter for the `videoOptions` field.
 
 ```javascript
 let webrtcCallOptions = WebrtcCallOptions.builder()
-    .setVideo(true)
-    .setVideoOptions(VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build())
-    .build();
+        .setVideo(true)
+        .setVideoOptions(VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build())
+        .build();
 let videoOptions = webrtcCallOptions.videoOptions;
+```
+
+\
+\
+<a name="data-channel"></a>
+
+## `dataChannel()`
+
+### Description
+
+Getter for the `dataChannel` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+  Value of the `dataChannel` field indicating whether the data channel should be created for the call.
+
+### Example
+
+```javascript
+let webrtcCallOptions = WebrtcCallOptions.builder().setDataChannel(true).build();
+let dataChannel = webrtcCallOptions.dataChannel;
 ```

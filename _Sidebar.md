@@ -109,3 +109,6 @@
 - [VideoType](VideoType)
 
 - [ReconnectHandler](ReconnectHandler)
+
+- [DataChannel](DataChannel)
+- [DataChannelEvent](DataChannelEvent)

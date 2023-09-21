@@ -3,6 +3,7 @@
 - [`setVideo(_video: boolean): ApplicationCallOptionsBuilder`](#set-video)
 - [`setVideoOptions(_videoOptions: VideoOptions): ApplicationCallOptionsBuilder`](#set-video-options)
 - [`setCustomData(_customData: CustomData): ApplicationCallOptionsBuilder`](#set-custom-data)
+- [`setDataChannel(_dataChannel: boolean): ApplicationCallOptionsBuilder`](#set-data-channel)
 - [`build(): ApplicationCallOptions`](#build)
 
 \
@@ -134,6 +135,32 @@ Setter for the `customData` field.
 ```javascript
 let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
 applicationCallOptionsBuilder.setCustomData({"city": "New York"});
+```
+
+\
+\
+<a name="set-data-channel"></a>
+
+## `setDataChannel(dataChannel)`
+
+### Description
+
+Setter for the `dataChannel` field.
+
+### Arguments
+
+- `dataChannel`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+  `true` if the data channel should be created for the call. Disabled by default.
+
+### Returns
+
+- [`ApplicationCallOptionsBuilder`](./ApplicationCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
+applicationCallOptionsBuilder.setDataChannel(true);
 ```
 
 \

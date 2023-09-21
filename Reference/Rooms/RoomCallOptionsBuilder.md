@@ -5,6 +5,7 @@
 - [`setRecordingOptions(recordingOptions: RoomCallRecordingOptions): RoomCallOptionsBuilder`](#set-recording-options)
 - [`setCustomData(customData: CustomData): RoomCallOptionsBuilder`](#set-custom-data)
 - [`setAutoRejoin(autoRejoin: boolean): RoomCallOptionsBuilder`](#set-auto-rejoin)
+- [`setDataChannel(dataChannel: boolean): RoomCallOptionsBuilder`](#set-data-channel)
 - [`build(): RoomCallOptions`](#build)
 
 \
@@ -191,6 +192,32 @@ Setter for the `autoRejoin` field.
 ```javascript
 let roomCallOptionsBuilder = RoomCallOptions.builder();
 roomCallOptionsBuilder.setAutoRejoin(true);
+```
+
+\
+\
+<a name="set-data-channel"></a>
+
+## `setDataChannel(dataChannel)`
+
+### Description
+
+Setter for the `dataChannel` field.
+
+### Arguments
+
+- `dataChannel`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+  `true` if the data channel should be created for the room call. Disabled by default.
+
+### Returns
+
+- [`RoomCallOptionsBuilder`](./RoomCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let roomCallOptionsBuilder = RoomCallOptions.builder();
+roomCallOptionsBuilder.setDataChannel(true);
 ```
 
 \

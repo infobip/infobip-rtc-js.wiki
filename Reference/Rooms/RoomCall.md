@@ -24,6 +24,7 @@
 - [`clearVideoFilter(): Promise<void>`](#clear-video-filter)
 - [`localCapturer(): LocalCapturer`](#local-capturer)
 - [`serverCapturer(): ServerCapturer`](#server-capturer)
+- [`dataChannel(): DataChannel`](#data-channel)
 - [`cameraOrientation(): CameraOrientation`](#camera-orientation)
 - [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
 - [`lowDataMode(enabled: boolean): void`](#low-data-mode)
@@ -824,6 +825,37 @@ applicationCall.serverCapturer().takeScreenshot(identity, videoType)
         console.log(`Screenshot uploaded to the server with id: ${fileResponse.id}, and name: ${fileResponse.name}`);
     }).catch(err => {
         console.log("There was an error uploading a screenshot to the server!");
+    });
+```
+
+\
+\
+<a name="data-channel"></a>
+
+## `dataChannel()`
+
+### Description
+
+Gets an instance of [`DataChannel`](./DataChannel), that should be used to send and receive data during the current
+room call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`DataChannel`](./DataChannel) - Returns an instance of a data channel.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let roomCall = infobipRTC.joinRoom('test_room', RoomCalOptions.builder().setDataChannel(true).build());
+
+roomCall.dataChannel().send("Hello world!")
+    .then(id => {
+        console.log(`Sent text with id: ${id}.`)
     });
 ```
 
