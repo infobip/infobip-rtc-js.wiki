@@ -33,6 +33,7 @@
 - [`REMOTE_SCREEN_SHARE_REMOVED`](#remote-screen-share-removed)
 - [`NETWORK_QUALITY_CHANGED`](#network-quality-changed)
 - [`REMOTE_NETWORK_QUALITY_CHANGED`](#remote-network-quality-changed)
+- [`PARTICPANT_NETWORK-QUALITY_CHANGED`](#participant-network-quality-changed)
 - [`DIALOG_JOINED`](#dialog-joined)
 - [`DIALOG_LEFT`](#dialog-left)
 - [`ROOM_REJOINING`](#room-rejoining)
@@ -69,7 +70,7 @@ Event triggered when there is media to be played before establishing a call.
 ### Payload
 
 ```javascript
-event = {stream: MediaStream}
+event = { stream: MediaStream }
 ```
 
 \
@@ -85,7 +86,7 @@ Event triggered when a call is established.
 ### Payload
 
 ```javascript
-event = {stream: MediaStream}
+event = { stream: MediaStream }
 ```
 
 \
@@ -102,7 +103,7 @@ This covers both normal hang up and when a call has been hung up because of an e
 ### Payload
 
 ```javascript
-event = {errorCode: ErrorCode, totalMediaStats: TotalMediaStats}
+event = { errorCode: ErrorCode, totalMediaStats: TotalMediaStats }
 ```
 
 \
@@ -118,7 +119,7 @@ Event triggered when a call has encountered an error which does not hang up the 
 ### Payload
 
 ```javascript
-event = {errorCode: ErrorCode}
+event = { errorCode: ErrorCode }
 ```
 
 \
@@ -134,7 +135,7 @@ Event triggered when camera video has been added locally on a call.
 ### Payload
 
 ```javascript
-event = {stream: MediaStream}
+event = { stream: MediaStream }
 ```
 
 \
@@ -150,7 +151,7 @@ Event triggered when camera video has been updated (in any way changed) locally 
 ### Payload
 
 ```javascript
-event = {stream: MediaStream}
+event = { stream: MediaStream }
 ```
 
 \
@@ -182,7 +183,7 @@ Event triggered when screen sharing has been started locally on a call.
 ### Payload
 
 ```javascript
-event = {stream: MediaStream}
+event = { stream: MediaStream }
 ```
 
 \
@@ -198,7 +199,7 @@ Event triggered when screen sharing has been stopped locally on a call.
 ### Payload
 
 ```javascript
-event = {reason: VideoRemovalReason}
+event = { reason: VideoRemovalReason }
 ```
 
 \
@@ -214,7 +215,7 @@ Event triggered when the participant has joined a room.
 ### Payload
 
 ```javascript
-event = {id: string, name: string, participants: Participant[], stream: MediaStream}
+event = { id: string, name: string, participants: Participant[], stream: MediaStream }
 ```
 
 \
@@ -230,7 +231,7 @@ Event triggered when the participant has left a room.
 ### Payload
 
 ```javascript
-event = {errorCode: ErrorCode, totalMediaStats: TotalMediaStats}
+event = { errorCode: ErrorCode, totalMediaStats: TotalMediaStats }
 ```
 
 \
@@ -246,7 +247,7 @@ Event triggered when the call has been added into a conference.
 ### Payload
 
 ```javascript
-event = {id: string, name: string, participants: Participant[]}
+event = { id: string, name: string, participants: Participant[] }
 ```
 
 \
@@ -262,7 +263,7 @@ Event triggered when the call has left a conference.
 ### Payload
 
 ```javascript
-event = {errorCode: ErrorCode}
+event = { errorCode: ErrorCode }
 ```
 
 \
@@ -278,7 +279,7 @@ Event triggered when another participant is being added to the conference or roo
 ### Payload
 
 ```javascript
-event = {participant: Participant}
+event = { participant: Participant }
 ```
 
 \
@@ -294,7 +295,7 @@ Event triggered when another participant has been added to the conference or roo
 ### Payload
 
 ```javascript
-event = {participant: Participant}
+event = { participant: Participant }
 ```
 
 \
@@ -310,7 +311,7 @@ Event triggered when another participant has left the conference or room.
 ### Payload
 
 ```javascript
-event = {participant: Participant}
+event = { participant: Participant }
 ```
 
 \
@@ -326,7 +327,7 @@ Event triggered when another participant has been muted in the conference or roo
 ### Payload
 
 ```javascript
-event = {participant: Participant}
+event = { participant: Participant }
 ```
 
 \
@@ -342,7 +343,7 @@ Event triggered when another participant has been unmuted in the conference or r
 ### Payload
 
 ```javascript
-event = {participant: Participant}
+event = { participant: Participant }
 ```
 
 \
@@ -358,7 +359,7 @@ Event triggered when another participant has been deafened in the conference or 
 ### Payload
 
 ```javascript
-event = {participant: Participant}
+event = { participant: Participant }
 ```
 
 \
@@ -374,7 +375,7 @@ Event triggered when another participant has been undeafened in the conference o
 ### Payload
 
 ```javascript
-event = {participant: Participant}
+event = { participant: Participant }
 ```
 
 \
@@ -390,7 +391,7 @@ Event triggered when another participant starts talking in the conference or roo
 ### Payload
 
 ```javascript
-event = {participant: Participant}
+event = { participant: Participant }
 ```
 
 \
@@ -406,7 +407,7 @@ Event triggered when another participant stops talking in the conference or room
 ### Payload
 
 ```javascript
-event = {participant: Participant}
+event = { participant: Participant }
 ```
 
 \
@@ -422,7 +423,7 @@ Event triggered when another participant has added their camera video to the con
 ### Payload
 
 ```javascript
-event = {participant: Participant, stream: MediaStream}
+event = { participant: Participant, stream: MediaStream }
 ```
 
 \
@@ -438,7 +439,7 @@ Event triggered when another participant has removed their camera video from the
 ### Payload
 
 ```javascript
-event = {participant: Participant}
+event = { participant: Participant }
 ```
 
 \
@@ -454,7 +455,7 @@ Event triggered when another participant has shared their screen to the conferen
 ### Payload
 
 ```javascript
-event = {participant: Participant, stream: MediaStream}
+event = { participant: Participant, stream: MediaStream }
 ```
 
 \
@@ -470,7 +471,7 @@ Event triggered when another participant has removed their shared screen from th
 ### Payload
 
 ```javascript
-event = {participant: Participant}
+event = { participant: Participant }
 ```
 
 \
@@ -518,7 +519,7 @@ Event triggered when the remote user has added their camera video.
 ### Payload
 
 ```javascript
-event = {stream: MediaStream}
+event = { stream: MediaStream }
 ```
 
 \
@@ -550,7 +551,7 @@ Event triggered when the remote user has shared their screen.
 ### Payload
 
 ```javascript
-event = {stream: MediaStream}
+event = { stream: MediaStream }
 ```
 
 \
@@ -582,7 +583,7 @@ Event triggered when the participant's network quality has changed.
 ### Payload
 
 ```javascript
-event = {networkQuality: NetworkQuality, currentMediaStats: CurrentMediaStats}
+event = { networkQuality: NetworkQuality, currentMediaStats: CurrentMediaStats }
 ```
 
 \
@@ -593,12 +594,28 @@ event = {networkQuality: NetworkQuality, currentMediaStats: CurrentMediaStats}
 
 ### Description
 
-Event triggered when another participant's network quality has changed.
+Event triggered when remote participant's network quality has changed.
 
 ### Payload
 
 ```javascript
-event = NetworkQuality
+event = { networkQuality: NetworkQuality };
+```
+
+\
+\
+<a name="participant-network-quality-changed"></a>
+
+## `PARTICIPANT_NETWORK_QUALITY_CHANGED`
+
+### Description
+
+Event triggered when one of the participant's network quality has changed.
+
+### Payload
+
+```javascript
+event = { participant: Participant, networkQuality: NetworkQuality };
 ```
 
 \
@@ -614,7 +631,7 @@ Event triggered when the call joins a dialog.
 ### Payload
 
 ```javascript
-event = {id: string, remote: Participant}
+event = { id: string, remote: Participant }
 ```
 
 \
@@ -630,7 +647,7 @@ Event triggered when the call leaves the dialog.
 ### Payload
 
 ```javascript
-event = {errorCode: ErrorCode}
+event = { errorCode: ErrorCode }
 ```
 
 \
@@ -662,7 +679,7 @@ Event triggered when the room call has been successfully rejoined.
 ### Payload
 
 ```javascript
-event = {id: string, name: string, participants: Participant[], stream: MediaStream}
+event = { id: string, name: string, participants: Participant[], stream: MediaStream }
 ```
 
 \
@@ -694,5 +711,5 @@ Event triggered when the call has been successfully reconnected.
 ### Payload
 
 ```javascript
-event = {stream: MediaStream}
+event = { stream: MediaStream }
 ```

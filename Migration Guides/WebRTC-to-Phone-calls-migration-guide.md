@@ -77,12 +77,12 @@ establishing a call.
 
 ```javascript
 //Payloads of `early-media` event in SDK 1.x
-event = {localStream: streamObject, remoteStream: streamObject}
+event = { localStream: streamObject, remoteStream: streamObject }
 ```
 
 ```javascript 
 //Payloads of CallsApiEvent.EARLY_MEDIA event in SDK 2.0
-event = {stream: MediaStream}
+event = { stream: MediaStream }
 ```
 
 ### [`ESTABLISHED`](./CallsApiEvent#established) event
@@ -92,12 +92,12 @@ The payload of the [`ESTABLISHED`](./CallsApiEvent#established) event has change
 
 ```javascript
 //Payload of `established` event in SDK 1.x
-event = {localStream: streamObject, remoteStream: streamObject}
+event = { localStream: streamObject, remoteStream: streamObject }
 ```
 
 ```javascript 
 //Payload of CallsApiEvent.ESTABLISHED event in SDK 2.0
-event = {stream: MediaStream}
+event = { stream: MediaStream }
 ```
 
 ### [`HANGUP`](./CallsApiEvent#hangup) event
@@ -106,7 +106,7 @@ The payload of the [`HANGUP`](./CallsApiEvent#hangup) event has been expanded wi
 
 ```javascript 
 //Payload of CallsApiEvent.HANGUP event in SDK 2.0
-event = {errorCode: ErrorCode, totalMediaStats: TotalMediaStats}
+event = { errorCode: ErrorCode, totalMediaStats: TotalMediaStats }
 ```
 
 ### [`ERROR`](./CallsApiEvent#error) event

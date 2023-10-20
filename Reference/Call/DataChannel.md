@@ -58,7 +58,7 @@ Configures the event handler for data channel events.
   with the text, the date, and a boolean representing whether the text was delivered successfully or not.
 
       ```javascript
-      event = {id: string, date: Date, delivered: boolean}
+      event = { id: string, date: Date, delivered: boolean }
       ```
 
   - [`TEXT_RECEIVED_EVENT`](./DataChannelEvent#text-received) - The data received in this event includes: the text, 
@@ -66,7 +66,7 @@ Configures the event handler for data channel events.
   its recipient or not, and the date.
 
       ```javascript
-      event = {text: string, from: Endpoint, isDirect: boolean, date: Date}
+      event = { text: string, from: Endpoint, isDirect: boolean, date: Date }
       ```
 
 ### Example

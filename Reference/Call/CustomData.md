@@ -1,5 +1,5 @@
 ```
-type CustomData = {[key: string]: string}
+type CustomData = { [key: string]: string }
 ```
 
 Defined as a map in which the keys and values are of type 

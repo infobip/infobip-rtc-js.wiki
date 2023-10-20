@@ -626,7 +626,7 @@ Configures the event handler for call events.
       being played is received in the event object.
 
       ```javascript
-      event = {stream: MediaStream}
+      event = { stream: MediaStream }
       ```
 
   - [`ESTABLISHED`](./CallsApiEvent#established) -
@@ -634,7 +634,7 @@ Configures the event handler for call events.
       the call is received in the event object.
 
       ```javascript
-      event = {stream: MediaStream}
+      event = { stream: MediaStream }
       ```
 
   - [`HANGUP`](./CallsApiEvent#hangup) - A received [`ErrorCode`](./ErrorCode) object provides details about the reason
@@ -642,14 +642,14 @@ Configures the event handler for call events.
     of the call's audio statistics.
 
       ```javascript
-      event = {errorCode: ErrorCode, totalMediaStats: TotalMediaStats}
+      event = { errorCode: ErrorCode, totalMediaStats: TotalMediaStats }
       ```
 
   - [`ERROR`](./CallsApiEvent#error) - A received [`ErrorCode`](./ErrorCode) object provides details about the reason
     for the error occurrence.
 
       ```javascript
-      event = {errorCode: ErrorCode}
+      event = { errorCode: ErrorCode }
       ```
   
   - [`CAMERA_VIDEO_ADDED`](./CallsApiEvent#camera-video-added) -
@@ -657,7 +657,7 @@ Configures the event handler for call events.
       the call is received in the event object.
 
       ```javascript
-      event = {stream: MediaStream}
+      event = { stream: MediaStream }
       ```
 
   - [`CAMERA_VIDEO_UPDATED`](./CallsApiEvent#camera-video-updated) -
@@ -665,7 +665,7 @@ Configures the event handler for call events.
       the call is received in the event object.
 
       ```javascript
-      event = {stream: MediaStream}
+      event = { stream: MediaStream }
       ```
 
   - [`CAMERA_VIDEO_REMOVED`](./CallsApiEvent#camera-video-removed) - No additional data is provided in the
@@ -680,14 +680,14 @@ Configures the event handler for call events.
       the call is received in the event object.
 
       ```javascript
-      event = {stream: MediaStream}
+      event = { stream: MediaStream }
       ```
 
   - [`SCREEN_SHARE_REMOVED`](./CallsApiEvent#screen-share-removed) - A [`VideoRemovalReason`](./VideoRemovalReason) enum
     value giving additional info on the reason for removing the screen share.
 
       ```javascript
-      event = {reason: VideoRemovalReason}
+      event = { reason: VideoRemovalReason }
       ```
 
   - [`REMOTE_MUTED`](./CallsApiEvent#remote-muted) - No additional data is provided in the event object.
@@ -707,7 +707,7 @@ Configures the event handler for call events.
       object representing the remote user's camera video stream.
 
       ```javascript
-      event = {stream: MediaStream}
+      event = { stream: MediaStream }
       ```
 
   - [`REMOTE_CAMERA_VIDEO_REMOVED`](./CallsApiEvent#remote-camera-video-removed) - No additional data is provided in the event object.
@@ -721,7 +721,7 @@ Configures the event handler for call events.
       object representing the remote user's screen share stream.
 
       ```javascript
-      event = {stream: MediaStream}
+      event = { stream: MediaStream }
       ```
 
   - [`REMOTE_SCREEN_SHARE_REMOVED`](./CallsApiEvent#remote-screen-share-removed) - No additional data is provided in the event object.

@@ -143,13 +143,13 @@ Depending on the event, the passed parameter will contain a set of fields that w
   [HTTP /webrtc/1/token](https://www.infobip.com/docs/api#channels/webrtc/generate-webrtc-token) endpoint) will be provided.
 
     ```javascript
-    event = {identity: 'alice'}
+    event = { identity: 'alice' }
     ```
 
   - `disconnected` - `reason` field will be provided, describing the reason why Infobip's WebSocket got disconnected.
 
     ```javascript
-    event = {reason: 'Connection error.'}
+    event = { reason: 'Connection error.' }
     ```
 
   - `reconnecting` - No additional fields will be passed.
@@ -168,14 +168,14 @@ Depending on the event, the passed parameter will contain a set of fields that w
     containing incoming application call (instance of [`IncomingApplicationCall`](./IncomingApplicationCall) class) and custom data, will be provided.
 
     ```javascript
-    event = {incomingCall: IncomingApplicationCall, customData: CustomData}
+    event = { incomingCall: IncomingApplicationCall, customData: CustomData }
     ```
 
   - `incoming-webrtc-call` - Incoming WebRTC call event (instance of [`IncomingWebrtcCallEvent`](./IncomingWebrtcCallEvent) class),
     containing incoming WebRTC call (instance of [`IncomingWebrtcCall`](./IncomingWebrtcCall) class) and custom data, will be provided.
 
     ```javascript
-    event = {incomingCall: IncomingWebrtcCall, customData: CustomData}
+    event = { incomingCall: IncomingWebrtcCall, customData: CustomData }
     ```
 
 ### Returns

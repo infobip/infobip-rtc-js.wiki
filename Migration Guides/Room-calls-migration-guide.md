@@ -82,12 +82,12 @@ how to handle them:
 
 ```javascript
 //Payload of `joined` event in SDK 1.x
-event = {stream: MediaStream, users: ConferenceUser[]}
+event = { stream: MediaStream, users: ConferenceUser[] }
 ```
 
 ```javascript 
 //Payload of CallsApiEvent.ROOM_JOINED event in SDK 2.0
-event = {id: string, name: string, participants: Participant[], stream: MediaStream}
+event = { id: string, name: string, participants: Participant[], stream: MediaStream }
 ```
 
 ### [`ROOM_LEFT`](./CallsApiEvent#room-left) event
@@ -101,7 +101,7 @@ event = {}
 
 ```javascript 
 //Payload of CallsApiEvent.ROOM_LEFT event in SDK 2.0
-event = {errorCode: ErrorCode, totalMediaStats: TotalMediaStats}
+event = { errorCode: ErrorCode, totalMediaStats: TotalMediaStats }
 ```
 
 ### [`ERROR`](./CallsApiEvent#error) event
@@ -119,7 +119,7 @@ event = {}
 
 ```javascript 
 //Payload of CallsApiEvent.ERROR event in SDK 2.0
-event = {errorCode: ErrorCode}
+event = { errorCode: ErrorCode }
 ```
 
 ### Local video events
@@ -152,12 +152,12 @@ The payloads of listed events represent the [`Participant`](./Participant) objec
 
 ```javascript
 //Payload of the participants' state events in SDK 1.x
-event = {user: ConferenceUser}
+event = { user: ConferenceUser }
 ```
 
 ```javascript 
 //Payload of the participants' state events in SDK 2.0
-event = {participant: Participant}
+event = { participant: Participant }
 ```
 
 Additionally, several events are newly available when migrating to SDK 2.0, including:

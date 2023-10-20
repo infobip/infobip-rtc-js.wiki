@@ -998,7 +998,7 @@ Configures the event handler for room call events.
     the room call.
 
       ```javascript
-      event = {id: string, name: string, participants: Participant[], stream: MediaStream}
+      event = { id: string, name: string, participants: Participant[], stream: MediaStream }
       ```
 
   - [`ROOM_LEFT`](./CallsApiEvent#room-left) - A received [`ErrorCode`](./ErrorCode) object provides details about the 
@@ -1006,14 +1006,14 @@ Configures the event handler for room call events.
     a comprehensive summary of the call's audio statistics.
 
       ```javascript
-      event = {errorCode: ErrorCode, totalMediaStats: TotalMediaStats}
+      event = { errorCode: ErrorCode, totalMediaStats: TotalMediaStats }
       ```
 
   - [`ERROR`](./CallsApiEvent#error) - A received [`ErrorCode`](./ErrorCode) object provides details about the reason
     for the error occurrence.
 
       ```javascript
-      event = {errorCode: ErrorCode}
+      event = { errorCode: ErrorCode }
       ```
 
   - [`CAMERA_VIDEO_ADDED`](./CallsApiEvent#camera-video-added) -
@@ -1021,7 +1021,7 @@ Configures the event handler for room call events.
     the call is received in the event object.
 
       ```javascript
-      event = {stream: MediaStream}
+      event = { stream: MediaStream }
       ```
 
   - [`CAMERA_VIDEO_UPDATED`](./CallsApiEvent#camera-video-updated) -
@@ -1029,7 +1029,7 @@ Configures the event handler for room call events.
     the call is received in the event object.
 
       ```javascript
-      event = {stream: MediaStream}
+      event = { stream: MediaStream }
       ```
 
   - [`CAMERA_VIDEO_REMOVED`](./CallsApiEvent#camera-video-removed) - No additional data is provided in the
@@ -1044,77 +1044,77 @@ Configures the event handler for room call events.
     the call is received in the event object.
 
       ```javascript
-      event = {stream: MediaStream}
+      event = { stream: MediaStream }
       ```
 
   - [`SCREEN_SHARE_REMOVED`](./CallsApiEvent#screen-share-removed) - A [`VideoRemovalReason`](./VideoRemovalReason) enum
     value giving additional info on the reason for removing the screen share.
 
       ```javascript
-      event = {reason: VideoRemovalReason}
+      event = { reason: VideoRemovalReason }
       ```
 
   - [`PARTICIPANT_JOINING`](./CallsApiEvent#participant-joining) - A [`Participant`](./Participant)
     object representing the participant joining the roomCall.
 
       ```javascript
-      event = {participant: Participant}
+      event = { participant: Participant }
       ```
 
   - [`PARTICIPANT_JOINED`](./CallsApiEvent#participant-joined) - A [`Participant`](./Participant)
     object representing the participant that joined the roomCall.
 
       ```javascript
-      event = {participant: Participant}
+      event = { participant: Participant }
       ```
 
   - [`PARTICIPANT_MUTED`](./CallsApiEvent#participant-muted) - A [`Participant`](./Participant)
     object representing the participant that was muted.
 
       ```javascript
-      event = {participant: Participant}
+      event = { participant: Participant }
       ```
 
   - [`PARTICIPANT_UNMUTED`](./CallsApiEvent#participant-unmuted) - A [`Participant`](./Participant)
     object representing the participant that was unmuted.
 
       ```javascript
-      event = {participant: Participant}
+      event = { participant: Participant }
       ```
 
   - [`PARTICIPANT_DEAF`](./CallsApiEvent#participant-deaf) - A [`Participant`](./Participant)
     object representing the participant that was deafened.
 
       ```javascript
-      event = {participant: Participant}
+      event = { participant: Participant }
       ```
 
   - [`PARTICIPANT_UNDEAF`](./CallsApiEvent#participant-undeaf) - A [`Participant`](./Participant)
     object representing the participant that was undeafened.
 
       ```javascript
-      event = {participant: Participant}
+      event = { participant: Participant }
       ```
 
   - [`PARTICIPANT_STARTED_TALKING`](./CallsApiEvent#participant-started-talking) -
     A [`Participant`](./Participant) object representing the participant that started talking.
 
       ```javascript
-      event = {participant: Participant}
+      event = { participant: Participant }
       ```
 
   - [`PARTICIPANT_STOPPED_TALKING`](./CallsApiEvent#participant-stopped-talking) -
     A [`Participant`](./Participant) object representing the participant that stopped talking.
 
       ```javascript
-      event = {participant: Participant}
+      event = { participant: Participant }
       ```
 
   - [`PARTICIPANT_LEFT`](./CallsApiEvent#participant-left) - A [`Participant`](./Participant)
     object representing the participant that left the roomCall.
 
       ```javascript
-      event = {participant: Participant}
+      event = { participant: Participant }
       ```
 
   - [`PARTICIPANT_CAMERA_VIDEO_ADDED`](./CallsApiEvent#participant-camera-video-added) -
@@ -1122,14 +1122,14 @@ Configures the event handler for room call events.
     object representing the participant and their camera video stream.
 
       ```javascript
-      event = {participant: Participant, stream: MediaStream}
+      event = { participant: Participant, stream: MediaStream }
       ```
 
   - [`PARTICIPANT_CAMERA_VIDEO_REMOVED`](./CallsApiEvent#participant-camera-video-removed) -
     A [`Participant`](./Participant) object representing the participant that removed their camera video.
 
       ```javascript
-      event = {participant: Participant}
+      event = { participant: Participant }
       ```
 
   - [`PARTICIPANT_SCREEN_SHARE_ADDED`](./CallsApiEvent#participant-screen-share-added) -
@@ -1137,14 +1137,14 @@ Configures the event handler for room call events.
     object representing the participant and their screen share stream.
 
       ```javascript
-      event = {participant: Participant, stream: MediaStream}
+      event = { participant: Participant, stream: MediaStream }
       ```
 
   - [`PARTICIPANT_SCREEN_SHARE_REMOVED`](./CallsApiEvent#participant-screen-share-removed) -
     A [`Participant`](./Participant) object representing the participant that removed their screen share.
 
       ```javascript
-      event = {participant: Participant}
+      event = { participant: Participant }
       ```
 
   - [`ROOM_REJOINING`](./CallsApiEvent#room-rejoining) - No additional data is provided in the
@@ -1160,9 +1160,16 @@ Configures the event handler for room call events.
     [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
     the reconnected room call.
 
-    ```javascript
-    event = {id: string, name: string, participants: Participant[], stream: MediaStream}
-    ```
+      ```javascript
+      event = { id: string, name: string, participants: Participant[], stream: MediaStream }
+      ```
+
+  - [`PARTICIPANT_NETWORK_QUALITY_CHANGED`](./CallsApiEvent#participant-network-quality-changed) - An object containing a [NetworkQuality](./NetworkQuality) and a [Participant](./Participant) object
+    is received in the event describing the network quality of a participant.
+
+      ```javascript
+      event = { participant: Participant, networkQuality: NetworkQuality }
+      ```
 
 ### Returns
 

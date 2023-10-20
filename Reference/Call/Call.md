@@ -593,7 +593,7 @@ Configures the event handler for call events.
       being played is received in the event object.
 
       ```javascript
-      event = {stream: MediaStream}
+      event = { stream: MediaStream }
       ```
 
   - [`ESTABLISHED`](./CallsApiEvent#established) -
@@ -601,7 +601,7 @@ Configures the event handler for call events.
       the call is received in the event object.
 
       ```javascript
-      event = {stream: MediaStream}
+      event = { stream: MediaStream }
       ```
 
   - [`HANGUP`](./CallsApiEvent#hangup) - A received [`ErrorCode`](./ErrorCode) object provides details about the reason
@@ -609,28 +609,28 @@ Configures the event handler for call events.
     of the call's audio statistics.
 
       ```javascript
-      event = {errorCode: ErrorCode, totalMediaStats: TotalMediaStats}
+      event = { errorCode: ErrorCode, totalMediaStats: TotalMediaStats }
       ```
 
   - [`ERROR`](./CallsApiEvent#error) - A received [`ErrorCode`](./ErrorCode) object provides details about the reason
     for the error occurrence.
 
       ```javascript
-      event = {errorCode: ErrorCode}
+      event = { errorCode: ErrorCode }
       ```
 
   - [`NETWORK_QUALITY_CHANGED`](./CallsApiEvent#network-quality-changed) - A [NetworkQuality](./NetworkQuality) object
       is received in the event describing the network quality of a local participant.
 
       ```javascript
-      event = NetworkQuality
+      event = { networkQuality: NetworkQuality }
       ```
 
   - [`REMOTE_NETWORK_QUALITY_CHANGED`](./CallsApiEvent#remote-network-quality-changed) - A [NetworkQuality](./NetworkQuality) object
       is received in the event describing the network quality of a remote participant.
 
       ```javascript
-      event = NetworkQuality
+      event = { networkQuality: NetworkQuality }
       ```
 
 ### Returns
