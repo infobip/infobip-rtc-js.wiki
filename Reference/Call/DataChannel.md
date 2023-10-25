@@ -86,4 +86,8 @@ dataChannel.on(DataChannelEvent.TEXT_DELIVERED_EVENT, (event) => {
 dataChannel.on(DataChannelEvent.TEXT_RECEIVED_EVENT, (event) => {
     console.log(`Received text ${event.text} from ${event.from.identifier}.`)
 });
+
+dataChannel.on(DataChannelEvent.BROADCAST_TEXT_RECEIVED_EVENT, (event) => {
+    console.log(`Received broadcast: ${event.text}`)
+})
 ```
