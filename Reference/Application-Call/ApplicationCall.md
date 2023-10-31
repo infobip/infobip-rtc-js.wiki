@@ -26,7 +26,7 @@
 - [`dataChannel(): DataChannel`](#data-channel)
 - [`cameraOrientation(): CameraOrientation`](#camera-orientation)
 - [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
-- [`lowDatMode(enabled: boolean): void`](#low-data-mode)
+- [`audioQualityMode(audioQualityMode: AudioQualityMode): void`](#audio-quality-mode)
 - [`setReconnectHandler(reconnectHandler: ReconnectHandler): void`](#set-reconnect-handler)
 - [`hangup(): void`](#hangup)
 
@@ -1169,18 +1169,17 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="low-data-mode"></a>
+<a name="audio-quality-mode"></a>
 
-## `lowDataMode(enabled)`
+## `audioQualityMode(audioQualityMode)`
 
 ### Description
 
-Sets data consumption for audio calls based on the `enabled` argument.
-If `enabled` is set to `true`, audio quality will worsen, as data consumption will be lower.
+Sets the audio quality mode to a given enum value.
 
 ### Arguments
 
-- [`enabled`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - boolean value which sets the data consumption mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
+- [`audioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio quality mode.
 
 ### Returns
 
@@ -1191,7 +1190,7 @@ If `enabled` is set to `true`, audio quality will worsen, as data consumption wi
 ```javascript
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', ApplicationCallOptions.builder().setVideo(true).build());
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
-    applicationCall.lowDataMode(true)
+    applicationCall.audioQualityMode(AudioQualityMode.LOW_DATA)
 });
 ```
 

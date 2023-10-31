@@ -1,6 +1,6 @@
 - [`static builder(): AudioOptionsBuilder`](#builder)
 - [`audioFilterFactory(): AudioFilterFactory`](#audio-filter-factory)
-- [`lowDataMode(): boolean`](#low-data-mode)
+- [`audioQualityMode(): AudioQualityMode`](#audio-quality-mode)
 
 \
 \
@@ -54,13 +54,13 @@ let audioFilterFactory = audioOptions.audioFilterFactory;
 
 \
 \
-<a name="low-data-mode"></a>
+<a name="audio-quality-mode"></a>
 
-## `lowDataMode()`
+## `audioQualityMode()`
 
 ### Description
 
-Getter for the `lowDataMode` field.
+Getter for the `audioQualityMode` field.
 
 ### Arguments
 
@@ -68,13 +68,12 @@ Getter for the `lowDataMode` field.
 
 ### Returns
 
-- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of
-  the `lowDataMode` field representing whether low data consumption mode for audio has been set. If low data mode is
-  enabled, audio quality will be poorer, as less data will be consumed.
+- [`AudioQualityMode`](./AudioQualityMode) - Enum value of the `audioQualityMode` field that represents how data 
+  consumption affects audio quality.
 
 ### Example
 
 ```javascript
-let audioOptions = AudioOptions.builder().setLowDataMode(true).build();
-let lowDataMode = audioOptions.lowDataMode;
+let audioOptions = AudioOptions.builder().setAudioQualityMode(AudioQualityMode.LOW_DATA).build();
+let audioQualityMode = audioOptions.audioQualityMode;
 ```

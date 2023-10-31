@@ -16,7 +16,7 @@
 - [`setAudioFilter(audioFilter: AudioFilter): Promise<void>`](#set-audio-filter)
 - [`audioFilter(): AudioFilter`](#audio-filter)
 - [`clearAudioFilter(): Promise<void>`](#clear-audio-filter)
-- [`lowDataMode(enabled: boolean): void`](#low-data-mode)
+- [`audioQualityMode(audioQualityMode: AudioQualityMode): void`](#audio-quality-mode)
 - [`on(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
 
 \
@@ -537,18 +537,17 @@ webrtcCall.clearAudioFilter();
 
 \
 \
-<a name="low-data-mode"></a>
+<a name="audio-quality-mode"></a>
 
-## `lowDataMode(enabled)`
+## `audioQualityMode(audioQualityMode)`
 
 ### Description
 
-Sets data consumption for audio calls based on the `enabled` argument.
-If `enabled` is set to `true`, audio quality will worsen, as data consumption will be lower.
+Sets the audio quality mode to a given enum value.
 
 ### Arguments
 
-- [`enabled`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - boolean value which sets the data consumption mode. If set to `true`, data consumption will be lowered, if set to `false`, data consumption will be back to default.
+- [`audioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio quality mode.
 
 ### Returns
 
@@ -560,7 +559,7 @@ If `enabled` is set to `true`, audio quality will worsen, as data consumption wi
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
-    webrtcCall.lowDataMode(true)
+    webrtcCall.audioQualityMode(AudioQualityMode.LOW_DATA)
 });
 ```
 
