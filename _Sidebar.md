@@ -69,6 +69,9 @@
 - [PhoneCallRecordingType](PhoneCallRecordingType)
 - [ViberCallRecordingType](ViberCallRecordingType)
 
+- [DisplayOptions](DisplayOptions)
+- [DisplaySurface](DisplaySurface)
+
 - [DeclineOptions](DeclineOptions)
 - [DeclineOptionsBuilder](DeclineOptionsBuilder)
 

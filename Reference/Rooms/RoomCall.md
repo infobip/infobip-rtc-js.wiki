@@ -13,6 +13,8 @@
 - [`cameraVideo(cameraVideo: boolean): Promise<void>`](#camera-video)
 - [`hasCameraVideo(): boolean`](#has-camera-video)
 - [`screenShare(screenShare: boolean): Promise<void>`](#screen-share)
+- [`startScreenShare(displayOptions?: DisplayOptions): Promise<void>`](#start-screen-share)
+- [`stopScreenShare(): Promise<void>`](#stop-screen-share)
 - [`hasScreenShare(): boolean`](#has-screen-share)
 - [`setAudioInputDevice(deviceId: string): Promise<void>`](#set-audio-input-device)
 - [`setVideoInputDevice(deviceId: string): Promise<void>`](#set-video-input-device)
@@ -453,12 +455,14 @@ console.log(`Joining room ${roomCall.hasLocalVideo() ? 'with' : 'without'} video
 
 ## `screenShare(screenShare)`
 
+> **_Please note that this method is being deprecated. Instead, You can use the [`startScreenShare`](#start-screen-share) and [`stopScreenShare`](#stop-screen-share) methods._**
+
 ### Description
 
 Toggles sharing the screen during the room call.
 
-After one participant in the call toggles this option and starts sharing their screen, the `updated` event will be
-triggered on both sides.
+After one participant in the call starts sharing their screen, the `screen-share-added` event will be triggered on their side, and `participant-screen-share-added` event will be triggered for other participants in the call.
+After one participant in the call stops sharing their screen, the `screen-share-removed` event will be triggered on their side, and `participant-screen-share-removed` event will be triggered for other participants in the call.
 
 This method is not available in mobile versions of browsers.
 
@@ -483,6 +487,85 @@ roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
 });
 roomCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
     console.log('Started sharing screen');
+})
+```
+
+\
+\
+<a name="start-screen-share"></a>
+
+## `startScreenShare(displayOptions)`
+
+### Description
+
+Starts sharing the screen during the call and optionally provides the ability to control surfaces which can be shared.
+
+After one participant in the call starts sharing their screen, the `screen-share-added` event will be triggered on their side, and `participant-screen-share-added` event will be triggered for other participants in the call.
+
+This method is not available in mobile versions of browsers.
+
+Additionally, screenshare control is not available on all web browsers. Before attempting to use this feature, please consult the [`browser compatibility table`](https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackSettings/displaySurface#browser_compatibility).
+
+### Arguments
+
+- `displayOptions`: [`DisplayOptions`](./DisplayOptions) -
+  Optional argument which provides control over surfaces that can be shared during the call.
+  If not provided, no restrictions on display surfaces that can be shared are set.
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves to `void`.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
+let displayOptions: DisplayOptions = {allowedDisplayOptions: ["window", "monitor"]}
+roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
+  roomCall.startScreenShare(displayOptions)
+        .catch(error => console.log("Error: {}", error));
+});
+roomCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
+    console.log('Started sharing screen');
+})
+```
+
+\
+\
+<a name="stop-screen-share"></a>
+
+## `stopScreenShare()`
+
+### Description
+
+Stops sharing the screen during the call.
+
+After one participant in the call stops sharing their screen, the `screen-share-removed` event will be triggered on their side, and `participant-screen-share-removed` event will be triggered for other participants in the call.
+
+This method is not available in mobile versions of browsers.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves to `void`.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
+roomCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
+  roomCall.stopScreenShare()
+        .catch(error => console.log("Error: {}", error));
+});
+roomCall.on(CallsApiEvent.SCREEN_SHARE_REMOVED, _ => {
+    console.log('Stopped sharing screen');
 })
 ```
 

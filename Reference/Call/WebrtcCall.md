@@ -7,7 +7,9 @@
 - [`cameraVideo(cameraVideo: boolean): Promise<void>`](#camera-video)
 - [`hasCameraVideo(): boolean`](#has-camera-video)
 - [`hasRemoteCameraVideo(): boolean`](#has-remote-camera-video)
-- [`screenShare(screenShare: boolean): Promise<void>`](#share-screen)
+- [`screenShare(screenShare: boolean): Promise<void>`](#screen-share)
+- [`startScreenShare(displayOptions?: DisplayOptions): Promise<void>`](#start-screen-share)
+- [`stopScreenShare(): Promise<void>`](#stop-screen-share)
 - [`hasScreenShare(): boolean`](#has-screen-share)
 - [`hasRemoteScreenShare(): boolean`](#has-remote-screen-share)
 - [`setVideoInputDevice(deviceId: string): Promise<void>`](#set-video-input-device)
@@ -222,9 +224,11 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="share-screen"></a>
+<a name="screen-share"></a>
 
 ## `screenShare(screenShare)`
+
+> **_Please note that this method is being deprecated. Instead, You can use the [`startScreenShare`](#start-screen-share) and [`stopScreenShare`](#stop-screen-share) methods._**
 
 ### Description
 
@@ -253,6 +257,85 @@ webrtcCall.on('established', _ => {
 });
 webrtcCall.on('screen-share-added', _ => {
     console.log('Started sharing screen');
+})
+```
+
+\
+\
+<a name="start-screen-share"></a>
+
+## `startScreenShare(displayOptions)`
+
+### Description
+
+Starts sharing the screen during the call and optionally provides the ability to control surfaces which can be shared.
+
+After one participant in the call starts sharing their screen, the `screen-share-added` event will be triggered on their side, and `remote-screen-share-added` event will be triggered on the remote side.
+
+This method is not available in mobile versions of browsers.
+
+### Arguments
+
+- `displayOptions`: [`DisplayOptions`](./DisplayOptions) -
+  Optional argument which provides control over surfaces that can be shared during the call.
+  If not provided, no restrictions on display surfaces that can be shared are set.
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves to `void`.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+let displayOptions: DisplayOptions = {allowedDisplayOptions: ["window", "monitor"]}
+webrtcCall.on('established', _ => {
+    webrtcCall.startScreenShare(displayOptions)
+        .catch(error => console.log("Error: {}", error));
+});
+webrtcCall.on('screen-share-added', _ => {
+    console.log('Started sharing screen');
+})
+```
+
+\
+\
+<a name="stop-screen-share"></a>
+
+## `stopScreenShare()`
+
+### Description
+
+Stops sharing the screen during the call.
+
+After one participant in the call stops sharing their screen, the `screen-share-removed` event will be triggered on their side, and `remote-screen-share-removed` event will be triggered on the remote side.
+
+This method is not available in mobile versions of browsers.
+
+Additionally, screenshare control is not available on all web browsers. Before attempting to use this feature, please consult the [`browser compatibility table`](https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackSettings/displaySurface#browser_compatibility).
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
+  that resolves to `void`.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+webrtcCall.on('screen-share-added', _ => {
+    webrtcCall.stopScreenShare()
+        .catch(error => console.log("Error: {}", error));
+});
+webrtcCall.on('screen-share-removed', _ => {
+    console.log('Stopped sharing screen');
 })
 ```
 
