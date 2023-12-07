@@ -1245,11 +1245,20 @@ Configures the event handler for room call events.
       ```javascript
       event = { id: string, name: string, participants: Participant[], stream: MediaStream }
       ```
-
-  - [`PARTICIPANT_NETWORK_QUALITY_CHANGED`](./CallsApiEvent#participant-network-quality-changed) - An object containing a [NetworkQuality](./NetworkQuality) and a [Participant](./Participant) object
-    is received in the event describing the network quality of a participant.
+    
+  - [`NETWORK_QUALITY_CHANGED`](./CallsApiEvent#network-quality-changed) - An event containing a 
+    [NetworkQuality](./NetworkQuality) and a [CurrentMediaStats](./CurrentMediaStats) objects provides details on the 
+    network quality of a local participant and its corresponding media stats.
 
       ```javascript
+      event = { networkQuality: NetworkQuality, currentMediaStats: CurrentMediaStats }
+      ```
+
+  - [`PARTICIPANT_NETWORK_QUALITY_CHANGED`](./CallsApiEvent#participant-network-quality-changed) - An event containing 
+    a [NetworkQuality](./NetworkQuality) and a [Participant](./Participant) objects provides details on the network quality 
+    specifically for a given participant.
+
+      ```javascript 
       event = { participant: Participant, networkQuality: NetworkQuality }
       ```
 
@@ -1326,5 +1335,13 @@ roomCall.on(CallsApiEvent.ROOM_REJOINED, function (event) {
   $('#remoteAudio').srcObject = event.stream;
   var participants = event.participants.map(participant => participant.endpoint.identifier).join(", ");
   console.log(`You have successfully rejoined the room with ${event.participants.length} participants: ${participants}!`);
+});
+
+roomCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
+  console.log(`Local network quality is: ${NetworkQuality[event.networkQuality]}`);
+});
+
+roomCall.on(CallsApiEvent.PARTICIPANT_NETWORK_QUALITY_CHANGED, (event) => {
+  console.log(`Network quality of ${event.participant.endpoint.identifier} is: ${NetworkQuality[event.networkQuality]}`);
 });
 ```

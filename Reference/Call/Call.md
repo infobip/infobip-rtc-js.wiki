@@ -618,20 +618,6 @@ Configures the event handler for call events.
       event = { errorCode: ErrorCode }
       ```
 
-  - [`NETWORK_QUALITY_CHANGED`](./CallsApiEvent#network-quality-changed) - A [NetworkQuality](./NetworkQuality) object
-      is received in the event describing the network quality of a local participant.
-
-      ```javascript
-      event = { networkQuality: NetworkQuality }
-      ```
-
-  - [`REMOTE_NETWORK_QUALITY_CHANGED`](./CallsApiEvent#remote-network-quality-changed) - A [NetworkQuality](./NetworkQuality) object
-      is received in the event describing the network quality of a remote participant.
-
-      ```javascript
-      event = { networkQuality: NetworkQuality }
-      ```
-
 ### Returns
 
 - `N/A`
@@ -642,28 +628,22 @@ Let's assume you have an audio HTML element with the id `callAudio`.
 
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let webrtcCall = infobipRTC.callWebrtc('alice');
+let phoneCall = infobipRTC.callPhone('41793026727');
 
-webrtcCall.on(CallsApiEvent.RINGING, () => {
+phoneCall.on(CallsApiEvent.RINGING, () => {
     console.log('Ringing...');
 });
-webrtcCall.on(CallsApiEvent.EARLY_MEDIA, (event) => {
+phoneCall.on(CallsApiEvent.EARLY_MEDIA, (event) => {
     console.log('Ringtone playing...');
     $('#callAudio').srcObject = event.stream;
 });
-webrtcCall.on(CallsApiEvent.ESTABLISHED, (event) => {
+phoneCall.on(CallsApiEvent.ESTABLISHED, (event) => {
     $('#callAudio').srcObject = event.stream;
 });
-webrtcCall.on(CallsApiEvent.HANGUP, (event) => {
+phoneCall.on(CallsApiEvent.HANGUP, (event) => {
     console.log(`Call finished. Status: ${event.errorCode.name}`);
 });
-webrtcCall.on(CallsApiEvent.ERROR, (event) => {
+phoneCall.on(CallsApiEvent.ERROR, (event) => {
     console.log(`An error has occurred. Error: ${event.errorCode.name}`);
-});
-webrtcCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
-    console.log(`Local network quality is: ${NetworkQuality[event]}`);
-});
-webrtcCall.on(CallsApiEvent.REMOTE_NETWORK_QUALITY_CHANGED, (event) => {
-    console.log(`Remote network quality is: ${NetworkQuality[event]}`);
 });
 ```

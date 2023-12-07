@@ -1,27 +1,46 @@
-To provide better feedback during RTC calls with other users, you can subscribe to network quality events.
+To provide better feedback during RTC calls, you can subscribe to network quality events.
 
-These events are used to inform the user of their local network quality as well as the network quality of the user they
-are connected to. With such information, it is possible to determine when call quality is being affected by
-deteriorating network quality, be it locally or remotely.
+These events are used to inform the user on both their local network quality and that of the remote participants. By
+receiving this information, users can understand how call quality may be impacted by fluctuations in network quality,
+whether it is on their end or that of the remote participants.
 
-To use these events, one must subscribe to the `NETWORK_QUALITY_CHANGED` event for the local network quality events
-and `REMOTE_NETWORK_QUALITY_CHANGED` event for the remote network quality events. This is possible by using
-the [`on`](./Call#on-call) method on the [`Call`](./Call) object which can be seen in the following example:
+To utilize these events, it is essential to subscribe to the `NETWORK_QUALITY_CHANGED` event for the updates on the 
+local network quality and `PARTICIPANT_NETWORK_QUALITY_CHANGED` event for the updates on the network quality of the 
+remote participants. You can achieve this by using the `on` method on the instance of either the 
+[`ApplicationCall`](./ApplicationCall) or the [`RoomCall`](./RoomCall), as demonstrated in the following example:
 
 ```javascript
-let webrtcCall = infobipRTC.call('alice');
-webrtcCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, event => console.log(NetworkQuality[event]));
-webrtcCall.on(CallsApiEvent.REMOTE_NETWORK_QUALITY_CHANGED, event => console.log(NetworkQuality[event]));
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
+
+applicationCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, event => 
+    console.log(`Local network quality is: ${NetworkQuality[event.networkQuality]}`)
+);
+applicationCall.on(CallsApiEvent.PARTICIPANT_NETWORK_QUALITY_CHANGED, event => 
+    console.log(`Network quality of ${event.participant.endpoint.identifier} is: ${NetworkQuality[event.networkQuality]}`)
+);
 ```
 
-It needs to be noted that remote network quality events are only available during calls that are initiated with
-the [`callWebrtc`](./InfobipRTC#callWebrtc) method, while the local network quality events can be used during all calls originating
-from WebRTC.
+Similarly, updates on the network quality are available for the [`WebrtcCall`](./WebrtcCall). However, to utilize these 
+events, it is essential to subscribe to the `REMOTE_NETWORK_QUALITY_CHANGED` event instead of the 
+`PARTICIPANT_NETWORK_QUALITY_CHANGED` event, as demonstrated in the following example:
 
-Both of these events contain a [`NetworkQuality`](./NetworkQuality) object which is an enum that describes the quality
-of the network in five levels ranging from [`BAD`](./NetworkQuality#bad) to [`EXCELLENT`](./NetworkQuality#excellent).
-The numerical values of these enums are from 1 to 5, the latter being the best quality correlating
-to [`EXCELLENT`](./NetworkQuality#excellent).
+```javascript
+let webrtCall = infobipRTC.callWebrtc('alice');
 
-It is worth noting that the network quality is highly dependent on your demands. A network that can have an excellent
-quality during a voice call might drop to fair quality while using video.
+webrtCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, event => 
+    console.log(`Local network quality is: ${NetworkQuality[event.networkQuality]}`)
+);
+webrtCall.on(CallsApiEvent.REMOTE_NETWORK_QUALITY_CHANGED, event =>
+    console.log(`Remote network quality is: ${NetworkQuality[event.networkQuality]}`)
+);
+```
+
+Additionally, the local network quality events are available for both the [`PhoneCall`](./PhoneCall) and the 
+[`ViberCall`](./ViberCall).
+
+Each of these events includes a [`NetworkQuality`](./NetworkQuality) object which is an enum that describes the network quality
+in five levels, ranging from [`BAD`](./NetworkQuality#bad) to [`EXCELLENT`](./NetworkQuality#excellent). The numerical values of these enums span from 1 to 5, 
+the latter being the best quality correlating to [`EXCELLENT`](./NetworkQuality#excellent).
+
+It is important to recognize that the network quality is highly dependent on the specific use-case demands. A network 
+of an excellent quality during a voice call might experience a drop to a fair quality once video is enabled.

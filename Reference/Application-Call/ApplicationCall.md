@@ -289,10 +289,19 @@ Configures the event handler for application call events.
       event = { stream: MediaStream }
       ```
 
-  - [`PARTICIPANT_NETWORK_QUALITY_CHANGED`](./CallsApiEvent#participant-network-quality-changed) - An object containing a [NetworkQuality](./NetworkQuality) and a [Participant](./Participant) object
-    is received in the event describing the network quality of a participant.
+  - [`NETWORK_QUALITY_CHANGED`](./CallsApiEvent#network-quality-changed) - An event containing a
+    [NetworkQuality](./NetworkQuality) and a [CurrentMediaStats](./CurrentMediaStats) objects provides details on the
+    network quality of a local participant and its corresponding media stats.
 
       ```javascript
+      event = { networkQuality: NetworkQuality, currentMediaStats: CurrentMediaStats }
+      ```
+
+  - [`PARTICIPANT_NETWORK_QUALITY_CHANGED`](./CallsApiEvent#participant-network-quality-changed) - An event containing
+    a [NetworkQuality](./NetworkQuality) and a [Participant](./Participant) objects provides details on the network quality
+    specifically for a given participant.
+
+      ```javascript 
       event = { participant: Participant, networkQuality: NetworkQuality }
       ```
     
@@ -356,6 +365,14 @@ applicationCall.on(CallsApiEvent.RECONNECTING, function (event) {
 applicationCall.on(CallsApiEvent.RECONNECTED, function (event) {
     $('#remoteAudio').srcObject = event.stream;
     console.log(`You have successfully reconnected the call!`);
+});
+
+applicationCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
+    console.log(`Local network quality is: ${NetworkQuality[event.networkQuality]}`);
+});
+
+applicationCall.on(CallsApiEvent.PARTICIPANT_NETWORK_QUALITY_CHANGED, (event) => {
+    console.log(`Network quality of ${event.participant.endpoint.identifier} is: ${NetworkQuality[event.networkQuality]}`);
 });
 ```
 

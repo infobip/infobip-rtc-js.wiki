@@ -813,6 +813,21 @@ Configures the event handler for call events.
       event = {}
       ```
 
+  - [`NETWORK_QUALITY_CHANGED`](./CallsApiEvent#network-quality-changed) - An event containing a
+    [NetworkQuality](./NetworkQuality) and a [CurrentMediaStats](./CurrentMediaStats) objects provides details on the
+    network quality of a local participant and its corresponding media stats.
+
+      ```javascript
+      event = { networkQuality: NetworkQuality, currentMediaStats: CurrentMediaStats }
+      ```
+
+  - [`REMOTE_NETWORK_QUALITY_CHANGED`](./CallsApiEvent#remote-network-quality-changed) - An event containing a 
+    [NetworkQuality](./NetworkQuality) object provides details on the network quality of a remote participant
+
+      ```javascript
+      event = { networkQuality: NetworkQuality }
+      ```
+
 ### Returns
 
 - `N/A`
@@ -859,5 +874,11 @@ webrtcCall.on(CallsApiEvent.REMOTE_MUTED, (event) => {
 });
 webrtcCall.on(CallsApiEvent.REMOTE_UNMUTED, (event) => _ => {
     console.log(`Remote user is unmuted`);
+});
+webrtcCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
+    console.log(`Local network quality is: ${NetworkQuality[event.networkQuality]}`);
+});
+webrtcCall.on(CallsApiEvent.REMOTE_NETWORK_QUALITY_CHANGED, (event) => {
+    console.log(`Remote network quality is: ${NetworkQuality[event.networkQuality]}`);
 });
 ```
