@@ -618,6 +618,14 @@ Configures the event handler for call events.
       event = { errorCode: ErrorCode }
       ```
 
+  - [`NETWORK_QUALITY_CHANGED`](./CallsApiEvent#network-quality-changed) - An event containing a
+    [NetworkQuality](./NetworkQuality) and a [CurrentMediaStats](./CurrentMediaStats) objects provides details on the
+    network quality of a local participant and its corresponding media stats.
+
+      ```javascript
+      event = { networkQuality: NetworkQuality, currentMediaStats: CurrentMediaStats }
+      ```
+
 ### Returns
 
 - `N/A`
@@ -645,5 +653,8 @@ phoneCall.on(CallsApiEvent.HANGUP, (event) => {
 });
 phoneCall.on(CallsApiEvent.ERROR, (event) => {
     console.log(`An error has occurred. Error: ${event.errorCode.name}`);
+});
+phoneCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
+  console.log(`Local network quality is: ${NetworkQuality[event.networkQuality]}`);
 });
 ```
