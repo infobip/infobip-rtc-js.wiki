@@ -161,7 +161,7 @@ Getter for the `customData` field.
 ### Example
 
 ```javascript
-let applicationCallOptions = ApplicationCallOptions.builder().setCustomData({"city": "New York"}).build();
+let applicationCallOptions = ApplicationCallOptions.builder().setCustomData({'city': 'New York'}).build();
 let customData = applicationCallOptions.customData;
 ```
 

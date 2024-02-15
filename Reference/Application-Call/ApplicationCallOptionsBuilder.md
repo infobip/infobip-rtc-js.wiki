@@ -134,7 +134,7 @@ Setter for the `customData` field.
 
 ```javascript
 let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
-applicationCallOptionsBuilder.setCustomData({"city": "New York"});
+applicationCallOptionsBuilder.setCustomData({'city': 'New York'});
 ```
 
 \

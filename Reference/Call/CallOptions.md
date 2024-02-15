@@ -80,7 +80,7 @@ Getter for the `recordingOptions` field.
 
 ```javascript
 let phoneCallOptionsBuilder = PhoneCallOptions.builder()
-    .setRecordingOptions(new PhoneCallRecordingOptions("AUDIO"))
+    .setRecordingOptions(new PhoneCallRecordingOptions('AUDIO'))
     .build();
 let recordingOptions = phoneCallOptionsBuilder.recordingOptions;
 ```
@@ -107,6 +107,6 @@ Getter for the `customData` field.
 ### Example
 
 ```javascript
-let phoneCallOptionsBuilder = PhoneCallOptions.builder().setCustomData({"city": "New York"}).build();
+let phoneCallOptionsBuilder = PhoneCallOptions.builder().setCustomData({'city': 'New York'}).build();
 let customData = phoneCallOptionsBuilder.customData;
 ```

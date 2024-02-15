@@ -21,7 +21,7 @@ Creates a new instance of `IncomingApplicationCallEvent`.
 ### Example
 
 ```javascript
-let incomingApplicationCallEvent = new IncomingApplicationCallEvent(incomingCall, {"city": "New York"});
+let incomingApplicationCallEvent = new IncomingApplicationCallEvent(incomingCall, {'city': 'New York'});
 ```
 
 \

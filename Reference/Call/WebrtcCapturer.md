@@ -67,6 +67,6 @@ webrtcCall.serverCapturer().takeRemoteScreenshot(videoType)
     .then(fileResponse => {
         console.log(`Screenshot uploaded to the server with id: ${fileResponse.id}, and name: ${fileResponse.name}`);
     }).catch(err => {
-        console.log("There was an error uploading a screenshot to the server!");
+        console.log('There was an error uploading a screenshot to the server!');
     });
 ```

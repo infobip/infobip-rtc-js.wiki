@@ -21,7 +21,7 @@ Returns the identity of the user.
 ### Example
 
 ```javascript
-let currentUser = new User("someIdentity", "someDisplayName");
+let currentUser = new User('someIdentity', 'someDisplayName');
 let currentUserIdentity = currentUser.identity;
 ```
 
@@ -46,6 +46,6 @@ Returns the display name of the user.
 ### Example
 
 ```javascript
-let currentUser = new User("someIdentity", "someDisplayName");
+let currentUser = new User('someIdentity', 'someDisplayName');
 let displayName = currentUser.displayName;
 ```

@@ -200,7 +200,7 @@ let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build(
 
 roomCall.on(CallsApiEvent.ROOM_JOINED, function (event) {
   $('#remoteAudio').srcObject = event.stream;
-  var participants = event.participants.map(participant => participant.endpoint.identifier).join(", ");
+  var participants = event.participants.map(participant => participant.endpoint.identifier).join(', ');
   console.log(`You have joined the room with ${event.participants.length} more participants: ${participants}`);
 });
 

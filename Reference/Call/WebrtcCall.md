@@ -41,6 +41,14 @@ Returns the call options this call was started with.
 
 - [`WebrtcCallOptions`](./WebrtcCallOptions) - Call options the call was started with.
 
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice', WebrtcCallOptions.builder().build());
+console.log(`Call options: ${JSON.stringify(webrtcCall.options())}`);
+```
+
 \
 \
 <a name="custom-data"></a>
@@ -62,8 +70,10 @@ Getter for the `customData` field.
 ### Example
 
 ```javascript
-let webrtcCallOptions = WebrtcCallOptions.builder().setCustomData({"city": "New York"}).build();
-console.log(`WebRTC call with customData options: ${JSON.stringify(webrtcCallOptions.customData)}`);
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCallOptions = WebrtcCallOptions.builder().setCustomData({'city': 'New York'}).build();
+let webrtcCall = infobipRTC.callWebrtc('alice', webrtcCallOptions);
+console.log(`Custom data: ${JSON.stringify(webrtcCall.customData())}`);
 ```
 
 \
@@ -90,7 +100,7 @@ Stop receiving the video media of the remote participant.
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
-    document.addEventListener("visibilitychange", () => {
+    document.addEventListener('visibilitychange', () => {
         if (document.visibilityState !== 'visible') {
             console.log('Browser lost focus, stop showing remote video media.');
             webrtcCall.pauseIncomingVideo();
@@ -123,7 +133,7 @@ Start receiving the video media of the remote participant.
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
-    document.addEventListener("visibilitychange", () => {
+    document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
             console.log('Browser got focus back, start showing remote video media again.');
             webrtcCall.resumeIncomingVideo();
@@ -159,7 +169,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
     webrtcCall.cameraVideo(true)
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -253,7 +263,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on('established', _ => {
     webrtcCall.screenShare(true)
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 webrtcCall.on('screen-share-added', _ => {
     console.log('Started sharing screen');
@@ -290,10 +300,10 @@ This method is not available in mobile versions of browsers.
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let webrtcCall = infobipRTC.callWebrtc('alice');
-let displayOptions: DisplayOptions = {allowedDisplayOptions: ["window", "monitor"]}
+let displayOptions: DisplayOptions = {allowedDisplayOptions: ['window', 'monitor']}
 webrtcCall.on('established', _ => {
     webrtcCall.startScreenShare(displayOptions)
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 webrtcCall.on('screen-share-added', _ => {
     console.log('Started sharing screen');
@@ -332,7 +342,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on('screen-share-added', _ => {
     webrtcCall.stopScreenShare()
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 webrtcCall.on('screen-share-removed', _ => {
     console.log('Stopped sharing screen');
@@ -431,7 +441,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let webrtcCall = infobipRTC.callWebrtc('alice', WebrtcCallOptions.Builder.setVideo(true).build());
 webrtcCall.on('established', _ => {
     webrtcCall.setVideoInputDevice('videoDeviceId')
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -487,7 +497,7 @@ Sets a local camera orientation to the given enum value.
 let webrtcCall = infobipRTC.callWebrtc('alice', WebrtcCallOptions.builder().setVideo(true).build());
 webrtcCall.on('established', _ => {
     webrtcCall.setCameraOrientation(CameraOrientation.BACK)
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -645,7 +655,7 @@ webrtcCall.serverlCapturer().takeRemoteScreenshot(videoType)
     .then(fileResponse => {
         console.log(`Screenshot uploaded to the server with id: ${fileResponse.id}, and name: ${fileResponse.name}`);
     }).catch(err => {
-        console.log("There was an error uploading a screenshot to the server!");
+        console.log('There was an error uploading a screenshot to the server!');
     });
 ```
 
@@ -674,7 +684,7 @@ call.
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let webrtcCall = infobipRTC.callWebrtc('alice', WebrtcCallOptions.builder().setDataChannel(true).build());
 
-webrtcCall.dataChannel().send("Hello world!", webrtcCall.counterpart())
+webrtcCall.dataChannel().send('Hello world!', webrtcCall.counterpart())
     .then(id => {
         console.log(`Sent text with id: ${id} to ${webrtcCall.counterpart().identifier}`)
     });

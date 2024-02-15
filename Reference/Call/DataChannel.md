@@ -33,7 +33,7 @@ infobipRTC.connect();
 
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().setDataChannel(true).build());
 roomCall.dataChannel()
-    .send("Hello world!")
+    .send('Hello world!')
     .then(id => console.log(`Sent text with id: ${id}`));
 ```
 
@@ -87,7 +87,7 @@ let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().setDat
 let dataChannel = roomCall.dataChannel();
 
 dataChannel.on(DataChannelEvent.TEXT_DELIVERED_EVENT, (event) => {
-    let delivered = event.delivered ? "delivered" : "not delivered";
+    let delivered = event.delivered ? 'delivered' : 'not delivered';
     console.log(`Text with id ${event.id} was ${delivered}.`);
 })
 

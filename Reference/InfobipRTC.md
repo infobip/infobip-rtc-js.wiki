@@ -407,7 +407,7 @@ infobipRTC.getAudioInputDevices()
     .then(devices => {
         devices.forEach(device => console.log(device.label));
     })
-    .catch(error => console.error(error.message));
+    .catch(error => console.error(`Error: ${error.message}`));
 ```
 
 \
@@ -438,7 +438,7 @@ infobipRTC.getAudioOutputDevices()
     .then(devices => {
         devices.forEach(device => console.log(device.label));
     })
-    .catch(error => console.error(error.message));
+    .catch(error => console.error(`Error: ${error.message}`));
 ```
 
 \
@@ -469,7 +469,7 @@ infobipRTC.getVideoInputDevices()
     .then(devices => {
         devices.forEach(device => console.log(device.label));
     })
-    .catch(error => console.error(error.message));
+    .catch(error => console.error(`Error: ${error.message}`));
 ```
 
 \

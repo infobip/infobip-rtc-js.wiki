@@ -63,6 +63,14 @@ Returns the call options this call was started with.
 
 - [`CallOptions`](./CallOptions) - Call options the call was started with.
 
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice', WebrtcCallOptions.builder().build());
+console.log(`Call options: ${JSON.stringify(webrtcCall.options())}`);
+```
+
 \
 \
 <a name="status"></a>
@@ -86,7 +94,7 @@ Returns current call status.
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let webrtcCall = infobipRTC.callWebrtc('alice');
-console.log(`WebRTC call status: ${webrtcCall.status()}`);
+console.log(`Call status: ${webrtcCall.status()}`);
 ```
 
 \
@@ -115,9 +123,10 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on(CallsApiEvent.HANGUP, _ => {
     let durationInSeconds = webrtcCall.duration();
-    let seconds = ('0' + Math.floor(durationInSeconds % 60)).slice(-2);
-    let minutes = ('0' + (Math.floor(durationInSeconds / 60) % 60)).slice(-2);
-    let hours = ('0' + Math.floor(durationInSeconds / 3600)).slice(-2);
+    let seconds = `${String(Math.floor(durationInSeconds % 60)).padStart(2, '0')}`;
+    let minutes = `${String(Math.floor(durationInSeconds / 60) % 60).padStart(2, '0')}`;
+    let hours = `${String(Math.floor(durationInSeconds / 3600)).padStart(2, '0')}`;
+               
     console.log(`Duration: ${hours}:${minutes}:${seconds}`);
 });
 ```
@@ -239,7 +248,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
     webrtcCall.mute(true)
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -269,7 +278,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
     webrtcCall.mute(true);
-    let muted = webrtcCall.muted() ? "muted" : "not muted";
+    let muted = webrtcCall.muted() ? 'muted' : 'not muted';
     console.log(`Audio is ${muted}`);
 });
 ```
@@ -302,7 +311,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
     webrtcCall.sendDTMF('1')
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -330,7 +339,7 @@ Returns the endpoint from which the call originated.
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
-    console.log("Source of currently established call: {}", webrtcCall.source().identifier);
+    console.log(`Source of the currently established call: ${webrtcCall.source().identifier}`);
 });
 ```
 
@@ -358,7 +367,7 @@ Returns the endpoint that received the call.
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
-    console.log("Destination of currently established call: {}", webrtcCall.destination().identifier);
+    console.log(`Destination of the currently established call: ${webrtcCall.destination().identifier}`);
 });
 ```
 
@@ -386,7 +395,7 @@ Returns the remote endpoint relating to this call. This isn't dependent on where
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
-    console.log("Remote side of currently established call: {}", webrtcCall.counterpart().identifier);
+    console.log(`Remote side of the currently established call: ${webrtcCall.counterpart().identifier}`);
 });
 ```
 
@@ -446,7 +455,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
     webrtcCall.setAudioInputDevice('audioDeviceId')
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 

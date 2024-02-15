@@ -8,8 +8,8 @@ Defined as a map in which the keys and values are of type
 ### Example
 
 ```javascript
-let customData: CustomData = { 
-    "city": "New York",
-    "country": "USA"
+let customData: CustomData = {
+    'city': 'New York',
+    'country': 'USA'
 }
 ```

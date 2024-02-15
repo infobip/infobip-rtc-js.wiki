@@ -1,5 +1,6 @@
 - [`id(): string`](#id)
 - [`options(): RoomCallOptions`](#options)
+- [`customData(): CustomData`](#custom-data)
 - [`name(): string`](#name)
 - [`status(): CallStatus`](#status)
 - [`duration(): number`](#duration)
@@ -82,7 +83,34 @@ Returns the options this room call was started with.
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
-let roomCallOptions = roomCall.options();
+console.log(`Room call options: ${JSON.stringify(roomCall.options())}`);
+```
+
+\
+\
+<a name="custom-data"></a>
+
+## `customData()`
+
+### Description
+
+Getter for the `customData` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`CustomData`](./CustomData) - Value of the `customData` field that is defined as an object of key-value `string` pairs.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let roomCallOptions = RoomCallOptions.builder().setCustomData({'city': 'New York'}).build();
+let roomCall = infobipRTC.joinRoom('test_room', roomCallOptions);
+console.log(`Custom data: ${JSON.stringify(roomCall.customData())}`);
 ```
 
 \
@@ -108,7 +136,7 @@ Returns the name of the room.
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
-console.log(`Name of the room is: ${roomCall.name()}`)
+console.log(`Room name: ${roomCall.name()}`)
 ```
 
 \
@@ -134,7 +162,7 @@ Returns current status of the room call.
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
-console.log(`Room call status is: ${roomCall.status()}`);
+console.log(`Status: ${roomCall.status()}`);
 ```
 
 \
@@ -160,12 +188,13 @@ Returns the duration of the room call in seconds calculated from the time the ro
 
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let roomCall = infobipRTC.joinRoom('alice');
+let roomCall = infobipRTC.joinRoom('test_room');
 roomCall.on('hangup', _ => {
     let durationInSeconds = roomCall.duration();
-    let seconds = ('0' + Math.floor(durationInSeconds % 60)).slice(-2);
-    let minutes = ('0' + (Math.floor(durationInSeconds / 60) % 60)).slice(-2);
-    let hours = ('0' + Math.floor(durationInSeconds / 3600)).slice(-2);
+    let seconds = `${String(Math.floor(durationInSeconds % 60)).padStart(2, '0')}`;
+    let minutes = `${String(Math.floor(durationInSeconds / 60) % 60).padStart(2, '0')}`;
+    let hours = `${String(Math.floor(durationInSeconds / 3600)).padStart(2, '0')}`;
+
     console.log(`Duration: ${hours}:${minutes}:${seconds}`);
 });
 ```
@@ -195,7 +224,7 @@ Returns the time when the participant joined the room.
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
 roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
-    console.log(`Room join time: ${roomCall.joinTime()}`);
+    console.log(`Join time: ${roomCall.joinTime()}`);
 });
 ```
 
@@ -224,7 +253,7 @@ Returns the time when the participant left the room.
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
 roomCall.on(CallsApiEvent.ROOM_LEFT, _ => {
-    console.log(`Room leave time: ${roomCall.leaveTime()}`);
+    console.log(`Leave time: ${roomCall.leaveTime()}`);
 });
 ```
 
@@ -255,7 +284,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
 roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
   roomCall.mute(true)
-          .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -386,7 +415,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().builder());
 roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
     roomCall.sendDTMF('1')
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -417,7 +446,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
 roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
     roomCall.cameraVideo(true)
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -483,7 +512,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
 roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
     roomCall.screenShare(true)
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 roomCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
     console.log('Started sharing screen');
@@ -522,10 +551,10 @@ Additionally, screenshare control is not available on all web browsers. Before a
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
-let displayOptions: DisplayOptions = {allowedDisplayOptions: ["window", "monitor"]}
+let displayOptions: DisplayOptions = {allowedDisplayOptions: ['window', 'monitor']}
 roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
   roomCall.startScreenShare(displayOptions)
-        .catch(error => console.log("Error: {}", error));
+      .catch(error => console.log(`Error: ${error}`));
 });
 roomCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
     console.log('Started sharing screen');
@@ -562,7 +591,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
 roomCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
   roomCall.stopScreenShare()
-        .catch(error => console.log("Error: {}", error));
+      .catch(error => console.log(`Error: ${error}`));
 });
 roomCall.on(CallsApiEvent.SCREEN_SHARE_REMOVED, _ => {
     console.log('Stopped sharing screen');
@@ -630,7 +659,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
 roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
     roomCall.setAudioInputDevice('audioDeviceId')
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -661,7 +690,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().setVideo(true).build());
 roomCall.on(CallsApiEvent.ESTABLISHED, _ => {
     roomCall.setVideoInputDevice('videoDeviceId')
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -994,7 +1023,7 @@ Sets a local camera orientation to the given enum value.
 let call = infobipRTC.joinRoom('test_room', RoomCallOptions.builder.setVideo(true).build());
 roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
     roomCall.setCameraOrientation(CameraOrientation.BACK)
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -1328,7 +1357,7 @@ roomCall.on(CallsApiEvent.SCREEN_SHARE_REMOVED, function (event) {
 });
 
 roomCall.on(CallsApiEvent.ROOM_REJOINING, function (event) {
-    console.log("Room call is being rejoined, hang tight!");
+    console.log('Room call is being rejoined, hang tight!');
 })
 
 roomCall.on(CallsApiEvent.ROOM_REJOINED, function (event) {
@@ -1338,10 +1367,10 @@ roomCall.on(CallsApiEvent.ROOM_REJOINED, function (event) {
 });
 
 roomCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
-  console.log(`Local network quality is: ${NetworkQuality[event.networkQuality]}`);
+  console.log(`Local network quality: ${NetworkQuality[event.networkQuality]}`);
 });
 
 roomCall.on(CallsApiEvent.PARTICIPANT_NETWORK_QUALITY_CHANGED, (event) => {
-  console.log(`Network quality of ${event.participant.endpoint.identifier} is: ${NetworkQuality[event.networkQuality]}`);
+  console.log(`Network quality of ${event.participant.endpoint.identifier}: ${NetworkQuality[event.networkQuality]}`);
 });
 ```

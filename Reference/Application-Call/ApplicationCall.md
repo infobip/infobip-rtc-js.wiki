@@ -1,5 +1,6 @@
 - [`id(): String`](#id)
-- [`on(applicationCallApiEvent: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
+- [`options(): ApplicationCallOptions`](#options)
+- [`customData(): CustomData`](#custom-data)
 - [`status(): CallStatus`](#status)
 - [`duration(): number`](#duration)
 - [`startTime(): Date`](#start-time)
@@ -31,6 +32,7 @@
 - [`audioQualityMode(audioQualityMode: AudioQualityMode): void`](#audio-quality-mode)
 - [`setReconnectHandler(reconnectHandler: ReconnectHandler): void`](#set-reconnect-handler)
 - [`hangup(): void`](#hangup)
+- [`on(applicationCallApiEvent: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
 
 \
 \
@@ -60,320 +62,55 @@ console.log(`Call ID: ${applicationCall.id()}`);
 
 \
 \
-<a name="on-call"></a>
+<a name="options"></a>
 
-## `on(eventName, eventHandler)`
+## `options()`
 
 ### Description
 
-Configures the event handler for application call events.
+Returns the call options this call was started with.
 
 ### Arguments
 
-- `eventName`: [`CallsApiEvent`](./CallsApiEvent) -
-  Name of the application call event. Allowed values are shown
-  in [`CallsApiEvent`](./CallsApiEvent).
-- `eventHandler`: `CallsEventHandlers` - Function that will be called when specified event occurs, with exactly one parameter being
-  passed to the function containing event information. Depending on the event, the passed parameter will contain a set
-  of fields that will describe the event, namely:
+- `none`
 
-  - [`RINGING`](./CallsApiEvent#ringing) - No additional data is provided in the event object.
-
-      ```javascript
-      event = {}
-      ```
-
-  - [`EARLY_MEDIA`](./CallsApiEvent#early-media) -
-      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media
-      being played is received in the event object.
-
-      ```javascript
-      event = { stream: MediaStream }
-      ```
-
-  - [`ESTABLISHED`](./CallsApiEvent#established) -
-      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
-      the call is received in the event object.
-
-      ```javascript
-      event = { stream: MediaStream }
-      ```
-
-  - [`HANGUP`](./CallsApiEvent#hangup) - A received [`ErrorCode`](./ErrorCode) object provides details about the reason 
-    for the call hang-up, along with a [`TotalMediaStats`](./TotalMediaStats) object that offers a comprehensive summary 
-    of the call's audio statistics.
-
-      ```javascript
-      event = { errorCode: ErrorCode, totalMediaStats: TotalMediaStats }
-      ```
-
-  - [`ERROR`](./CallsApiEvent#error) - A received [`ErrorCode`](./ErrorCode) object provides details about the reason
-    for the error occurrence.
-
-      ```javascript
-      event = { errorCode: ErrorCode }
-      ```
-
-  - [`CAMERA_VIDEO_ADDED`](./CallsApiEvent#camera-video-added) -
-      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
-      the call is received in the event object.
-
-      ```javascript
-      event = { stream: MediaStream }
-      ```
-
-  - [`CAMERA_VIDEO_UPDATED`](./CallsApiEvent#camera-video-updated) -
-      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
-      the call is received in the event object.
-
-      ```javascript
-      event = { stream: MediaStream }
-      ```
-
-  - [`CAMERA_VIDEO_REMOVED`](./CallsApiEvent#camera-video-removed) - No additional data is provided in the
-      event object.
-
-      ```javascript
-      event = {}
-      ```
-
-  - [`SCREEN_SHARE_ADDED`](./CallsApiEvent#screen-share-added) -
-      A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
-      the call is received in the event object.
-
-      ```javascript
-      event = { stream: MediaStream }
-      ```
-
-  - [`SCREEN_SHARE_REMOVED`](./CallsApiEvent#screen-share-removed) - A [`VideoRemovalReason`](./VideoRemovalReason) enum 
-    value giving additional info on the reason for removing the screen share. 
-
-      ```javascript
-      event = { reason: VideoRemovalReason }
-      ```
-
-  - [`CONFERENCE_JOINED`](./CallsApiEvent#conference-joined) - Data containing conference information is
-      received in the event object. It contains conference id, name and array of [`Participant`](./Participant) objects
-      representing the participants that are already in the conference.
-
-      ```javascript
-      event = { id: string, name: string, participants: Participant[] }
-      ```
-
-  - [`CONFERENCE_LEFT`](./CallsApiEvent#conference-left) - A received [`ErrorCode`](./ErrorCode) object provides details 
-    about the reason for the participant leaving the conference.
-
-      ```javascript
-      event = { errorCode: ErrorCode }
-      ```
-
-  - [`PARTICIPANT_JOINING`](./CallsApiEvent#participant-joining) - A [`Participant`](./Participant)
-      object representing the participant joining the conference.
-
-      ```javascript
-      event = { participant: Participant }
-      ```
-
-  - [`PARTICIPANT_JOINED`](./CallsApiEvent#participant-joined) - A [`Participant`](./Participant)
-      object representing the participant that joined the conference.
-
-      ```javascript
-      event = { participant: Participant }
-      ```
-
-  - [`PARTICIPANT_MUTED`](./CallsApiEvent#participant-muted) - A [`Participant`](./Participant)
-      object representing the participant that was muted.
-
-      ```javascript
-      event = { participant: Participant }
-      ```
-
-  - [`PARTICIPANT_UNMUTED`](./CallsApiEvent#participant-unmuted) - A [`Participant`](./Participant)
-      object representing the participant that was unmuted.
-
-      ```javascript
-      event = { participant: Participant }
-      ```
-
-  - [`PARTICIPANT_DEAF`](./CallsApiEvent#participant-deaf) - A [`Participant`](./Participant)
-      object representing the participant that was deafened.
-
-      ```javascript
-      event = { participant: Participant }
-      ```
-
-  - [`PARTICIPANT_UNDEAF`](./CallsApiEvent#participant-undeaf) - A [`Participant`](./Participant)
-      object representing the participant that was undeafened.
-
-      ```javascript
-      event = { participant: Participant }
-      ```
-
-  - [`PARTICIPANT_STARTED_TALKING`](./CallsApiEvent#participant-started-talking) -
-      A [`Participant`](./Participant) object representing the participant that started talking.
-
-      ```javascript
-      event = { participant: Participant }
-      ```
-
-  - [`PARTICIPANT_STOPPED_TALKING`](./CallsApiEvent#participant-stopped-talking) -
-      A [`Participant`](./Participant) object representing the participant that stopped talking.
-
-      ```javascript
-      event = { participant: Participant }
-      ```
-
-  - [`PARTICIPANT_LEFT`](./CallsApiEvent#participant-left) - A [`Participant`](./Participant)
-      object representing the participant that left the conference.
-
-      ```javascript
-      event = { participant: Participant }
-      ```
-
-  - [`PARTICIPANT_CAMERA_VIDEO_ADDED`](./CallsApiEvent#participant-camera-video-added) -
-      A [`Participant`](./Participant) and [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
-      object representing the participant and their camera video stream.
-
-      ```javascript
-      event = { participant: Participant, stream: MediaStream }
-      ```
-
-  - [`PARTICIPANT_CAMERA_VIDEO_REMOVED`](./CallsApiEvent#participant-camera-video-removed) -
-      A [`Participant`](./Participant) object representing the participant that removed their camera video.
-
-      ```javascript
-      event = { participant: Participant }
-      ```
-
-  - [`PARTICIPANT_SCREEN_SHARE_ADDED`](./CallsApiEvent#participant-screen-share-added) -
-      A [`Participant`](./Participant) and [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
-      object representing the participant and their screen share stream.
-
-      ```javascript
-      event = { participant: Participant, stream: MediaStream }
-      ```
-
-  - [`PARTICIPANT_SCREEN_SHARE_REMOVED`](./CallsApiEvent#participant-screen-share-removed) -
-      A [`Participant`](./Participant) object representing the participant that removed their screen share.
-
-      ```javascript
-      event = { participant: Participant }
-      ```
-    
-  - [`DIALOG_JOINED`](./CallsApiEvent#dialog-joined) - Dialog information is
-    received in the event object. It contains dialog id and a [`Participant`](./Participant) object
-    representing the remote participant of the dialog.
-
-      ```javascript
-      event = { id: string, remote: Participant }
-      ```
-
-  - [`DIALOG_LEFT`](./CallsApiEvent#dialog-left) - A received [`ErrorCode`](./ErrorCode) object provides details about 
-    the reason for the participant leaving the dialog.
-
-      ```javascript
-      event = { errorCode: ErrorCode }
-      ```
-
-  - [`RECONNECTING`](./CallsApiEvent#reconnecting) - No additional data is provided in the
-    event object.
-
-      ```javascript
-      event = {}
-      ```
-
-  - [`RECONNECTED`](./CallsApiEvent#reconnected) - A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) 
-    object representing the media in the call is received in the event object.
-
-      ```javascript
-      event = { stream: MediaStream }
-      ```
-
-  - [`NETWORK_QUALITY_CHANGED`](./CallsApiEvent#network-quality-changed) - An event containing a
-    [NetworkQuality](./NetworkQuality) and a [CurrentMediaStats](./CurrentMediaStats) objects provides details on the
-    network quality of a local participant and its corresponding media stats.
-
-      ```javascript
-      event = { networkQuality: NetworkQuality, currentMediaStats: CurrentMediaStats }
-      ```
-
-  - [`PARTICIPANT_NETWORK_QUALITY_CHANGED`](./CallsApiEvent#participant-network-quality-changed) - An event containing
-    a [NetworkQuality](./NetworkQuality) and a [Participant](./Participant) objects provides details on the network quality
-    specifically for a given participant.
-
-      ```javascript 
-      event = { participant: Participant, networkQuality: NetworkQuality }
-      ```
-    
 ### Returns
 
-- `N/A`
+- [`ApplicationCallOptions`](./ApplicationCallOptions) - Call options the call was started with.
 
 ### Example
 
-Let's assume you have an audio HTML element with the id `callAudio` and video HTML elements with the ids `localVideo`
-and `remoteVideo`.
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', ApplicationCallOptions.builder().build());
+console.log(`Call options: ${JSON.stringify(applicationCall.options())}`);
+```
+
+\
+\
+<a name="custom-data"></a>
+
+## `customData()`
+
+### Description
+
+Getter for the `customData` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`CustomData`](./CustomData) - Value of the `customData` field that is defined as an object of key-value `string` pairs.
+
+### Example
 
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-
-applicationCall.on(CallsApiEvent.RINGING, () => {
-    console.log('Ringing...');
-});
-
-applicationCall.on(CallsApiEvent.EARLY_MEDIA, (event) => {
-    console.log('Ringtone playing...');
-    $('#callAudio').srcObject = event.stream;
-});
-
-applicationCall.on(CallsApiEvent.ESTABLISHED, (event) => {
-    $('#callAudio').srcObject = event.stream;
-});
-
-applicationCall.on(CallsApiEvent.CAMERA_VIDEO_ADDED, (event) => {
-    $('#localVideo').srcObject = event.stream;
-});
-
-applicationCall.on(CallsApiEvent.PARTICIPANT_CAMERA_VIDEO_ADDED, (event) => {
-    console.log(`Participant: ${event.participant.endpoint.identifier} turned on their camera`);
-    $('#remoteVideo').srcObject = event.stream;
-});
-
-applicationCall.on(CallsApiEvent.PARTICIPANT_MUTED, (event) => {
-    console.log(`Participant: ${event.participant.endpoint.identifier} is muted`);
-});
-
-applicationCall.on(CallsApiEvent.PARTICIPANT_UNMUTED, (event) => _ => {
-    console.log(`Participant: ${event.participant.endpoint.identifier} is unmuted`);
-});
-
-applicationCall.on(CallsApiEvent.HANGUP, (event) => {
-    console.log(`Call finished. Status: ${event.errorCode.name}`);
-});
-
-applicationCall.on(CallsApiEvent.ERROR, (event) => {
-    console.log(`An error has occurred. Error: ${event.errorCode.name}`);
-});
-
-// make sure to set reconnect handler callback. This is required in order 
-// to receive RECONNECTING and RECONNECTED events.
-applicationCall.on(CallsApiEvent.RECONNECTING, function (event) {
-    console.log("Call is being reconnected, hang tight!");
-})
-
-applicationCall.on(CallsApiEvent.RECONNECTED, function (event) {
-    $('#remoteAudio').srcObject = event.stream;
-    console.log(`You have successfully reconnected the call!`);
-});
-
-applicationCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
-    console.log(`Local network quality is: ${NetworkQuality[event.networkQuality]}`);
-});
-
-applicationCall.on(CallsApiEvent.PARTICIPANT_NETWORK_QUALITY_CHANGED, (event) => {
-    console.log(`Network quality of ${event.participant.endpoint.identifier} is: ${NetworkQuality[event.networkQuality]}`);
-});
+let applicationCallOptions = ApplicationCallOptions.builder().setCustomData({'city': 'New York'}).build();
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', applicationCallOptions);
+console.log(`Custom data: ${JSON.stringify(applicationCall.customData())}`);
 ```
 
 \
@@ -428,9 +165,10 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 applicationCall.on(CallsApiEvent.HANGUP, _ => {
     let durationInSeconds = applicationCall.duration();
-    let seconds = ('0' + Math.floor(durationInSeconds % 60)).slice(-2);
-    let minutes = ('0' + (Math.floor(durationInSeconds / 60) % 60)).slice(-2);
-    let hours = ('0' + Math.floor(durationInSeconds / 3600)).slice(-2);
+    let seconds = `${String(Math.floor(durationInSeconds % 60)).padStart(2, '0')}`;
+    let minutes = `${String(Math.floor(durationInSeconds / 60) % 60).padStart(2, '0')}`;
+    let hours = `${String(Math.floor(durationInSeconds / 3600)).padStart(2, '0')}`;
+  
     console.log(`Duration: ${hours}:${minutes}:${seconds}`);
 });
 ```
@@ -578,7 +316,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.mute(true)
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -608,7 +346,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.mute(true);
-    let muted = applicationCall.muted() ? "muted" : "not muted";
+    let muted = applicationCall.muted() ? 'muted' : 'not muted';
     console.log(`Audio is ${muted}`);
 });
 ```
@@ -643,7 +381,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.sendDTMF('1')
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -671,7 +409,7 @@ Stop receiving the video media of other participants.
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
-    document.addEventListener("visibilitychange", () => {
+    document.addEventListener('visibilitychange', () => {
         if (document.visibilityState !== 'visible') {
             console.log('Browser lost focus, stop showing remote video media.');
             applicationCall.pauseIncomingVideo();
@@ -704,7 +442,7 @@ Start receiving the video media of other participants.
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
-    document.addEventListener("visibilitychange", () => {
+    document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
             console.log('Browser got focus back, start showing remote video media again.');
             applicationCall.resumeIncomingVideo();
@@ -740,7 +478,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.cameraVideo(true)
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -807,7 +545,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.screenShare(true)
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 applicationCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
     console.log('Started sharing screen');
@@ -846,10 +584,10 @@ Additionally, screenshare control is not available on all web browsers. Before a
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-let displayOptions: DisplayOptions = {allowedDisplayOptions: ["window", "monitor"]}
+let displayOptions: DisplayOptions = {allowedDisplayOptions: ['window', 'monitor']}
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.startScreenShare(displayOptions)
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 applicationCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
     console.log('Started sharing screen');
@@ -886,7 +624,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 applicationCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
     applicationCall.stopScreenShare()
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 applicationCall.on(CallsApiEvent.SCREEN_SHARE_REMOVED, _ => {
     console.log('Stopped sharing screen');
@@ -954,7 +692,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.setAudioInputDevice('audioDeviceId')
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -985,7 +723,7 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', ApplicationCallOptions.builder().setVideo(true).build());
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.setVideoInputDevice('videoDeviceId')
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -1176,7 +914,7 @@ applicationCall.serverCapturer().takeScreenshot(identity, videoType)
     .then(fileResponse => {
         console.log(`Screenshot uploaded to the server with id: ${fileResponse.id}, and name: ${fileResponse.name}`);
     }).catch(err => {
-        console.log("There was an error uploading a screenshot to the server!");
+        console.log('There was an error uploading a screenshot to the server!');
     });
 ```
 
@@ -1263,7 +1001,7 @@ Sets a local camera orientation to the given enum value.
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', ApplicationCallOptions.builder().setVideo(true).build());
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.setCameraOrientation(CameraOrientation.BACK)
-        .catch(error => console.log("Error: {}", error));
+        .catch(error => console.log(`Error: ${error}`));
 });
 ```
 
@@ -1359,5 +1097,323 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.hangup();
+});
+```
+
+\
+\
+<a name="on-call"></a>
+
+## `on(eventName, eventHandler)`
+
+### Description
+
+Configures the event handler for application call events.
+
+### Arguments
+
+- `eventName`: [`CallsApiEvent`](./CallsApiEvent) -
+  Name of the application call event. Allowed values are shown
+  in [`CallsApiEvent`](./CallsApiEvent).
+- `eventHandler`: `CallsEventHandlers` - Function that will be called when specified event occurs, with exactly one parameter being
+  passed to the function containing event information. Depending on the event, the passed parameter will contain a set
+  of fields that will describe the event, namely:
+
+  - [`RINGING`](./CallsApiEvent#ringing) - No additional data is provided in the event object.
+
+      ```javascript
+      event = {}
+      ```
+
+  - [`EARLY_MEDIA`](./CallsApiEvent#early-media) -
+    A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media
+    being played is received in the event object.
+
+      ```javascript
+      event = { stream: MediaStream }
+      ```
+
+  - [`ESTABLISHED`](./CallsApiEvent#established) -
+    A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
+    the call is received in the event object.
+
+      ```javascript
+      event = { stream: MediaStream }
+      ```
+
+  - [`HANGUP`](./CallsApiEvent#hangup) - A received [`ErrorCode`](./ErrorCode) object provides details about the reason
+    for the call hang-up, along with a [`TotalMediaStats`](./TotalMediaStats) object that offers a comprehensive summary
+    of the call's audio statistics.
+
+      ```javascript
+      event = { errorCode: ErrorCode, totalMediaStats: TotalMediaStats }
+      ```
+
+  - [`ERROR`](./CallsApiEvent#error) - A received [`ErrorCode`](./ErrorCode) object provides details about the reason
+    for the error occurrence.
+
+      ```javascript
+      event = { errorCode: ErrorCode }
+      ```
+
+  - [`CAMERA_VIDEO_ADDED`](./CallsApiEvent#camera-video-added) -
+    A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
+    the call is received in the event object.
+
+      ```javascript
+      event = { stream: MediaStream }
+      ```
+
+  - [`CAMERA_VIDEO_UPDATED`](./CallsApiEvent#camera-video-updated) -
+    A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
+    the call is received in the event object.
+
+      ```javascript
+      event = { stream: MediaStream }
+      ```
+
+  - [`CAMERA_VIDEO_REMOVED`](./CallsApiEvent#camera-video-removed) - No additional data is provided in the
+    event object.
+
+      ```javascript
+      event = {}
+      ```
+
+  - [`SCREEN_SHARE_ADDED`](./CallsApiEvent#screen-share-added) -
+    A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
+    the call is received in the event object.
+
+      ```javascript
+      event = { stream: MediaStream }
+      ```
+
+  - [`SCREEN_SHARE_REMOVED`](./CallsApiEvent#screen-share-removed) - A [`VideoRemovalReason`](./VideoRemovalReason) enum
+    value giving additional info on the reason for removing the screen share.
+
+      ```javascript
+      event = { reason: VideoRemovalReason }
+      ```
+
+  - [`CONFERENCE_JOINED`](./CallsApiEvent#conference-joined) - Data containing conference information is
+    received in the event object. It contains conference id, name and array of [`Participant`](./Participant) objects
+    representing the participants that are already in the conference.
+
+      ```javascript
+      event = { id: string, name: string, participants: Participant[] }
+      ```
+
+  - [`CONFERENCE_LEFT`](./CallsApiEvent#conference-left) - A received [`ErrorCode`](./ErrorCode) object provides details
+    about the reason for the participant leaving the conference.
+
+      ```javascript
+      event = { errorCode: ErrorCode }
+      ```
+
+  - [`PARTICIPANT_JOINING`](./CallsApiEvent#participant-joining) - A [`Participant`](./Participant)
+    object representing the participant joining the conference.
+
+      ```javascript
+      event = { participant: Participant }
+      ```
+
+  - [`PARTICIPANT_JOINED`](./CallsApiEvent#participant-joined) - A [`Participant`](./Participant)
+    object representing the participant that joined the conference.
+
+      ```javascript
+      event = { participant: Participant }
+      ```
+
+  - [`PARTICIPANT_MUTED`](./CallsApiEvent#participant-muted) - A [`Participant`](./Participant)
+    object representing the participant that was muted.
+
+      ```javascript
+      event = { participant: Participant }
+      ```
+
+  - [`PARTICIPANT_UNMUTED`](./CallsApiEvent#participant-unmuted) - A [`Participant`](./Participant)
+    object representing the participant that was unmuted.
+
+      ```javascript
+      event = { participant: Participant }
+      ```
+
+  - [`PARTICIPANT_DEAF`](./CallsApiEvent#participant-deaf) - A [`Participant`](./Participant)
+    object representing the participant that was deafened.
+
+      ```javascript
+      event = { participant: Participant }
+      ```
+
+  - [`PARTICIPANT_UNDEAF`](./CallsApiEvent#participant-undeaf) - A [`Participant`](./Participant)
+    object representing the participant that was undeafened.
+
+      ```javascript
+      event = { participant: Participant }
+      ```
+
+  - [`PARTICIPANT_STARTED_TALKING`](./CallsApiEvent#participant-started-talking) -
+    A [`Participant`](./Participant) object representing the participant that started talking.
+
+      ```javascript
+      event = { participant: Participant }
+      ```
+
+  - [`PARTICIPANT_STOPPED_TALKING`](./CallsApiEvent#participant-stopped-talking) -
+    A [`Participant`](./Participant) object representing the participant that stopped talking.
+
+      ```javascript
+      event = { participant: Participant }
+      ```
+
+  - [`PARTICIPANT_LEFT`](./CallsApiEvent#participant-left) - A [`Participant`](./Participant)
+    object representing the participant that left the conference.
+
+      ```javascript
+      event = { participant: Participant }
+      ```
+
+  - [`PARTICIPANT_CAMERA_VIDEO_ADDED`](./CallsApiEvent#participant-camera-video-added) -
+    A [`Participant`](./Participant) and [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
+    object representing the participant and their camera video stream.
+
+      ```javascript
+      event = { participant: Participant, stream: MediaStream }
+      ```
+
+  - [`PARTICIPANT_CAMERA_VIDEO_REMOVED`](./CallsApiEvent#participant-camera-video-removed) -
+    A [`Participant`](./Participant) object representing the participant that removed their camera video.
+
+      ```javascript
+      event = { participant: Participant }
+      ```
+
+  - [`PARTICIPANT_SCREEN_SHARE_ADDED`](./CallsApiEvent#participant-screen-share-added) -
+    A [`Participant`](./Participant) and [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
+    object representing the participant and their screen share stream.
+
+      ```javascript
+      event = { participant: Participant, stream: MediaStream }
+      ```
+
+  - [`PARTICIPANT_SCREEN_SHARE_REMOVED`](./CallsApiEvent#participant-screen-share-removed) -
+    A [`Participant`](./Participant) object representing the participant that removed their screen share.
+
+      ```javascript
+      event = { participant: Participant }
+      ```
+
+  - [`DIALOG_JOINED`](./CallsApiEvent#dialog-joined) - Dialog information is
+    received in the event object. It contains dialog id and a [`Participant`](./Participant) object
+    representing the remote participant of the dialog.
+
+      ```javascript
+      event = { id: string, remote: Participant }
+      ```
+
+  - [`DIALOG_LEFT`](./CallsApiEvent#dialog-left) - A received [`ErrorCode`](./ErrorCode) object provides details about
+    the reason for the participant leaving the dialog.
+
+      ```javascript
+      event = { errorCode: ErrorCode }
+      ```
+
+  - [`RECONNECTING`](./CallsApiEvent#reconnecting) - No additional data is provided in the
+    event object.
+
+      ```javascript
+      event = {}
+      ```
+
+  - [`RECONNECTED`](./CallsApiEvent#reconnected) - A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
+    object representing the media in the call is received in the event object.
+
+      ```javascript
+      event = { stream: MediaStream }
+      ```
+
+  - [`NETWORK_QUALITY_CHANGED`](./CallsApiEvent#network-quality-changed) - An event containing a
+    [NetworkQuality](./NetworkQuality) and a [CurrentMediaStats](./CurrentMediaStats) objects provides details on the
+    network quality of a local participant and its corresponding media stats.
+
+      ```javascript
+      event = { networkQuality: NetworkQuality, currentMediaStats: CurrentMediaStats }
+      ```
+
+  - [`PARTICIPANT_NETWORK_QUALITY_CHANGED`](./CallsApiEvent#participant-network-quality-changed) - An event containing
+    a [NetworkQuality](./NetworkQuality) and a [Participant](./Participant) objects provides details on the network quality
+    specifically for a given participant.
+
+      ```javascript 
+      event = { participant: Participant, networkQuality: NetworkQuality }
+      ```
+
+### Returns
+
+- `N/A`
+
+### Example
+
+Let's assume you have an audio HTML element with the id `callAudio` and video HTML elements with the ids `localVideo`
+and `remoteVideo`.
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
+
+applicationCall.on(CallsApiEvent.RINGING, () => {
+    console.log('Ringing...');
+});
+
+applicationCall.on(CallsApiEvent.EARLY_MEDIA, (event) => {
+    console.log('Ringtone playing...');
+    $('#callAudio').srcObject = event.stream;
+});
+
+applicationCall.on(CallsApiEvent.ESTABLISHED, (event) => {
+    $('#callAudio').srcObject = event.stream;
+});
+
+applicationCall.on(CallsApiEvent.CAMERA_VIDEO_ADDED, (event) => {
+    $('#localVideo').srcObject = event.stream;
+});
+
+applicationCall.on(CallsApiEvent.PARTICIPANT_CAMERA_VIDEO_ADDED, (event) => {
+    console.log(`Participant: ${event.participant.endpoint.identifier} turned on their camera`);
+    $('#remoteVideo').srcObject = event.stream;
+});
+
+applicationCall.on(CallsApiEvent.PARTICIPANT_MUTED, (event) => {
+    console.log(`Participant: ${event.participant.endpoint.identifier} is muted`);
+});
+
+applicationCall.on(CallsApiEvent.PARTICIPANT_UNMUTED, (event) => _ => {
+    console.log(`Participant: ${event.participant.endpoint.identifier} is unmuted`);
+});
+
+applicationCall.on(CallsApiEvent.HANGUP, (event) => {
+    console.log(`Call finished. Status: ${event.errorCode.name}`);
+});
+
+applicationCall.on(CallsApiEvent.ERROR, (event) => {
+    console.log(`An error has occurred. Error: ${event.errorCode.name}`);
+});
+
+// make sure to set reconnect handler callback. This is required in order 
+// to receive RECONNECTING and RECONNECTED events.
+applicationCall.on(CallsApiEvent.RECONNECTING, function (event) {
+    console.log('Call is being reconnected, hang tight!');
+})
+
+applicationCall.on(CallsApiEvent.RECONNECTED, function (event) {
+    $('#remoteAudio').srcObject = event.stream;
+    console.log(`You have successfully reconnected the call!`);
+});
+
+applicationCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
+    console.log(`Local network quality is: ${NetworkQuality[event.networkQuality]}`);
+});
+
+applicationCall.on(CallsApiEvent.PARTICIPANT_NETWORK_QUALITY_CHANGED, (event) => {
+    console.log(`Network quality of ${event.participant.endpoint.identifier} is: ${NetworkQuality[event.networkQuality]}`);
 });
 ```
