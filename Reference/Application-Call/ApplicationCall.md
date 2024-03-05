@@ -560,13 +560,15 @@ applicationCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
 
 ### Description
 
-Starts sharing the screen during the call and optionally provides the ability to control surfaces which can be shared.
+Starts sharing the screen during the call and optionally controls the type of display surfaces which can be shared.
 
-After one participant in the call starts sharing their screen, the `screen-share-added` event will be triggered on their side, and `participant-screen-share-added` event will be triggered for the other side.
+After one participant in the call starts sharing their screen, the `screen-share-added` event will be triggered on their
+side, and `participant-screen-share-added` event will be triggered for the other side.
 
 This method is not available in mobile versions of browsers.
 
-Additionally, screenshare control is not available on all web browsers. Before attempting to use this feature, please consult the [`browser compatibility table`](https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackSettings/displaySurface#browser_compatibility). 
+Note that the screenshare control through the [`DisplayOptions`](./DisplayOptions) is not supported on all web browsers. 
+Before attempting to use this feature, please consult the [`browser compatibility table`](https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackSettings/displaySurface#browser_compatibility).
 
 ### Arguments
 
