@@ -1,6 +1,8 @@
 - [`setCameraOrientation(_cameraOrientation: CameraOrientation): VideoOptionsBuilder`](#set-camera-orientation)
 - [`setVideoFilterFactory(videoFilterFactory: VideoFilterFactory): VideoOptionsBuilder`](#set-video-filter-factory)
 - [`setVideoMode(videoMode: VideoMode): VideoOptionsBuilder`](#set-video-mode)
+- [`setCameraVideoFrameRate(cameraVideoFrameRate: number): VideoOptionsBuilder`](#set-camera-video-frame-rate)
+- [`setScreenShareFrameRate(screenShareFrameRate: number): VideoOptionsBuilder`](#set-screen-share-frame-rate)
 - [`build(): VideoOptions`](#build)
 
 \
@@ -79,6 +81,56 @@ Setter for the `videoMode` field.
 ```javascript
 let videoOptionsBuilder = VideoOptions.builder();
 videoOptionsBuilder.setVideoMode(VideoMode.GRID);
+```
+
+\
+\
+<a name="set-camera-video-frame-rate"></a>
+
+## `setCameraVideoFrameRate(cameraVideoFrameRate)`
+
+### Description
+
+Setter for the `cameraVideoFrameRate` field.
+
+### Arguments
+
+- `cameraVideoFrameRate`: [`number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) - Frame rate of the camera video. `24` frames per second (fps) by default. The applicable value range is from `1` (min) to `30` (max) frames per second.
+
+### Returns
+
+- [`VideoOptionsBuilder`](./VideoOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let videoOptionsBuilder = VideoOptions.builder();
+videoOptionsBuilder.setCameraVideoFrameRate(30);
+```
+
+\
+\
+<a name="set-screen-share-frame-rate"></a>
+
+## `setScreenShareFrameRate(screenShareFrameRate)`
+
+### Description
+
+Setter for the `screenShareFrameRate` field.
+
+### Arguments
+
+- `screenShareFrameRate`: [`number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) - Frame rate of the screen share. `8` frames per second (fps) by default. The applicable value range is from `1` (min) to `30` (max) frames per second.
+
+### Returns
+
+- [`VideoOptionsBuilder`](./VideoOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let videoOptionsBuilder = VideoOptions.builder();
+videoOptionsBuilder.setScreenShareFrameRate(30);
 ```
 
 \

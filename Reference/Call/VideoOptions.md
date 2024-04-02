@@ -2,6 +2,8 @@
 - [`cameraOrientation(): CameraOrientation`](#camera-orientation)
 - [`videoFilterFactory(): VideoFilterFactory`](#video-filter-factory)
 - [`videoMode(): VideoMode`](#video-mode)
+- [`cameraVideoFrameRate(): number`](#camera-video-frame-rate)
+- [`screenShareFrameRate(): number`](#screen-share-frame-rate)
 
 \
 \
@@ -48,7 +50,9 @@ Getter for the `cameraOrientation` field.
 ### Example
 
 ```javascript
-let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
+let videoOptions = VideoOptions.builder()
+        .setCameraOrientation(CameraOrientation.BACK)
+        .build();
 let cameraOrientation = videoOptions.cameraOrientation;
 ```
 
@@ -74,7 +78,9 @@ Getter for the `videoFilterFactory` field.
 ### Example
 
 ```javascript
-let videoOptions = VideoOptions.builder().setVideoFilterFactory(() => createVideoFilterImplementation()).build();
+let videoOptions = VideoOptions.builder()
+        .setVideoFilterFactory(() => createVideoFilterImplementation())
+        .build();
 let videoFilterFactory = videoOptions.videoFilterFactory;
 ```
 
@@ -100,6 +106,62 @@ Getter for the `videoMode` field.
 ### Example
 
 ```javascript
-let videoOptions = VideoOptions.builder().setVideoMode(VideoMode.GRID).build();
+let videoOptions = VideoOptions.builder()
+        .setVideoMode(VideoMode.GRID)
+        .build();
 let videoMode = videoOptions.videoMode;
+```
+
+\
+\
+<a name="camera-video-frame-rate"></a>
+
+## `cameraVideoFrameRate()`
+
+### Description
+
+Getter for the `cameraVideoFrameRate` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) - Value of the `cameraVideoFrameRate` field representing the max frame rate of the camera video. The value ranges from `1` (min) to `30` (max) frames per second.
+
+### Example
+
+```javascript
+let videoOptions = VideoOptions.builder()
+        .setCameraVideoFrameRate(30)
+        .build();
+let cameraVideoFrameRate = videoOptions.videoMode.cameraVideoFrameRate;
+```
+
+\
+\
+<a name="screen-share-frame-rate"></a>
+
+## `screenShareFrameRate()`
+
+### Description
+
+Getter for the `screenShareFrameRate` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) - Value of the `screenShareFrameRate` field representing the max frame rate of the screen share. The value ranges from `1` (min) to `30` (max) frames per second.
+
+### Example
+
+```javascript
+let videoOptions = VideoOptions.builder()
+        .setScreenShareFrameRate(30)
+        .build();
+let cameraVideoFrameRate = videoOptions.videoMode.screenShareFrameRate;
 ```
