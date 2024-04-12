@@ -35,12 +35,12 @@ webrtCall.on(CallsApiEvent.REMOTE_NETWORK_QUALITY_CHANGED, event =>
 );
 ```
 
-Additionally, the local network quality events are available for both the [`PhoneCall`](./PhoneCall) and the 
+Additionally, the local network quality events are available for both the [`PhoneCall`](./PhoneCall) and the
 [`ViberCall`](./ViberCall).
 
-Each of these events includes a [`NetworkQuality`](./NetworkQuality) object which is an enum that describes the network quality
-in five levels, ranging from [`BAD`](./NetworkQuality#bad) to [`EXCELLENT`](./NetworkQuality#excellent). The numerical values of these enums span from 1 to 5, 
-the latter being the best quality correlating to [`EXCELLENT`](./NetworkQuality#excellent).
+Each of these events includes a [`NetworkQuality`](./NetworkQuality) object which is an enum that describes the network
+quality in five levels, ranging from [`BAD`](./NetworkQuality#bad) to [`EXCELLENT`](./NetworkQuality#excellent). The 
+numerical values of these enums span from 1 to 5, the latter being the best quality correlating to [`EXCELLENT`](./NetworkQuality#excellent).
 
-It is important to recognize that the network quality is highly dependent on the specific use-case demands. A network 
+It is important to recognize that the network quality is highly dependent on the specific use-case demands. A network
 of an excellent quality during a voice call might experience a drop to a fair quality once video is enabled.

@@ -209,8 +209,8 @@ Makes an outgoing application call through Infobip's Calls platform to your appl
 ### Arguments
 
 - `applicationId`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
-  Represents the application ID of your backend application that's set up earlier through the Calls API or the application id
-  corresponding to the value of chosen [`InfobipApplication`](./InfobipApplication).
+  Represents either the Calls Configuration ID, which is configured using the [`Calls Configuration API`](https://www.infobip.com/docs/api/channels/voice/calls/calls-configurations), 
+  or the application ID corresponding to the value of the selected [`InfobipApplication`](./InfobipApplication).
 - `options`: [`ApplicationCallOptions`](./ApplicationCallOptions) - Optional additional options used to configure an application call.
 
 ### Returns

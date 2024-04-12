@@ -7,19 +7,7 @@ If you want to add it as an NPM dependency, run the following:
 npm install infobip-rtc --save
 ```
 
-After which you would use it in your project like this:
-
-```javascript
-let InfobipRTC = require('infobip-rtc');
-```
-
-or as ES6 import:
-
-```javascript
-import {InfobipRTC} from "infobip-rtc";
-```
-
-You can include our distribution file in your JavaScript from our CDN:
+Alternatively, you can include our distribution file directly in your JavaScript from our CDN:
 
 ```html
 <script src="//rtc.cdn.infobip.com/2.0.0/infobip.rtc.js"></script>

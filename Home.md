@@ -125,3 +125,6 @@ Reference documentation is also available:
 
 - [DataChannel](DataChannel)
 - [DataChannelEvent](DataChannelEvent)
+
+- [RTCMediaDevice](RTCMediaDevice)
+- [MediaDevice](MediaDevice)

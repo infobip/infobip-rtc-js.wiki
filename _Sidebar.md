@@ -115,3 +115,6 @@
 
 - [DataChannel](DataChannel)
 - [DataChannelEvent](DataChannelEvent)
+
+- [RTCMediaDevice](RTCMediaDevice)
+- [MediaDevice](MediaDevice)
