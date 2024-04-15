@@ -27,7 +27,7 @@ and conferences. These are some examples of more intricate use cases that can be
 - Implement routing logic for inbound WebRTC calls in your backend applications
 - Play text-to-speech, collect and send DTMF, or play audio files in WebRTC calls
 
-## Calls application concept
+## Calls Configuration concept
 
 Before starting to use the Calls API with WebRTC SDK, you'll need to create your own backend application and 
 host it in your own environment, whether on premise or at your cloud hosting services.
