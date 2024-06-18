@@ -14,6 +14,7 @@ We have prepared few tutorials for you to get started:
 - [Video Distribution](Video-distribution)
 - [Local video/audio filters](Local-video-and-audio-filters)
 - [Integration with Calls API](Integration-with-Calls-API)
+- [Global Routing](Global-Routing)
 
 There is also one-stop [Quick Start Guide](https://github.com/infobip/infobip-rtc-js)
 that will give you everything you need to start building awesome RTC-enabled apps.

@@ -8,6 +8,7 @@
 - [Video distribution](Video-distribution)
 - [Local video/audio filters](Local-video-and-audio-filters)
 - [Integration with Calls API](Integration-with-Calls-API)
+- [Global Routing](Global-Routing)
 
 ## Migration guides
 
