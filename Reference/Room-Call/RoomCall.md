@@ -1276,7 +1276,7 @@ Configures the event handler for room call events.
       ```
     
   - [`NETWORK_QUALITY_CHANGED`](./CallsApiEvent#network-quality-changed) - An event containing a 
-    [NetworkQuality](./NetworkQuality) and a [CurrentMediaStats](./CurrentMediaStats) objects provides details on the 
+    [NetworkQuality](./NetworkQuality) and a [CurrentMediaStats](./CurrentMediaStats) objects that provides details on the 
     network quality of a local participant and its corresponding media stats.
 
       ```javascript
@@ -1284,12 +1284,20 @@ Configures the event handler for room call events.
       ```
 
   - [`PARTICIPANT_NETWORK_QUALITY_CHANGED`](./CallsApiEvent#participant-network-quality-changed) - An event containing 
-    a [NetworkQuality](./NetworkQuality) and a [Participant](./Participant) objects provides details on the network quality 
+    a [NetworkQuality](./NetworkQuality) and a [Participant](./Participant) objects that provides details on the network quality 
     specifically for a given participant.
 
       ```javascript 
       event = { participant: Participant, networkQuality: NetworkQuality }
       ```
+
+  - [`ROOM_RECORDING_STARTED`](./CallsApiEvent#room-recording-started) - An event that is triggered once
+    a Room recording starts. It includes [RecordingType](./RecordingType) object which details the type of recording initiated.
+
+      ```javascript
+      event = { recordingType: RecordingType }
+      ```
+
 
 ### Returns
 
@@ -1372,5 +1380,9 @@ roomCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
 
 roomCall.on(CallsApiEvent.PARTICIPANT_NETWORK_QUALITY_CHANGED, (event) => {
   console.log(`Network quality of ${event.participant.endpoint.identifier}: ${NetworkQuality[event.networkQuality]}`);
+});
+
+roomCall.on(CallsApiEvent.ROOM_RECORDING_STARTED, (event) => {
+  console.log(`Room recording started with type ${event.recordingType}`);
 });
 ```

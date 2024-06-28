@@ -32,6 +32,7 @@
 - [`audioQualityMode(audioQualityMode: AudioQualityMode): void`](#audio-quality-mode)
 - [`setReconnectHandler(reconnectHandler: ReconnectHandler): void`](#set-reconnect-handler)
 - [`hangup(): void`](#hangup)
+- [`recordingState(): RecordingState`](#recording-state)
 - [`on(applicationCallApiEvent: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
 
 \
@@ -1104,6 +1105,32 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
+<a name="recording-state"></a>
+
+## `recordingState()`
+
+### Description
+
+Getter for the `recordingState` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`RecordingState`](./RecoridngState) - Value of the `recordingState` field that represents the recording state of the current call/dialog/conference and is updated each time the recording starts/stops.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
+console.log(`Recording state: ${applicationCall.recordingState()}`);
+```
+
+\
+\
 <a name="on-call"></a>
 
 ## `on(eventName, eventHandler)`
@@ -1349,6 +1376,48 @@ Configures the event handler for application call events.
       event = { participant: Participant, networkQuality: NetworkQuality }
       ```
 
+  - [`CALL_RECORDING_STARTED`](./CallsApiEvent#call-recording-started) - An event that is triggered once
+    a call recording starts. It includes [RecordingType](./RecordingType) object which details the type of recording initiated.
+
+      ```javascript
+      event = { recordingType: RecordingType }
+      ```
+
+  - [`CALL_RECORDING_STOPPED`](./CallsApiEvent#call-recording-stopped) - An event that is triggered once
+    a call recording stops.
+
+      ```javascript
+      event = { }
+      ```
+
+  - [`CONFERENCE_RECORDING_STARTED`](./CallsApiEvent#conference-recording-started) - An event that is triggered once
+    a conference recording starts. It includes [RecordingType](./RecordingType) object which details the type of recording initiated.
+
+      ```javascript
+      event = { recordingType: RecordingType }
+      ```
+
+  - [`CONFERENCE_RECORDING_STOPPED`](./CallsApiEvent#conference-recording-stopped) - An event that is triggered once
+    a conference recording stops.
+
+      ```javascript
+      event = { }
+      ```
+
+  - [`DIALOG_RECORDING_STARTED`](./CallsApiEvent#dialog-recording-started) - An event that is triggered once
+    a dialog recording starts. It includes [RecordingType](./RecordingType) object which details the type of recording initiated.
+
+      ```javascript
+      event = { recordingType: RecordingType }
+      ```
+
+  - [`DIALOG_RECORDING_STOPPED`](./CallsApiEvent#dialog-recording-stopped) - An event that is triggered once
+    a dialog recording stops.
+
+      ```javascript
+      event = { }
+      ```
+
 ### Returns
 
 - `N/A`
@@ -1417,5 +1486,29 @@ applicationCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
 
 applicationCall.on(CallsApiEvent.PARTICIPANT_NETWORK_QUALITY_CHANGED, (event) => {
     console.log(`Network quality of ${event.participant.endpoint.identifier} is: ${NetworkQuality[event.networkQuality]}`);
+});
+
+applicationCall.on(CallsApiEvent.CALL_RECORDING_STARTED, (event) => {
+  console.log(`Call recording started with type ${event.recordingType}`);
+});
+
+applicationCall.on(CallsApiEvent.CALL_RECORDING_STOPPED, (event) => {
+  console.log(`Call recording stopped`);
+});
+
+applicationCall.on(CallsApiEvent.CONFERENCE_RECORDING_STARTED, (event) => {
+  console.log(`Conference recording started with type ${event.recordingType}`);
+});
+
+applicationCall.on(CallsApiEvent.CONFERENCE_RECORDING_STOPPED, (event) => {
+  console.log(`Conference recording stopped`);
+});
+
+applicationCall.on(CallsApiEvent.DIALOG_RECORDING_STARTED, (event) => {
+  console.log(`Dialog recording started with type ${event.recordingType}`);
+});
+
+applicationCall.on(CallsApiEvent.DIALOG_RECORDING_STOPPED, (event) => {
+  console.log(`Dialog recording stopped`);
 });
 ```

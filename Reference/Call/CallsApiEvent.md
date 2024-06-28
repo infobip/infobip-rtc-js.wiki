@@ -40,6 +40,13 @@
 - [`ROOM_REJOINED`](#room-rejoined)
 - [`RECONNECTING`](#reconnecting)
 - [`RECONNECTED`](#reconnected)
+- [`CALL_RECORDING_STARTED`](#call-recording-started)
+- [`CALL_RECORDING_STOPPED`](#call-recording-stopped)
+- [`CONFERENCE_RECORDING_STARTED`](#conference-recording-started)
+- [`CONFERENCE_RECORDING_STOPPED`](#conference-recording-stopped)
+- [`DIALOG_RECORDING_STARTED`](#dialog-recording-started)
+- [`DIALOG_RECORDING_STOPPED`](#dialog-recording-stopped)
+- [`ROOM_RECORDING_STARTED`](#room-recording-started)
 
 \
 \
@@ -215,7 +222,7 @@ Event triggered when the participant has joined a room.
 ### Payload
 
 ```javascript
-event = { id: string, name: string, participants: Participant[], stream: MediaStream }
+event = { id: string, name: string, participants: Participant[], stream: MediaStream, recordingType: RecordingType }
 ```
 
 \
@@ -247,7 +254,7 @@ Event triggered when the call has been added into a conference.
 ### Payload
 
 ```javascript
-event = { id: string, name: string, participants: Participant[] }
+event = { id: string, name: string, participants: Participant[], recordingType: RecordingType }
 ```
 
 \
@@ -631,7 +638,7 @@ Event triggered when the call joins a dialog.
 ### Payload
 
 ```javascript
-event = { id: string, remote: Participant }
+event = { id: string, remote: Participant, recordingType: RecordingType }
 ```
 
 \
@@ -712,4 +719,116 @@ Event triggered when the call has been successfully reconnected.
 
 ```javascript
 event = { stream: MediaStream }
+```
+
+\
+\
+<a name="call-recording-started"></a>
+
+## `CALL_RECORDING_STARTED`
+
+### Description
+
+Event triggered when call recording has been started.
+
+### Payload
+
+```javascript
+event = { recordingType: RecordingType }
+```
+
+\
+\
+<a name="call-recording-stopped"></a>
+
+## `CALL_RECORDING_STOPPED`
+
+### Description
+
+Event triggered when call recording has been stopped.
+
+### Payload
+
+```javascript
+event = { }
+```
+
+\
+\
+<a name="conference-recording-started"></a>
+
+## `CONFERENCE_RECORDING_STARTED`
+
+### Description
+
+Event triggered when conference recording has been started.
+
+### Payload
+
+```javascript
+event = { recordingType: RecordingType }
+```
+
+\
+\
+<a name="conference-recording-stopped"></a>
+
+## `CONFERENCE_RECORDING_STOPPED`
+
+### Description
+
+Event triggered when conference recording has been stopped.
+
+### Payload
+
+```javascript
+event = { }
+```
+
+\
+\
+<a name="dialog-recording-started"></a>
+
+## `DIALOG_RECORDING_STARTED`
+
+### Description
+
+Event triggered when dialog recording has been started.
+
+### Payload
+
+```javascript
+event = { recordingType: RecordingType }
+```
+
+\
+\
+<a name="dialog-recording-stopped"></a>
+
+## `DIALOG_RECORDING_STOPPED`
+
+### Description
+
+Event triggered when dialog recording has been stopped.
+
+### Payload
+
+```javascript
+event = { }
+```
+
+\
+\
+<a name="room-recording-started"></a>
+
+## `ROOM_RECORDING_STARTED`
+
+### Description
+
+Event triggered when a Room recording has been started.
+
+### Payload
+
+```javascript
+event = { recordingType: RecordingType }
 ```

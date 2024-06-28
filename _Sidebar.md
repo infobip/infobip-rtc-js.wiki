@@ -58,6 +58,7 @@
 - [VideoFilter](VideoFilter)
 - [VideoFilterFactory](VideoFilterFactory)
 - [VideoMode](VideoMode)
+- [RecordingState](RecordingState)
 
 - [RecordingOptions](RecordingOptions)
 - [RoomCallRecordingOptions](RoomCallRecordingOptions)

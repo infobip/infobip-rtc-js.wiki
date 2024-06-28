@@ -824,7 +824,7 @@ Configures the event handler for call events.
       ```
 
   - [`NETWORK_QUALITY_CHANGED`](./CallsApiEvent#network-quality-changed) - An event containing a
-    [NetworkQuality](./NetworkQuality) and a [CurrentMediaStats](./CurrentMediaStats) objects provides details on the
+    [NetworkQuality](./NetworkQuality) and a [CurrentMediaStats](./CurrentMediaStats) objects that provides details on the
     network quality of a local participant and its corresponding media stats.
 
       ```javascript
@@ -832,10 +832,17 @@ Configures the event handler for call events.
       ```
 
   - [`REMOTE_NETWORK_QUALITY_CHANGED`](./CallsApiEvent#remote-network-quality-changed) - An event containing a 
-    [NetworkQuality](./NetworkQuality) object provides details on the network quality of a remote participant
+    [NetworkQuality](./NetworkQuality) object that provides details on the network quality of a remote participant
 
       ```javascript
       event = { networkQuality: NetworkQuality }
+      ```
+    
+  - [`CALL_RECORDING_STARTED`](./CallsApiEvent#call-recording-started) - An event that is triggered once
+    a call recording starts. It includes [RecordingType](./RecordingType) object which details the type of recording initiated.
+
+      ```javascript
+      event = { recordingType: RecordingType }
       ```
 
 ### Returns
@@ -854,41 +861,57 @@ let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on(CallsApiEvent.RINGING, () => {
     console.log('Ringing...');
 });
+
 webrtcCall.on(CallsApiEvent.EARLY_MEDIA, (event) => {
     console.log('Ringtone playing...');
     $('#callAudio').srcObject = event.stream;
 });
+
 webrtcCall.on(CallsApiEvent.ESTABLISHED, (event) => {
     $('#callAudio').srcObject = event.stream;
 });
+
 webrtcCall.on(CallsApiEvent.HANGUP, (event) => {
     console.log(`Call finished. Status: ${event.errorCode.name}`);
 });
+
 webrtcCall.on(CallsApiEvent.ERROR, (event) => {
     console.log(`An error has occurred. Error: ${event.errorCode.name}`);
 });
+
 webrtcCall.on(CallsApiEvent.CAMERA_VIDEO_ADDED, (event) => {
     $('#cameraVideo').srcObject = event.stream;
 });
+
 webrtcCall.on(CallsApiEvent.REMOTE_CAMERA_VIDEO_ADDED, (event) => {
     $('#remoteCameraVideo').srcObject = event.stream;
 });
+
 webrtcCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, (event) => {
     $('#screenShareVideo').srcObject = event.stream;
 });
+
 webrtcCall.on(CallsApiEvent.REMOTE_SCREEN_SHARE_ADDED, (event) => {
     $('#remoteScreenShareVideo').srcObject = event.stream;
 });
+
 webrtcCall.on(CallsApiEvent.REMOTE_MUTED, (event) => {
     console.log(`Remote user is muted`);
 });
+
 webrtcCall.on(CallsApiEvent.REMOTE_UNMUTED, (event) => _ => {
     console.log(`Remote user is unmuted`);
 });
+
 webrtcCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
     console.log(`Local network quality is: ${NetworkQuality[event.networkQuality]}`);
 });
+
 webrtcCall.on(CallsApiEvent.REMOTE_NETWORK_QUALITY_CHANGED, (event) => {
     console.log(`Remote network quality is: ${NetworkQuality[event.networkQuality]}`);
+});
+
+webrtcCall.on(CallsApiEvent.CALL_RECORDING_STARTED, (event) => {
+  console.log(`Call recording started with type ${event.recordingType}`);
 });
 ```

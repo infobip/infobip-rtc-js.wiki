@@ -1,10 +1,10 @@
-- [`allowedDisplayOptions`](#allowed-display-options)
+- [`allowedDisplayOptions : DisplaySurface[]`](#allowed-display-options)
 
 \
 \
 <a name="allowed-display-options"></a>
 
-## `allowedDisplayOptions` : [`DisplaySurface[]`](./DisplaySurface)
+## `allowedDisplayOptions`
 
 This value indicates the permitted display options for screensharing and is represented by an array of 
 [DisplaySurface](./DisplaySurface) values. 
