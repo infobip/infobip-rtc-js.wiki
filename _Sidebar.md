@@ -56,7 +56,7 @@
 - [VideoOptions](VideoOptions)
 - [VideoOptionsBuilder](VideoOptionsBuilder)
 - [VideoFilter](VideoFilter)
-- [VideoFilterFactory](VideoFilterFactory)
+- [VideoFilterManager](VideoFilterManager)
 - [VideoMode](VideoMode)
 - [RecordingState](RecordingState)
 

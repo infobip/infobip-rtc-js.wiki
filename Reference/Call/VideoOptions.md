@@ -1,6 +1,6 @@
 - [`static builder(): VideoOptionsBuilder`](#builder)
 - [`cameraOrientation(): CameraOrientation`](#camera-orientation)
-- [`videoFilterFactory(): VideoFilterFactory`](#video-filter-factory)
+- [`videoFilter(): VideoFilter`](#video-filter)
 - [`videoMode(): VideoMode`](#video-mode)
 - [`cameraVideoFrameRate(): number`](#camera-video-frame-rate)
 - [`screenShareFrameRate(): number`](#screen-share-frame-rate)
@@ -51,20 +51,20 @@ Getter for the `cameraOrientation` field.
 
 ```javascript
 let videoOptions = VideoOptions.builder()
-        .setCameraOrientation(CameraOrientation.BACK)
-        .build();
+    .setCameraOrientation(CameraOrientation.BACK)
+    .build();
 let cameraOrientation = videoOptions.cameraOrientation;
 ```
 
 \
 \
-<a name="video-filter-factory"></a>
+<a name="video-filter"></a>
 
-## `videoFilterFactory()`
+## `videoFilter()`
 
 ### Description
 
-Getter for the `videoFilterFactory` field.
+Getter for the `videoFilter` field.
 
 ### Arguments
 
@@ -72,16 +72,17 @@ Getter for the `videoFilterFactory` field.
 
 ### Returns
 
-- [`VideoFilterFactory`](./VideoFilterFactory) - Value of the `videoFilterFactory` field representing a creator function
-  which, when called, returns a new object instance implementing the [`VideoFilter`](./VideoFilter) interface.
+- [`VideoFilter`](./VideoFilter) - The value of the `videoFilter` field, which represents the video filter to be applied
+  on the camera video stream.
 
 ### Example
 
 ```javascript
+let videoFilter = createVideoFilterImplementation();
 let videoOptions = VideoOptions.builder()
-        .setVideoFilterFactory(() => createVideoFilterImplementation())
-        .build();
-let videoFilterFactory = videoOptions.videoFilterFactory;
+    .setVideoFilter(videoFilter)
+    .build();
+let videoFilter = videoOptions.videoFilter;
 ```
 
 \

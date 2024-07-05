@@ -66,7 +66,7 @@ Reference documentation is also available:
 - [VideoOptions](VideoOptions)
 - [VideoOptionsBuilder](VideoOptionsBuilder)
 - [VideoFilter](VideoFilter)
-- [VideoFilterFactory](VideoFilterFactory)
+- [VideoFilterManager](VideoFilterManager)
 - [VideoMode](VideoMode)
 
 - [RecordingOptions](RecordingOptions)
