@@ -5,6 +5,7 @@
 - [`videoOptions(): VideoOptions`](#video-options)
 - [`customData(): CustomData`](#custom-data)
 - [`dataChannel(): boolean`](#data-channel)
+- [`platformOptions(): PlatformOptions`](#platform-options)
 
 \
 \
@@ -189,4 +190,35 @@ Getter for the `dataChannel` field.
 ```javascript
 let applicationCallOptions = ApplicationCallOptions.builder().setDataChannel(true).build();
 let dataChannel = applicationCallOptions.dataChannel
+```
+
+\
+\
+<a name="platform-options"></a>
+
+## `platformOptions()`
+
+### Description
+
+Getter for the `platformOptions` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`PlatformOptions`](./PlatformOptions) - Value of the `platformOptions` field. For more details,
+  see [documentation](https://www.infobip.com/docs/cpaas-x/application-and-entity-management).
+
+### Example
+
+```javascript
+let applicationCallOptions = ApplicationCallOptions.builder()
+        .setPlatformOptions(PlatformOptions.builder()
+                .setApplicationId("my-application-id")
+                .setEntityId("my-entity-id")
+                .build())
+        .build();
+let platformOptions = applicationCallOptions.platformOptions
 ```

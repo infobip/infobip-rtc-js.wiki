@@ -4,6 +4,7 @@
 - [`setVideoOptions(_videoOptions: VideoOptions): ApplicationCallOptionsBuilder`](#set-video-options)
 - [`setCustomData(_customData: CustomData): ApplicationCallOptionsBuilder`](#set-custom-data)
 - [`setDataChannel(_dataChannel: boolean): ApplicationCallOptionsBuilder`](#set-data-channel)
+- [`setPlatformOptions(_platformOptions: PlatformOptions): ApplicationCallOptionsBuilder`](#set-platform-options)
 - [`build(): ApplicationCallOptions`](#build)
 
 \
@@ -161,6 +162,36 @@ Setter for the `dataChannel` field.
 ```javascript
 let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
 applicationCallOptionsBuilder.setDataChannel(true);
+```
+
+\
+\
+<a name="set-platform-options"></a>
+
+## `setPlatformOptions(platformOptions)`
+
+### Description
+
+Setter for the `platformOptions` field.
+
+### Arguments
+
+- `platformOptions`: [`PlatformOptions`](./PlatformOptions) - Configuration of
+  the [application and entity](https://www.infobip.com/docs/cpaas-x/application-and-entity-management) that the call
+  should be associated with.
+
+### Returns
+
+- [`ApplicationCallOptionsBuilder`](./ApplicationCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
+applicationCallOptionsBuilder.setPlatformOptions(PlatformOptions.builder()
+        .setApplicationId("my-application-id")
+        .setEntityId("my-entity-id")
+        .build());
 ```
 
 \
