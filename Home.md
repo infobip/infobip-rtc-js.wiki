@@ -56,7 +56,7 @@ Reference documentation is also available:
 - [IncomingApplicationCall](IncomingApplicationCall)
 - [ApplicationCallOptions](ApplicationCallOptions)
 - [ApplicationCallOptionsBuilder](ApplicationCallOptionsBuilder)
-- [InfobipApplication](InfobipApplication)
+- [InfobipCallsConfiguration](InfobipCallsConfiguration)
 
 - [AudioOptions](AudioOptions)
 - [AudioOptionsBuilder](AudioOptionsBuilder)

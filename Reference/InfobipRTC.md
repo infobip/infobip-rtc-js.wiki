@@ -5,7 +5,7 @@
 
 ### Calls
 
-- [`callApplication(applicationId: string, options?: ApplicationCallOptions): ApplicationCall`](#call-application)
+- [`callApplication(callsConfigurationId: string, options?: ApplicationCallOptions): ApplicationCall`](#call-application)
 - [`callWebrtc(identity: string, options?: WebrtcCallOptions): WebrtcCall`](#call-webrtc)
 - [`callPhone(phoneNumber: string, phoneCallptions?: PhoneCallOptions): PhoneCall`](#call-phone)
 - [`callViber(phoneNumber: string, from: string, viberCallptions?: ViberCallOptions): ViberCall`](#call-viber)
@@ -27,14 +27,14 @@ There are two types of events in Infobip RTC API:
 
 - [`RTC events`](#on) - Ones that are configured globally, per connection basis. Allowed values are: `connected`,
   `disconnected`, `reconnecting`, `reconnected`, `incoming-application-call`, and `incoming-webrtc-call`.
-- [`Calls API events`](./CallsApiEvent) - Ones that are configured per call basis. Allowed values are: `ringing`, 
+- [`Calls API events`](./CallsApiEvent) - Ones that are configured per call basis. Allowed values are: `ringing`,
   `early-media`, `established`, `hangup`, `error`, `camera-video-added`, `camera-video-updated`, `camera-video-removed`
   `screen-share-added`, `screen-share-removed`, `room-joined`, `room-left`, `conference-joined`, `conference-left`,
   `participant-joining`, `participant-joined`, `participant-muted`, `participant-unmuted`, `participant-deaf`,
   `participant-undeaf`, `participant-started-talking`, `participant-stopped-talking`, `participant-left`,
   `participant-camera-video-added`, `participant-camera-video-removed`, `participant-screen-share-added`,
-  `participant-screen-share-removed`, `remote-muted`, `remote-unmuted`, `remote-camera-video-added`, 
-  `remote-camera-video-removed`, `remote-screen-share-added`, `remote-screen-share-removed`, `network-quality-changed`, 
+  `participant-screen-share-removed`, `remote-muted`, `remote-unmuted`, `remote-camera-video-added`,
+  `remote-camera-video-removed`, `remote-screen-share-added`, `remote-screen-share-removed`, `network-quality-changed`,
   `remote-network-quality-changed`.
 
 For details about which type of call can receive which types of events, please consult their respective reference
@@ -135,48 +135,51 @@ Configures the event handler for RTC events, ones that are configured globally, 
 - `eventName`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
   Name of the RTC event. Name of RTC event. Allowed values are:
   `connected`, `disconnected`, `reconnecting`, `reconnected`, `incoming-application-call` and `incoming-webrtc-call`.
-- `eventHandler`: `any` - Function that will be called when specified event occurs,
-with exactly one parameter being passed to the function containing event information.
-Depending on the event, the passed parameter will contain a set of fields that will describe the event, namely:
+- `eventHandler`: `any` - Function that will be called when specified event occurs, with exactly one parameter being
+  passed to the function containing event information. Depending on the event, the passed parameter will contain a set
+  of fields that will describe the event, namely:
 
-  - `connected` - `identity` field (identity set by Infobip client's app, when generating token via Infobip's
-  [HTTP /webrtc/1/token](https://www.infobip.com/docs/api#channels/webrtc/generate-webrtc-token) endpoint) will be provided.
+    - `connected` - `identity` field (identity set by Infobip client's app, when generating token via Infobip's
+      [HTTP /webrtc/1/token](https://www.infobip.com/docs/api#channels/webrtc/generate-webrtc-token) endpoint) will be
+      provided.
 
-    ```javascript
-    event = { identity: 'alice' }
-    ```
+      ```javascript
+      event = { identity: 'alice' }
+      ```
 
-  - `disconnected` - `reason` field will be provided, describing the reason why Infobip's WebSocket got disconnected.
+    - `disconnected` - `reason` field will be provided, describing the reason why Infobip's WebSocket got disconnected.
 
-    ```javascript
-    event = { reason: 'Connection error.' }
-    ```
+      ```javascript
+      event = { reason: 'Connection error.' }
+      ```
 
-  - `reconnecting` - No additional fields will be passed.
+    - `reconnecting` - No additional fields will be passed.
 
-    ```javascript
-    event = {}
-    ```
+      ```javascript
+      event = {}
+      ```
 
-  - `reconnected` - No additional fields will be passed.
+    - `reconnected` - No additional fields will be passed.
 
-    ```javascript
-    event = {}
-    ```
+      ```javascript
+      event = {}
+      ```
 
-  - `incoming-application-call` - Incoming application call event (instance of [`IncomingApplicationCallEvent`](./IncomingApplicationCallEvent) class),
-    containing incoming application call (instance of [`IncomingApplicationCall`](./IncomingApplicationCall) class) and custom data, will be provided.
+    - `incoming-application-call` - Incoming application call event (instance
+      of [`IncomingApplicationCallEvent`](./IncomingApplicationCallEvent) class), containing incoming application call (
+      instance of [`IncomingApplicationCall`](./IncomingApplicationCall) class) and custom data, will be provided.
 
-    ```javascript
-    event = { incomingCall: IncomingApplicationCall, customData: CustomData }
-    ```
+      ```javascript
+      event = { incomingCall: IncomingApplicationCall, customData: CustomData }
+      ```
 
-  - `incoming-webrtc-call` - Incoming WebRTC call event (instance of [`IncomingWebrtcCallEvent`](./IncomingWebrtcCallEvent) class),
-    containing incoming WebRTC call (instance of [`IncomingWebrtcCall`](./IncomingWebrtcCall) class) and custom data, will be provided.
+    - `incoming-webrtc-call` - Incoming WebRTC call event (instance
+      of [`IncomingWebrtcCallEvent`](./IncomingWebrtcCallEvent) class), containing incoming WebRTC call (instance
+      of [`IncomingWebrtcCall`](./IncomingWebrtcCall) class) and custom data, will be provided.
 
-    ```javascript
-    event = { incomingCall: IncomingWebrtcCall, customData: CustomData }
-    ```
+      ```javascript
+      event = { incomingCall: IncomingWebrtcCall, customData: CustomData }
+      ```
 
 ### Returns
 
@@ -200,7 +203,7 @@ infobipRTC.on('incoming-webrtc-call', function (event) {
 \
 <a name="call-application"></a>
 
-## `callApplication(applicationId, options)`
+## `callApplication(callsConfigurationId, options)`
 
 ### Description
 
@@ -208,10 +211,11 @@ Makes an outgoing application call through Infobip's Calls platform to your appl
 
 ### Arguments
 
-- `applicationId`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
-  Represents either the Calls Configuration ID, which is configured using the [`Calls Configuration API`](https://www.infobip.com/docs/api/channels/voice/calls/calls-configurations), 
-  or the application ID corresponding to the value of the selected [`InfobipApplication`](./InfobipApplication).
-- `options`: [`ApplicationCallOptions`](./ApplicationCallOptions) - Optional additional options used to configure an application call.
+- `callsConfigurationId`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+  Represents the `Calls Configuration ID`, which is configured using
+  the [`Calls Configuration API`](https://www.infobip.com/docs/api/channels/voice/calls/calls-configurations).
+- `options`: [`ApplicationCallOptions`](./ApplicationCallOptions) - Optional additional options used to configure an
+  application call.
 
 ### Returns
 
@@ -240,7 +244,7 @@ let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', App
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
-let applicationCall = infobipRTC.callApplication(InfobipApplication.CONVERSATIONS, ApplicationCallOptions.builder().setAudio(true).build());
+let applicationCall = infobipRTC.callApplication(InfobipCallsConfiguration.CONVERSATIONS, ApplicationCallOptions.builder().setAudio(true).build());
 ```
 
 \
@@ -257,7 +261,8 @@ Makes an outgoing WebRTC call through Infobip's Calls platform to another WebRTC
 
 - `identity`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
   Destination identity to call. If the identity does not exist, the call will be hung up with the proper reason.
-- `options`: [`WebrtcCallOptions`](./WebrtcCallOptions) - Optional additional options used to configure a WebRTC applications call.
+- `options`: [`WebrtcCallOptions`](./WebrtcCallOptions) - Optional additional options used to configure a WebRTC
+  applications call.
 
 ### Returns
 
@@ -354,7 +359,8 @@ Joins a room call on Infobip's WebRTC platform.
 
 ### Arguments
 
-- `roomName`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Name of the room to join.
+- `roomName`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Name
+  of the room to join.
 - `options`: [`RoomCallOptions`](./RoomCallOptions) - Optional additional options used to configure a room call.
 
 ### Returns

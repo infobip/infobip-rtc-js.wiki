@@ -62,8 +62,7 @@ webhook. Similarly, any HTTP request you send to the Calls platform from your ap
 on your web application (through our SDK).
 
 To make a call towards your backend application, the application using our Javascript SDK should call the 
-[`callApplication`](./InfobipRTC#call-application) method with the correct `applicationId`. This `applicationId` aligns with the previously 
-referenced `callsConfigurationId`.
+[`callApplication`](./InfobipRTC#call-application) method with the correct `callsConfigurationId`.
 
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
