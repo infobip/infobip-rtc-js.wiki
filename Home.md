@@ -61,7 +61,6 @@ Reference documentation is also available:
 - [AudioOptions](AudioOptions)
 - [AudioOptionsBuilder](AudioOptionsBuilder)
 - [AudioFilter](AudioFilter)
-- [AudioFilterFactory](AudioFilterFactory)
 
 - [VideoOptions](VideoOptions)
 - [VideoOptionsBuilder](VideoOptionsBuilder)

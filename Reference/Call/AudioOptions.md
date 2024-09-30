@@ -1,5 +1,5 @@
 - [`static builder(): AudioOptionsBuilder`](#builder)
-- [`audioFilterFactory(): AudioFilterFactory`](#audio-filter-factory)
+- [`audioFilter(): AudioFilter`](#audio-filter)
 - [`audioQualityMode(): AudioQualityMode`](#audio-quality-mode)
 
 \
@@ -28,13 +28,13 @@ let audioOptionsBuilder = AudioOptions.builder();
 
 \
 \
-<a name="audio-filter-factory"></a>
+<a name="audio-filter"></a>
 
-## `audioFilterFactory()`
+## `audioFilter()`
 
 ### Description
 
-Getter for the `audioFilterFactory` field.
+Getter for the `audioFilter` field.
 
 ### Arguments
 
@@ -42,14 +42,13 @@ Getter for the `audioFilterFactory` field.
 
 ### Returns
 
-- [`AudioFilterFactory`](./AudioFilterFactory) - Value of the `audioFilterFactory` field representing a creator function
-  which, when called, returns a new object instance implementing the [`AudioFilter`](./AudioFilter) interface.
+- [`AudioFilter`](./AudioFilter) - Value of the `audioFilter` field representing an instance implementing the [`AudioFilter`](./AudioFilter) interface.
 
 ### Example
 
 ```javascript
-let audioOptions = AudioOptions.builder().setAudioFilterFactory(() => createAudioFilterImplementation()).build();
-let audioFilterFactory = audioOptions.audioFilterFactory;
+let audioOptions = AudioOptions.builder().setAudioFilter(createAudioFilterImplementation()).build();
+let audioFilter = audioOptions.audioFilter;
 ```
 
 \

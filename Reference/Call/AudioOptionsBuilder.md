@@ -1,20 +1,19 @@
-- [`setAudioFilterFactory(audioFilterFactory: AudioFilterFactory): AudioOptionsBuilder`](#set-audio-filter-factory)
+- [`setAudioFilter(audioFilter: AudioFilter): AudioOptionsBuilder`](#set-audio-filter)
 - [`build(): AudioOptions`](#build)
 
 \
 \
 <a name="set-audio-filter"></a>
 
-## `setAudioFilterFactory(audioFilterFactory)`
+## `setAudioFilter(audioFilter)`
 
 ### Description
 
-Setter for the `audioFilterFactory` field.
+Setter for the `audioFilter` field.
 
 ### Arguments
 
-- `audioFilterFactory`: [`AudioFilterFactory`](./AudioFilterFactory) - Creator function which, when called, returns a
-  new object instance implementing the [`AudioFilter`](./AudioFilter) interface.
+- `audioFilter`: [`AudioFilter`](./AudioFilter) - An object instance implementing the [`AudioFilter`](./AudioFilter) interface.
 
 ### Returns
 
@@ -24,7 +23,7 @@ Setter for the `audioFilterFactory` field.
 
 ```javascript
 let audioOptionsBuilder = AudioOptions.builder();
-audioOptionsBuilder.setAudioFilterFactory(() => createAudioFilterImplementation());
+audioOptionsBuilder.setAudioFilter(createAudioFilterImplementation());
 ```
 
 \

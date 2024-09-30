@@ -2,14 +2,14 @@
 > For example implementations that fit common use cases, take a look at
 > our [`RTC extensions library`](https://github.com/infobip/infobip-rtc-extensions-js).
 
-- [`apply(inputTrack: MediaStreamTrack): Promise<MediaStreamTrack>`](#apply)
-- [`release(): Promise<void>`](#release)
+- [`start(inputTrack: MediaStreamTrack): Promise<MediaStreamTrack>`](#start)
+- [`stop(): Promise<void>`](#stop)
 
 \
 \
-<a name="apply"></a>
+<a name="start"></a>
 
-## `apply(inputTrack)`
+## `start(inputTrack)`
 
 ### Description
 
@@ -27,14 +27,15 @@ Applies the audio filter on a given input track.
 
 \
 \
-<a name="release"></a>
+<a name="stop"></a>
 
-## `release()`
+## `stop()`
 
 ### Description
 
 Called after the filter has been detached and no longer used. The method should release resources (if any) allocated by
-the filter to avoid memory leaks.
+the `start()` method to avoid memory leaks. Once stopped, the filter must be able to handle `start()` invocations, in
+case the filter is applied again.
 
 ### Arguments
 
@@ -43,4 +44,4 @@ the filter to avoid memory leaks.
 ### Returns
 
 - [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise
-  that resolves once all resources have been released.
+  that resolves once the operation is completed.
