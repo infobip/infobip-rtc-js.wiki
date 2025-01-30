@@ -1,6 +1,7 @@
 - [`WEBRTC`](#webrtc)
 - [`SIP`](#sip)
 - [`PHONE`](#phone)
+
 \
 \
 <a name="webrtc"></a>
@@ -11,6 +12,7 @@
 
 Endpoint type value for [`WebrtcEndpoint`](./WebrtcEndpoint).
 Represents a participant joining the conference from a WebRTC application (on the web or mobile).
+
 \
 \
 <a name="sip"></a>
@@ -21,6 +23,7 @@ Represents a participant joining the conference from a WebRTC application (on th
 
 Endpoint type value for [`SipEndpoint`](./SipEndpoint).
 Represents a participant joining the conference through a SIP server.
+
 \
 \
 <a name="phone"></a>

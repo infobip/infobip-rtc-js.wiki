@@ -30,7 +30,8 @@
 - [`dataChannel(): DataChannel`](#data-channel)
 - [`cameraOrientation(): CameraOrientation`](#camera-orientation)
 - [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
-- [`audioQualityMode(audioQualityMode: AudioQualityMode): void`](#audio-quality-mode)
+- [`setAudioQualityMode(audioQualityMode: AudioQualityMode): void`](#set-audio-quality-mode)
+- [`audioQualityMode(): AudioQualityMode`](#audio-quality-mode)
 - [`leave(): void`](#leave)
 - [`on(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on)
 
@@ -346,7 +347,8 @@ roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
     document.addEventListener("visibilitychange", () => {
         if (document.visibilityState !== 'visible') {
             console.log('Browser lost focus, stop showing remote video media.');
-            roomCall.pauseIncomingVideo();
+            roomCall.pauseIncomingVideo()
+                .catch(error => console.log(`Error: ${error}`));
         }
     });
 });
@@ -379,7 +381,8 @@ roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
     document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === 'visible') {
             console.log('Browser regained focus, showing remote video media.');
-            roomCall.resumeIncomingVideo();
+            roomCall.resumeIncomingVideo()
+                .catch(error => console.log(`Error: ${error}`));
         }
     });
 });
@@ -623,7 +626,8 @@ Returns information whether screen is being shared with remote peer.
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
 roomCall.on(CallsApiEvent.ESTABLISHED, _ => {
-    roomCall.screenShare(true);
+    roomCall.screenShare(true)
+        .catch(error => console.log(`Error: ${error}`));
 });
 roomCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
     if (roomCall.hasScreenShare()) {
@@ -1029,9 +1033,9 @@ roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
 
 \
 \
-<a name="audio-quality-mode"></a>
+<a name="set-audio-quality-mode"></a>
 
-## `audioQualityMode(audioQualityMode)`
+## `setAudioQualityMode(audioQualityMode)`
 
 ### Description
 
@@ -1051,8 +1055,34 @@ Sets the audio quality mode to a given enum value.
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
 roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
-    roomCall.audioQualityMode(AudioQualityMode.LOW_DATA)
+  roomCall.setAudioQualityMode(AudioQualityMode.LOW_DATA)
 });
+```
+
+\
+\
+<a name="audio-quality-mode"></a>
+
+## `audioQualityMode()`
+
+### Description
+
+Returns the audio quality mode that is used during the call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio quality mode.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().build());
+console.log(`Audio quality mode: ${roomCall.audioQualityMode()}`);
 ```
 
 \
@@ -1292,7 +1322,8 @@ Configures the event handler for room call events.
       ```
 
   - [`ROOM_RECORDING_STARTED`](./CallsApiEvent#room-recording-started) - An event that is triggered once
-    a Room recording starts. It includes [RecordingType](./RecordingType) object which details the type of recording initiated.
+    a Room recording starts. It includes [RecordingType](./RecordingType) enum value which corresponds to the type of
+    recording initiated.
 
       ```javascript
       event = { recordingType: RecordingType }

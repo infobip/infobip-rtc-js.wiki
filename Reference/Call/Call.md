@@ -1,5 +1,6 @@
 - [`id(): string`](#id)
 - [`options(): CallOptions`](#options)
+- [`customData(): CustomData`](#custom-data)
 - [`status(): CallStatus`](#status)
 - [`duration(): number`](#duration)
 - [`startTime(): Date`](#start-time)
@@ -16,7 +17,8 @@
 - [`setAudioFilter(audioFilter: AudioFilter): Promise<void>`](#set-audio-filter)
 - [`audioFilter(): AudioFilter`](#audio-filter)
 - [`clearAudioFilter(): Promise<void>`](#clear-audio-filter)
-- [`audioQualityMode(audioQualityMode: AudioQualityMode): void`](#audio-quality-mode)
+- [`setAudioQualityMode(audioQualityMode: AudioQualityMode): void`](#set-audio-quality-mode)
+- [`audioQualityMode(): AudioQualityMode`](#audio-quality-mode)
 - [`on(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
 
 \
@@ -69,6 +71,33 @@ Returns the call options this call was started with.
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let webrtcCall = infobipRTC.callWebrtc('alice', WebrtcCallOptions.builder().build());
 console.log(`Call options: ${JSON.stringify(webrtcCall.options())}`);
+```
+
+\
+\
+<a name="custom-data"></a>
+
+## `customData()`
+
+### Description
+
+Getter for the `customData` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`CustomData`](./CustomData) - Value of the `customData` field that is defined as an object of key-value `string` pairs.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCallOptions = WebrtcCallOptions.builder().setCustomData({'city': 'New York'}).build();
+let webrtcCall = infobipRTC.callWebrtc('alice', webrtcCallOptions);
+console.log(`Custom data: ${JSON.stringify(webrtcCall.customData())}`);
 ```
 
 \
@@ -546,9 +575,9 @@ webrtcCall.clearAudioFilter();
 
 \
 \
-<a name="audio-quality-mode"></a>
+<a name="set-audio-quality-mode"></a>
 
-## `audioQualityMode(audioQualityMode)`
+## `setAudioQualityMode(audioQualityMode)`
 
 ### Description
 
@@ -568,8 +597,34 @@ Sets the audio quality mode to a given enum value.
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
-    webrtcCall.audioQualityMode(AudioQualityMode.LOW_DATA)
+    webrtcCall.setAudioQualityMode(AudioQualityMode.LOW_DATA)
 });
+```
+
+\
+\
+<a name="audio-quality-mode"></a>
+
+## `audioQualityMode()`
+
+### Description
+
+Returns the audio quality mode that is used during the call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio quality mode.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+console.log(`Audio quality mode: ${webrtcCall.audioQualityMode()}`);
 ```
 
 \
@@ -634,6 +689,13 @@ Configures the event handler for call events.
       ```javascript
       event = { networkQuality: NetworkQuality, currentMediaStats: CurrentMediaStats }
       ```
+  
+  - [`CALL_RECORDING_STARTED`](./CallsApiEvent#call-recording-started) - An event that is triggered once
+    a call recording starts. It includes [RecordingType](./RecordingType) object which details the type of recording initiated.
+
+      ```javascript
+      event = { recordingType: RecordingType }
+      ```
 
 ### Returns
 
@@ -665,5 +727,8 @@ phoneCall.on(CallsApiEvent.ERROR, (event) => {
 });
 phoneCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
   console.log(`Local network quality is: ${NetworkQuality[event.networkQuality]}`);
+});
+phoneCall.on(CallsApiEvent.CALL_RECORDING_STARTED, (event) => {
+  console.log(`Call recording started with type: ${event.recordingType}`);
 });
 ```

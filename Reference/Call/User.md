@@ -1,5 +1,6 @@
 - [`identity(): string`](#identity)
 - [`displayName(): string`](#display-name)
+
 \
 \
 <a name="identity"></a>

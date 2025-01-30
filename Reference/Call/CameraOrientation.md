@@ -1,5 +1,6 @@
 - [`FRONT`](#front)
 - [`BACK`](#back)
+
 \
 \
 <a name="front"></a>
@@ -9,6 +10,7 @@
 ### Description
 
 Front facing camera.
+
 \
 \
 <a name="back"></a>

@@ -1,6 +1,7 @@
 # `extends` [`Call`](./Call)
 
 - [`options(): ViberCallOptions`](#options)
+
 \
 \
 <a name="options"></a>

@@ -10,7 +10,7 @@ npm install infobip-rtc --save
 Alternatively, you can include our distribution file directly in your JavaScript from our CDN:
 
 ```html
-<script src="//rtc.cdn.infobip.com/2.0.0/infobip.rtc.js"></script>
+<script src="//rtc.cdn.infobip.com/2.5.8/infobip.rtc.js"></script>
 ```
 
 The latest tag is also available:

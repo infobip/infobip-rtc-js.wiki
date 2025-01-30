@@ -1,5 +1,6 @@
 - [`static builder(): DeclineOptionsBuilder`](#builder)
 - [`declineOnAllDevices(): boolean`](#decline-on-all-devices)
+
 \
 \
 <a name="builder"></a>

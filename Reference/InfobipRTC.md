@@ -35,7 +35,8 @@ There are two types of events in Infobip RTC API:
   `participant-camera-video-added`, `participant-camera-video-removed`, `participant-screen-share-added`,
   `participant-screen-share-removed`, `remote-muted`, `remote-unmuted`, `remote-camera-video-added`,
   `remote-camera-video-removed`, `remote-screen-share-added`, `remote-screen-share-removed`, `network-quality-changed`,
-  `remote-network-quality-changed`.
+  `remote-network-quality-changed`, `call-recording-started`, `call-recording-stopped`, `conference-recording-started`,
+  `conference-recording-stopped`, `dialog-recording-started`, `dialog-recording-stopped`, `room-recording-started`.
 
 For details about which type of call can receive which types of events, please consult their respective reference
 documentation.

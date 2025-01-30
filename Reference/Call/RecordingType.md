@@ -2,6 +2,8 @@
 - [`AUDIO_AND_VIDEO`](#audio-and-video)
 - [`UNDEFINED`](#undefined)
 
+\
+\
 <a name="audio"></a>
 
 ## `AUDIO`
@@ -10,6 +12,8 @@
 
 Recording type that preferences recording audio media.
 
+\
+\
 <a name="audio-and-video"></a>
 
 ## `AUDIO_AND_VIDEO`
@@ -18,6 +22,8 @@ Recording type that preferences recording audio media.
 
 Recording type that preferences recording audio and video media.
 
+\
+\
 <a name="undefined"></a>
 
 ## `UNDEFINED`

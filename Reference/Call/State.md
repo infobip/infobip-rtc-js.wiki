@@ -1,5 +1,6 @@
 - [`JOINING`](#joining)
 - [`JOINED`](#joined)
+
 \
 \
 <a name="joining"></a>
@@ -9,6 +10,7 @@
 ### Description
 
 Represents the state when participant is joining the conference.
+
 \
 \
 <a name="joined"></a>

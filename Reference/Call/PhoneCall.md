@@ -1,6 +1,7 @@
 # `extends` [`Call`](./Call)
 
 - [`options(): PhoneCallOptions`](#options)
+
 \
 \
 <a name="options"></a>

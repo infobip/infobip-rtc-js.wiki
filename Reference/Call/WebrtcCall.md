@@ -1,7 +1,6 @@
 # `extends` [`Call`](./Call)
 
 - [`options(): WebrtcCallOptions`](#options)
-- [`customData(): CustomData`](#custom-data)
 - [`pauseIncomingVideo(): void`](#pause-incoming-video)
 - [`resumeIncomingVideo(): void`](#resume-incoming-video)
 - [`cameraVideo(cameraVideo: boolean): Promise<void>`](#camera-video)
@@ -51,33 +50,6 @@ console.log(`Call options: ${JSON.stringify(webrtcCall.options())}`);
 
 \
 \
-<a name="custom-data"></a>
-
-## `customData()`
-
-### Description
-
-Getter for the `customData` field.
-
-### Arguments
-
-- `none`
-
-### Returns
-
-- [`CustomData`](./CustomData) - Value of the `customData` field that is defined as an object of key-value `string` pairs.
-
-### Example
-
-```javascript
-let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let webrtcCallOptions = WebrtcCallOptions.builder().setCustomData({'city': 'New York'}).build();
-let webrtcCall = infobipRTC.callWebrtc('alice', webrtcCallOptions);
-console.log(`Custom data: ${JSON.stringify(webrtcCall.customData())}`);
-```
-
-\
-\
 <a name="pause-incoming-video"></a>
 
 ## `pauseIncomingVideo()`
@@ -103,7 +75,8 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState !== 'visible') {
             console.log('Browser lost focus, stop showing remote video media.');
-            webrtcCall.pauseIncomingVideo();
+            webrtcCall.pauseIncomingVideo()
+                .catch(error => console.log(`Error: ${error}`));
         }
     });
 });
@@ -136,7 +109,8 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
             console.log('Browser got focus back, start showing remote video media again.');
-            webrtcCall.resumeIncomingVideo();
+            webrtcCall.resumeIncomingVideo()
+                .catch(error => console.log(`Error: ${error}`));
         }
     });
 });
@@ -374,7 +348,8 @@ Returns information whether screen is being shared with remote peer.
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let webrtcCall = infobipRTC.callWebrtc('alice');
 webrtcCall.on('established', _ => {
-    webrtcCall.screenShare(true);
+    webrtcCall.screenShare(true)
+        .catch(error => console.log(`Error: ${error}`));
 });
 webrtcCall.on('screen-share-added', _ => {
     if (webrtcCall.hasScreenShare()) {
@@ -839,7 +814,8 @@ Configures the event handler for call events.
       ```
     
   - [`CALL_RECORDING_STARTED`](./CallsApiEvent#call-recording-started) - An event that is triggered once
-    a call recording starts. It includes [RecordingType](./RecordingType) object which details the type of recording initiated.
+    a call recording starts. It includes [RecordingType](./RecordingType) enum value which corresponds to the type of 
+    recording initiated.
 
       ```javascript
       event = { recordingType: RecordingType }

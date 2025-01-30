@@ -1,5 +1,6 @@
 - [`setDeclineOnAllDevices(_declineOnAllDevices: boolean): DeclineOptionsBuilder`](#set-decline-on-all-devices)
 - [`build(): DeclineOptions`](#build)
+
 \
 \
 <a name="set-decline-on-all-devices"></a>

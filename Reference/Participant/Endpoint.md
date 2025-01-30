@@ -1,5 +1,6 @@
 - [`identifier(): String`](#identifier)
 - [`displayIdentifier(): String`](#display-identifier)
+
 \
 \
 <a name="identifier"></a>

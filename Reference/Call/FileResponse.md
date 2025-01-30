@@ -11,6 +11,7 @@
 ## `id` : [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)
 
 A unique file identifier used to download or delete the file from the cloud using [WebRTC Files API](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc).
+
 \
 \
 <a name="name"></a>
@@ -18,6 +19,7 @@ A unique file identifier used to download or delete the file from the cloud usin
 ## `name` : [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)
 
 The name of the uploaded file.
+
 \
 \
 <a name="size"></a>
@@ -25,6 +27,7 @@ The name of the uploaded file.
 ## `size` : [`number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)
 
 The size of the uploaded file (in bytes).
+
 \
 \
 <a name="file-format"></a>
@@ -32,6 +35,7 @@ The size of the uploaded file (in bytes).
 ## `fileFormat` : [`FileFormat`](./FileFormat)
 
 The format of the uploaded file (currently supported formats are `PNG` and `JPEG`).
+
 \
 \
 <a name="creation-time"></a>

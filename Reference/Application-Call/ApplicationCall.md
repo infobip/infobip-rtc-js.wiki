@@ -29,7 +29,8 @@
 - [`dataChannel(): DataChannel`](#data-channel)
 - [`cameraOrientation(): CameraOrientation`](#camera-orientation)
 - [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
-- [`audioQualityMode(audioQualityMode: AudioQualityMode): void`](#audio-quality-mode)
+- [`setAudioQualityMode(audioQualityMode: AudioQualityMode): void`](#set-audio-quality-mode)
+- [`audioQualityMode(): AudioQualityMode`](#audio-quality-mode)
 - [`setReconnectHandler(reconnectHandler: ReconnectHandler): void`](#set-reconnect-handler)
 - [`hangup(): void`](#hangup)
 - [`recordingState(): RecordingState`](#recording-state)
@@ -417,7 +418,8 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState !== 'visible') {
             console.log('Browser lost focus, stop showing remote video media.');
-            applicationCall.pauseIncomingVideo();
+            applicationCall.pauseIncomingVideo()
+                .catch(error => console.log(`Error: ${error}`));
         }
     });
 });
@@ -450,7 +452,8 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
             console.log('Browser got focus back, start showing remote video media again.');
-            applicationCall.resumeIncomingVideo();
+            applicationCall.resumeIncomingVideo()
+                .catch(error => console.log(`Error: ${error}`));
         }
     });
 });
@@ -983,6 +986,7 @@ Returns current camera orientation.
 ### Example
 
 ```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let videoOptions = VideoOptions.builder().setCameraOrientation(CameraOrientation.BACK).build();
 let applicationCallOptions = ApplicationCallOptions.builder().setVideo(true).setVideoOptions(videoOptions).build();
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', applicationCallOptions);
@@ -1011,6 +1015,7 @@ Sets a local camera orientation to the given enum value.
 ### Example
 
 ```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', ApplicationCallOptions.builder().setVideo(true).build());
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
     applicationCall.setCameraOrientation(CameraOrientation.BACK)
@@ -1020,9 +1025,9 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="audio-quality-mode"></a>
+<a name="set-audio-quality-mode"></a>
 
-## `audioQualityMode(audioQualityMode)`
+## `setAudioQualityMode(audioQualityMode)`
 
 ### Description
 
@@ -1039,10 +1044,37 @@ Sets the audio quality mode to a given enum value.
 ### Example
 
 ```javascript
-let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', ApplicationCallOptions.builder().setVideo(true).build());
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
 applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
-    applicationCall.audioQualityMode(AudioQualityMode.LOW_DATA)
+  applicationCall.setAudioQualityMode(AudioQualityMode.LOW_DATA)
 });
+```
+
+\
+\
+<a name="audio-quality-mode"></a>
+
+## `audioQualityMode()`
+
+### Description
+
+Returns the audio quality mode that is used during the call.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`AudioQualityMode`](./AudioQualityMode) - Enum value that corresponds to the audio quality mode.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
+console.log(`Audio quality mode: ${applicationCall.audioQualityMode()}`);
 ```
 
 \
@@ -1386,8 +1418,8 @@ Configures the event handler for application call events.
         ```
 
     - [`CALL_RECORDING_STARTED`](./CallsApiEvent#call-recording-started) - An event that is triggered once a call
-      recording starts. It includes [RecordingType](./RecordingType) object which details the type of recording
-      initiated.
+      recording starts. It includes [RecordingType](./RecordingType) enum value which corresponds to the type of 
+      recording initiated.
 
         ```javascript
         event = { recordingType: RecordingType }
@@ -1401,8 +1433,8 @@ Configures the event handler for application call events.
         ```
 
     - [`CONFERENCE_RECORDING_STARTED`](./CallsApiEvent#conference-recording-started) - An event that is triggered once a
-      conference recording starts. It includes [RecordingType](./RecordingType) object which details the type of
-      recording initiated.
+      conference recording starts. It includes [RecordingType](./RecordingType) enum value which corresponds to the 
+      type of recording initiated.
 
         ```javascript
         event = { recordingType: RecordingType }
@@ -1416,8 +1448,8 @@ Configures the event handler for application call events.
         ```
 
     - [`DIALOG_RECORDING_STARTED`](./CallsApiEvent#dialog-recording-started) - An event that is triggered once a dialog
-      recording starts. It includes [RecordingType](./RecordingType) object which details the type of recording
-      initiated.
+      recording starts. It includes [RecordingType](./RecordingType) enum value which corresponds to the type of 
+      recording initiated.
 
         ```javascript
         event = { recordingType: RecordingType }

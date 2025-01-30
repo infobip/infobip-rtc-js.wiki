@@ -4,6 +4,7 @@
 - [`video(): boolean`](#video)
 - [`videoOptions(): VideoOptions`](#video-options)
 - [`dataChannel(): boolean`](#data-channel)
+
 \
 \
 <a name="builder"></a>

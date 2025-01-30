@@ -4,6 +4,7 @@
 - [`fromDisplayName(): String`](#from-display-name)
 - [`accept(options?: ApplicationCallOptions): void`](#accept)
 - [`decline(options?: DeclineOptions): void`](#decline)
+
 \
 \
 <a name="from"></a>

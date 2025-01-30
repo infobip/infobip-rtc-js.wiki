@@ -10,6 +10,7 @@
 ### Description
 
 Represents the camera video type.
+
 \
 \
 <a name="screen-share"></a>

@@ -10,6 +10,7 @@
 ### Description
 
 Represents the `.png` image format.
+
 \
 \
 <a name="jpeg"></a>

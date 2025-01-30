@@ -4,6 +4,7 @@
 - [`CONNECTING`](#connecting)
 - [`ESTABLISHED`](#established)
 - [`FINISHED`](#finished)
+
 \
 \
 <a name="initialized"></a>
@@ -13,6 +14,7 @@
 ### Description
 
 Call is created.
+
 \
 \
 <a name="calling"></a>
@@ -22,6 +24,7 @@ Call is created.
 ### Description
 
 Creating peer connection with the remote user.
+
 \
 \
 <a name="ringing"></a>
@@ -31,6 +34,7 @@ Creating peer connection with the remote user.
 ### Description
 
 Call is ringing on a remote device.
+
 \
 \
 <a name="connecting"></a>
@@ -40,6 +44,7 @@ Call is ringing on a remote device.
 ### Description
 
 Call is accepted by the remote peer and is connecting.
+
 \
 \
 <a name="established"></a>
@@ -49,6 +54,7 @@ Call is accepted by the remote peer and is connecting.
 ### Description
 
 Call is accepted and established.
+
 \
 \
 <a name="finished"></a>
