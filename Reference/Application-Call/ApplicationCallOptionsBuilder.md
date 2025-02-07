@@ -5,6 +5,7 @@
 - [`setCustomData(_customData: CustomData): ApplicationCallOptionsBuilder`](#set-custom-data)
 - [`setDataChannel(_dataChannel: boolean): ApplicationCallOptionsBuilder`](#set-data-channel)
 - [`setPlatformOptions(_platformOptions: PlatformOptions): ApplicationCallOptionsBuilder`](#set-platform-options)
+- [`setAutoReconnect(autoReconnect: boolean): ApplicationCallOptionsBuilder`](#set-auto-reconnect)
 - [`build(): ApplicationCallOptions`](#build)
 
 \
@@ -192,6 +193,32 @@ applicationCallOptionsBuilder.setPlatformOptions(PlatformOptions.builder()
         .setApplicationId("my-application-id")
         .setEntityId("my-entity-id")
         .build());
+```
+
+\
+\
+<a name="set-auto-reconnect"></a>
+
+## `setAutoReconnect(autoReconnect)`
+
+### Description
+
+Setter for the `autoReconnect` field.
+
+### Arguments
+
+- `autoReconnect`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -`true`
+  if the call should reconnect in case of connection loss. Disabled by default.
+
+### Returns
+
+- [`ApplicationCallOptionsBuilder`](./ApplicationCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
+applicationCallOptionsBuilder.setAutoReconnect(true);
 ```
 
 \

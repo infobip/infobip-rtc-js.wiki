@@ -5,6 +5,7 @@
 - [`setRecordingOptions(recordingOptions: WebrtcCallRecordingOptions): WebrtcCallOptionsBuilder`](#set-recording-options)
 - [`setCustomData(customData: CustomData): WebrtcCallOptionsBuilder`](#set-custom-data)
 - [`setDataChannel(dataChannel: boolean): WebrtcCallOptionsBuilder`](#set-data-channel)
+- [`setAutoReconnect(autoReconnect: boolean): WebrtcCallOptionsBuilder`](#set-auto-reconnect)
 - [`build(): WebrtcCallOptions`](#build)
 
 \
@@ -189,6 +190,32 @@ Setter for the `dataChannel` field.
 ```javascript
 let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
 webrtcCallOptionsBuilder.setDataChannel(true);
+```
+
+\
+\
+<a name="set-auto-reconnect"></a>
+
+## `setAutoReconnect(autoReconnect)`
+
+### Description
+
+Setter for the `autoReconnect` field.
+
+### Arguments
+
+- `autoReconnect`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -`true`
+  if the call should reconnect in case of connection loss. Disabled by default.
+
+### Returns
+
+- [`WebrtcCallOptionsBuilder`](./WebrtcCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
+webrtcCallOptionsBuilder.setAutoReconnect(true);
 ```
 
 \

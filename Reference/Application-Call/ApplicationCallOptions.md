@@ -6,6 +6,7 @@
 - [`customData(): CustomData`](#custom-data)
 - [`dataChannel(): boolean`](#data-channel)
 - [`platformOptions(): PlatformOptions`](#platform-options)
+- [`autoReconnect(): boolean`](#auto-reconnect)
 
 \
 \
@@ -221,4 +222,30 @@ let applicationCallOptions = ApplicationCallOptions.builder()
                 .build())
         .build();
 let platformOptions = applicationCallOptions.platformOptions
+```
+
+\
+\
+<a name="auto-reconnect"></a>
+
+## `autoReconnect()`
+
+### Description
+
+Getter for the `autoReconnect` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -
+  Value of the `autoReconnect` field indicating whether reconnect is enabled for this call.
+
+### Example
+
+```javascript
+let applicationCallOptions = ApplicationCallOptions.builder().setAutoReconnect(true).build();
+let isReconnectEnabled = applicationCallOptions.autoReconnect;
 ```

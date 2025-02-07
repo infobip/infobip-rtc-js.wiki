@@ -770,6 +770,18 @@ Configures the event handler for call events.
       event = {}
       ```
 
+  - [`REMOTE_DISCONNECTED`](./CallsApiEvent#remote-disconnected) - No additional data is provided in the event object.
+
+      ```javascript
+      event = {}
+      ```
+
+  - [`REMOTE_RECONNECTED`](./CallsApiEvent#remote-reconnected) - No additional data is provided in the event object.
+
+      ```javascript
+      event = {}
+      ```
+
   - [`REMOTE_CAMERA_VIDEO_ADDED`](./CallsApiEvent#remote-camera-video-added) -
       A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream)
       object representing the remote user's camera video stream.
@@ -821,6 +833,20 @@ Configures the event handler for call events.
       event = { recordingType: RecordingType }
       ```
 
+  - [`RECONNECTING`](./CallsApiEvent#reconnecting) - No additional data is provided in the
+    event object.
+
+      ```javascript
+      event = {}
+      ```
+
+  - [`RECONNECTED`](./CallsApiEvent#reconnected) - No additional data is provided in the
+    event object.
+
+      ```javascript
+      event = {}
+      ```
+
 ### Returns
 
 - `N/A`
@@ -832,7 +858,9 @@ Let's assume you have an audio HTML element with the id `callAudio` and video HT
 
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let webrtcCall = infobipRTC.callWebrtc('alice');
+let webrtcCall = infobipRTC.callWebrtc('alice', WebrtcCallOptions.builder()
+        .setAutoReconnect(true) // Required in order to receive RECONNECTING and RECONNECTED events
+        .build());
 
 webrtcCall.on(CallsApiEvent.RINGING, () => {
     console.log('Ringing...');
@@ -861,6 +889,22 @@ webrtcCall.on(CallsApiEvent.CAMERA_VIDEO_ADDED, (event) => {
 
 webrtcCall.on(CallsApiEvent.REMOTE_CAMERA_VIDEO_ADDED, (event) => {
     $('#remoteCameraVideo').srcObject = event.stream;
+});
+
+webrtcCall.on(CallsApiEvent.REMOTE_DISCONNECTED, (event) => {
+  console.log('Remote user has been disconnected!');
+});
+
+webrtcCall.on(CallsApiEvent.REMOTE_RECONNECTED, (event) => {
+  console.log('Remote user has been reconnected!');
+});
+
+webrtcCall.on(CallsApiEvent.DISCONNECTED, (event) => {
+  console.log('Call disconnected!');
+});
+
+webrtcCall.on(CallsApiEvent.RECONNECTED, (event) => {
+  console.log('Call reconnected!');
 });
 
 webrtcCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, (event) => {

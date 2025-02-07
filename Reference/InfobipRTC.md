@@ -33,7 +33,8 @@ There are two types of events in Infobip RTC API:
   `participant-joining`, `participant-joined`, `participant-muted`, `participant-unmuted`, `participant-deaf`,
   `participant-undeaf`, `participant-started-talking`, `participant-stopped-talking`, `participant-left`,
   `participant-camera-video-added`, `participant-camera-video-removed`, `participant-screen-share-added`,
-  `participant-screen-share-removed`, `remote-muted`, `remote-unmuted`, `remote-camera-video-added`,
+  `participant-screen-share-removed`, `reconnecting`, `reconnected`, `participant-disconnected`,`participant-reconnected`,
+  `remote-disconnected`, `remote-reconnected`, `remote-muted`, `remote-unmuted`, `remote-camera-video-added`,
   `remote-camera-video-removed`, `remote-screen-share-added`, `remote-screen-share-removed`, `network-quality-changed`,
   `remote-network-quality-changed`, `call-recording-started`, `call-recording-stopped`, `conference-recording-started`,
   `conference-recording-stopped`, `dialog-recording-started`, `dialog-recording-stopped`, `room-recording-started`.

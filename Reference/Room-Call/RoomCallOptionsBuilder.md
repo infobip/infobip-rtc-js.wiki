@@ -4,7 +4,7 @@
 - [`setVideoOptions(videoOptions: VideoOptions): RoomCallOptionsBuilder`](#set-video-options)
 - [`setRecordingOptions(recordingOptions: RoomCallRecordingOptions): RoomCallOptionsBuilder`](#set-recording-options)
 - [`setCustomData(customData: CustomData): RoomCallOptionsBuilder`](#set-custom-data)
-- [`setAutoRejoin(autoRejoin: boolean): RoomCallOptionsBuilder`](#set-auto-rejoin)
+- [`setAutoReconnect(autoReconnect: boolean): RoomCallOptionsBuilder`](#set-auto-reconnect)
 - [`setDataChannel(dataChannel: boolean): RoomCallOptionsBuilder`](#set-data-channel)
 - [`build(): RoomCallOptions`](#build)
 
@@ -168,20 +168,18 @@ roomCallOptionsBuilder.setCustomData({"city": "New York"});
 
 \
 \
-<a name="set-auto-rejoin"></a>
+<a name="set-auto-reconnect"></a>
 
-## `setAutoRejoin(autoRejoin)`
+## `setAutoReconnect(autoReconnect)`
 
 ### Description
 
-Setter for the `autoRejoin` field.
+Setter for the `autoReconnect` field.
 
 ### Arguments
 
-- `autoRejoin`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -`true`
-  if the call should initiate rejoining process when the connection is lost. If successful, the call will be rejoined in the
-  state that it was in when rejoining was initiated. For example, if the call was muted and had no video at the moment 
-  rejoining started, the rejoined call will have that same configuration. Disabled by default.
+- `autoReconnect`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -`true`
+  if the call should reconnect in case of connection loss. Disabled by default.
 
 ### Returns
 
@@ -191,7 +189,7 @@ Setter for the `autoRejoin` field.
 
 ```javascript
 let roomCallOptionsBuilder = RoomCallOptions.builder();
-roomCallOptionsBuilder.setAutoRejoin(true);
+roomCallOptionsBuilder.setAutoReconnect(true);
 ```
 
 \

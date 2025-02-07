@@ -2,7 +2,8 @@
 - [`setAudioOptions(audioOptions: AudioOptions): ViberCallOptionsBuilder`](#set-audio-options)
 - [`setRecordingOptions(recordingOptions: ViberCallRecordingOptions): ViberCallOptionsBuilder`](#set-recording-options)
 - [`setCustomData(customData: CustomData): ViberCallOptionsBuilder`](#set-custom-data)
-- [`build(): WebrtcCallOptions`](#build)
+- [`setAutoReconnect(autoReconnect): ViberCallOptionsBuilder`](#set-auto-reconnect)
+- [`build(): ViberCallOptions`](#build)
 
 \
 \
@@ -101,13 +102,39 @@ Setter for the `customData` field.
 
 ### Returns
 
-- [`RoomCallOptionsBuilder`](./RoomCallOptionsBuilder) - Instance of the builder.
+- [`ViberCallOptionsBuilder`](./ViberCallOptionsBuilder) - Instance of the builder.
 
 ### Example
 
 ```javascript
 let viberCallOptionsBuilder = ViberCallOptions.builder();
 viberCallOptionsBuilder.setCustomData({"city": "New York"});
+```
+
+\
+\
+<a name="set-auto-reconnect"></a>
+
+## `setAutoReconnect(autoReconnect)`
+
+### Description
+
+Setter for the `autoReconnect` field.
+
+### Arguments
+
+- `autoReconnect`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -`true`
+  if the call should reconnect in case of connection loss. Disabled by default.
+
+### Returns
+
+- [`ViberCallOptionsBuilder`](./ViberCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let viberCallOptionsBuilder = ViberCallOptions.builder();
+viberCallOptionsBuilder.setAutoReconnect(true);
 ```
 
 \

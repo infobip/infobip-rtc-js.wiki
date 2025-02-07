@@ -31,7 +31,6 @@
 - [`setCameraOrientation(cameraOrientation: CameraOrientation): Promise<void>`](#set-camera-orientation)
 - [`setAudioQualityMode(audioQualityMode: AudioQualityMode): void`](#set-audio-quality-mode)
 - [`audioQualityMode(): AudioQualityMode`](#audio-quality-mode)
-- [`setReconnectHandler(reconnectHandler: ReconnectHandler): void`](#set-reconnect-handler)
 - [`hangup(): void`](#hangup)
 - [`recordingState(): RecordingState`](#recording-state)
 - [`on(applicationCallApiEvent: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
@@ -1079,44 +1078,6 @@ console.log(`Audio quality mode: ${applicationCall.audioQualityMode()}`);
 
 \
 \
-<a name="set-reconnect-handler"></a>
-
-## `setReconnectHandler(reconnectHandler)`
-
-### Description
-
-Setter for the [`ReconnectHandler`](./ReconnectHandler). This callback is **required** in order to enable reconnect
-functionality on the application call level (receive [`RECONNECTING`](./CallsApiEvent#reconnecting) and
-[`RECONNECTED`](./CallsApiEvent#reconnected) events).
-
-### Arguments
-
-- [`reconnectHandler`](./ReconnectHandler) - A function used to set the
-  [`ApplicationCallOptions`](./ApplicationCallOptions) of the new (reconnected) call.
-
-### Returns
-
-- `N/A`
-
-### Example
-
-```javascript
-let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
-
-applicationCall.setReconnectHandler((reconnectingCallId, reconnectingCallOptions) => {
-    // Add any custom data that will help you handle the reconnect flow on your backend application
-    reconnectingCallOptions.customData["reconnectingCallId"] = reconnectingCallId;
-
-    // optionally turn off video
-    reconnectingCallOptions.video = false
-
-    return reconnectingCallOptions
-})
-```
-
-\
-\
 <a name="hangup"></a>
 
 ## `hangup()`
@@ -1462,6 +1423,20 @@ Configures the event handler for application call events.
         event = { }
         ```
 
+  - [`RECONNECTING`](./CallsApiEvent#reconnecting) - No additional data is provided in the
+    event object.
+
+      ```javascript
+      event = {}
+      ```
+
+  - [`RECONNECTED`](./CallsApiEvent#reconnected) - No additional data is provided in the
+    event object.
+
+      ```javascript
+      event = {}
+      ```
+
 ### Returns
 
 - `N/A`
@@ -1473,7 +1448,9 @@ and `remoteVideo`.
 
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
-let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', ApplicationCallOptions.builder()
+        .setAutoReconnect(true) // Required in order to receive RECONNECTING and RECONNECTED events
+        .build());
 
 applicationCall.on(CallsApiEvent.RINGING, () => {
     console.log('Ringing...');
@@ -1513,15 +1490,20 @@ applicationCall.on(CallsApiEvent.ERROR, (event) => {
     console.log(`An error has occurred. Error: ${event.errorCode.name}`);
 });
 
-// make sure to set reconnect handler callback. This is required in order 
-// to receive RECONNECTING and RECONNECTED events.
 applicationCall.on(CallsApiEvent.RECONNECTING, function (event) {
     console.log('Call is being reconnected, hang tight!');
 })
 
 applicationCall.on(CallsApiEvent.RECONNECTED, function (event) {
-    $('#remoteAudio').srcObject = event.stream;
     console.log(`You have successfully reconnected the call!`);
+});
+
+roomCall.on(CallsApiEvent.PARTICIPANT_DISCONNECTED, function (event) {
+  console.log(`Participant ${event.participant.endpoint.identifier} has disconnected!`);
+});
+
+roomCall.on(CallsApiEvent.PARTICIPANT_RECONNECTED, function (event) {
+  console.log(`Participant ${event.participant.endpoint.identifier} has reconnected!`);
 });
 
 applicationCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
@@ -1554,5 +1536,12 @@ applicationCall.on(CallsApiEvent.DIALOG_RECORDING_STARTED, (event) => {
 
 applicationCall.on(CallsApiEvent.DIALOG_RECORDING_STOPPED, (event) => {
     console.log(`Dialog recording stopped`);
+});
+
+applicationCall.on(CallsApiEvent.DISCONNECTED, (event) => {
+  console.log('Call disconnected!');
+});
+applicationCall.on(CallsApiEvent.RECONNECTED, (event) => {
+  console.log('Call reconnected!');
 });
 ```

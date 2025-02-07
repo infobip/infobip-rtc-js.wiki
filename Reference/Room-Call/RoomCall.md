@@ -1288,23 +1288,34 @@ Configures the event handler for room call events.
       event = { participant: Participant }
       ```
 
-  - [`ROOM_REJOINING`](./CallsApiEvent#room-rejoining) - No additional data is provided in the
+  - [`RECONNECTING`](./CallsApiEvent#reconnecting) - No additional data is provided in the
     event object.
 
       ```javascript
       event = {}
       ```
 
-  - [`ROOM_REJOINED`](./CallsApiEvent#room-rejoined) - Data containing rejoined room call information
-    is received in the event object. It contains room call id, room name, array of [`Participant`](./Participant)
-    objects representing the participants that are already in the room call, and the
-    [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
-    the reconnected room call.
+  - [`RECONNECTED`](./CallsApiEvent#reconnected) - No additional data is provided in the
+    event object.
 
       ```javascript
-      event = { id: string, name: string, participants: Participant[], stream: MediaStream }
+      event = {}
       ```
-    
+
+  - [`PARTICIPANT_DISCONNECTED`](./CallsApiEvent#participant-disconnected) -
+    A [`Participant`](./Participant) object representing the participant that disconnected.
+
+      ```javascript
+      event = { participant: Participant }
+      ```
+
+  - [`PARTICIPANT_RECONNECTED`](./CallsApiEvent#participant-reconnected) -
+    A [`Participant`](./Participant) object representing the participant that reconnected.
+
+      ```javascript
+      event = { participant: Participant }
+      ```
+
   - [`NETWORK_QUALITY_CHANGED`](./CallsApiEvent#network-quality-changed) - An event containing a 
     [NetworkQuality](./NetworkQuality) and a [CurrentMediaStats](./CurrentMediaStats) objects that provides details on the 
     network quality of a local participant and its corresponding media stats.
@@ -1342,7 +1353,7 @@ and `localScreenShare`.
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder()
-        .setAutoRejoin(true) // Required in order to receive ROOM_REJOINING and ROOM_REJOINED events
+        .setAutoReconnect(true) // Required in order to receive RECONNECT and RECONNECTED events
         .build());
 
 roomCall.on(CallsApiEvent.ROOM_JOINED, function (event) {
@@ -1395,14 +1406,20 @@ roomCall.on(CallsApiEvent.SCREEN_SHARE_REMOVED, function (event) {
   $('#localScreenShare').srcObject = null;
 });
 
-roomCall.on(CallsApiEvent.ROOM_REJOINING, function (event) {
-    console.log('Room call is being rejoined, hang tight!');
+roomCall.on(CallsApiEvent.RECONNECTING, function (event) {
+  console.log('Room call is being reconnected, hang tight!');
 })
 
-roomCall.on(CallsApiEvent.ROOM_REJOINED, function (event) {
-  $('#remoteAudio').srcObject = event.stream;
-  var participants = event.participants.map(participant => participant.endpoint.identifier).join(", ");
-  console.log(`You have successfully rejoined the room with ${event.participants.length} participants: ${participants}!`);
+roomCall.on(CallsApiEvent.RECONNECTED, function (event) {
+  console.log(`You have successfully reconnected the call!`);
+});
+
+roomCall.on(CallsApiEvent.PARTICIPANT_DISCONNECTED, function (event) {
+  console.log(`Participant ${event.participant.endpoint.identifier} has disconnected!`);
+});
+
+roomCall.on(CallsApiEvent.PARTICIPANT_RECONNECTED, function (event) {
+  console.log(`Participant ${event.participant.endpoint.identifier} has reconnected!`);
 });
 
 roomCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {

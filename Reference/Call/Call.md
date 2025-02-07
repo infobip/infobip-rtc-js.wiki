@@ -697,6 +697,20 @@ Configures the event handler for call events.
       event = { recordingType: RecordingType }
       ```
 
+  - [`RECONNECTING`](./CallsApiEvent#reconnecting) - No additional data is provided in the
+    event object.
+
+      ```javascript
+      event = {}
+      ```
+
+  - [`RECONNECTED`](./CallsApiEvent#reconnected) - No additional data is provided in the
+    event object.
+
+      ```javascript
+      event = {}
+      ```
+
 ### Returns
 
 - `N/A`
@@ -729,6 +743,12 @@ phoneCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
   console.log(`Local network quality is: ${NetworkQuality[event.networkQuality]}`);
 });
 phoneCall.on(CallsApiEvent.CALL_RECORDING_STARTED, (event) => {
-  console.log(`Call recording started with type: ${event.recordingType}`);
+    console.log(`Call recording started with type: ${event.recordingType}`);
+});
+phoneCall.on(CallsApiEvent.DISCONNECTED, (event) => {
+    console.log('Call disconnected!');
+});
+phoneCall.on(CallsApiEvent.RECONNECTED, (event) => {
+    console.log('Call reconnected!');
 });
 ```

@@ -3,6 +3,7 @@
 - [`setAudioOptions(audioOptions: AudioOptions): PhoneCallOptionsBuilder`](#set-audio-options)
 - [`setRecordingOptions(recordingOptions: PhoneCallRecordingOptions): PhoneCallOptionsBuilder`](#set-recording-options)
 - [`setCustomData(customData: CustomData): PhoneCallOptionsBuilder`](#set-custom-data)
+- [`setAutoReconnect(autoReconnect: boolean): PhoneCallOptionsBuilder`](#set-auto-reconnect)
 - [`build(): PhoneCallOptions`](#build)
 
 \
@@ -128,13 +129,39 @@ Setter for the `customData` field.
 
 ### Returns
 
-- [`RoomCallOptionsBuilder`](./RoomCallOptionsBuilder) - Instance of the builder.
+- [`PhoneCallOptionsBuilder`](./PhoneCallOptionsBuilder) - Instance of the builder.
 
 ### Example
 
 ```javascript
 let phoneCallOptionsBuilder = PhoneCallOptions.builder();
 phoneCallOptionsBuilder.setCustomData({"city": "New York"});
+```
+
+\
+\
+<a name="set-auto-reconnect"></a>
+
+## `setAutoReconnect(autoReconnect)`
+
+### Description
+
+Setter for the `autoReconnect` field.
+
+### Arguments
+
+- `autoReconnect`: [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) -`true`
+  if the call should reconnect in case of connection loss. Disabled by default.
+
+### Returns
+
+- [`PhoneCallOptionsBuilder`](./PhoneCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let phoneCallOptionsBuilder = PhoneCallOptions.builder();
+phoneCallOptionsBuilder.setAutoReconnect(true);
 ```
 
 \

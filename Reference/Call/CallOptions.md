@@ -2,6 +2,7 @@
 - [`audioOptions(): AudioOptions`](#audio-options)
 - [`recordingOptions(): RecordingOptions`](#recording-options)
 - [`customData(): CustomData`](#custom-data)
+- [`autoReconnect(): boolean`](#auto-reconnect)
 
 \
 \
@@ -109,4 +110,30 @@ Getter for the `customData` field.
 ```javascript
 let phoneCallOptionsBuilder = PhoneCallOptions.builder().setCustomData({'city': 'New York'}).build();
 let customData = phoneCallOptionsBuilder.customData;
+```
+
+\
+\
+<a name="auto-reconnect"></a>
+
+## `autoReconnect()`
+
+### Description
+
+Getter for the `autoReconnect` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - 
+Value of the `autoReconnect` field indicating whether reconnect is enabled for this call.
+
+### Example
+
+```javascript
+let phoneCallOptionsBuilder = PhoneCallOptions.builder().setAutoReconnect(true).build();
+let isReconnectEnabled = phoneCallOptionsBuilder.autoReconnect;
 ```

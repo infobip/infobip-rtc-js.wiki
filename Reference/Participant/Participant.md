@@ -1,6 +1,7 @@
 - [`state: State`](#state)
 - [`media: Media`](#media)
 - [`endpoint: Endpoint`](#endpoint)
+- [`disconnected: boolean`](#disconnected)
 
 \
 \
@@ -25,3 +26,11 @@ Represents the media the participant has in the call.
 ## `endpoint` : [`Endpoint`](./Endpoint)
 
 Represents the endpoint the participant is using to participate in the call.
+
+\
+\
+<a name="disconnected"></a>
+
+## `disconnected` : [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)
+
+Indicates whether the participant is currently disconnected.

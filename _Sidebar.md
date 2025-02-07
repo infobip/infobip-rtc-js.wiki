@@ -9,6 +9,7 @@
 - [Local video/audio filters](Local-video-and-audio-filters)
 - [Integration with Calls API](Integration-with-Calls-API)
 - [Global Routing](Global-Routing)
+- [Handling call reconnects](Handling-Reconnects)
 
 ## Migration guides
 
@@ -51,6 +52,7 @@
 - [AudioOptions](AudioOptions)
 - [AudioOptionsBuilder](AudioOptionsBuilder)
 - [AudioFilter](AudioFilter)
+- [AudioQualityMode](AudioQualityMode)
 
 - [VideoOptions](VideoOptions)
 - [VideoOptionsBuilder](VideoOptionsBuilder)
@@ -111,8 +113,6 @@
 - [LocalWebrtcCapturer](LocalWebrtcCapturer)
 - [ServerWebrtcCapturer](ServerWebrtcCapturer)
 - [VideoType](VideoType)
-
-- [ReconnectHandler](ReconnectHandler)
 
 - [DataChannel](DataChannel)
 - [DataChannelEvent](DataChannelEvent)

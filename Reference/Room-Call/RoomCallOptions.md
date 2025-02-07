@@ -5,7 +5,7 @@
 - [`videoOptions(): VideoOptions`](#video-options)
 - [`recordingOptions(): RoomCallRecordingOptions`](#recording-options)
 - [`customData(): CustomData`](#custom-data)
-- [`autoRejoin(): boolean`](#auto-rejoin)
+- [`autoReconnect(): boolean`](#auto-reconnect)
 - [`dataChannel(): boolean`](#data-channel)
 
 \
@@ -196,13 +196,13 @@ let customData = roomCallOptions.customData;
 
 \
 \
-<a name="auto-rejoin"></a>
+<a name="auto-reconnect"></a>
 
-## `autoRejoin()`
+## `autoReconnect()`
 
 ### Description
 
-Getter for the `autoRejoin` field.
+Getter for the `autoReconnect` field.
 
 ### Arguments
 
@@ -211,14 +211,14 @@ Getter for the `autoRejoin` field.
 ### Returns
 
 - [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of
-  the `autoRejoin` field indicating whether the room call should initiate rejoining process when connection
+  the `autoReconnect` field indicating whether the room call should initiate reconnecting process when connection
   is lost.
 
 ### Example
 
 ```javascript
-let roomCallOptions = RoomCallOptions.builder().setAutoRejoin(true).build();
-let isAutoRejoin = roomCallOptions.autoRejoin;
+let roomCallOptions = RoomCallOptions.builder().setAutoReconnect(true).build();
+let isAutoReconnect = roomCallOptions.autoReconnect;
 ```
 
 \

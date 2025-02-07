@@ -16,6 +16,8 @@
 - [`PARTICIPANT_JOINED`](#participant-joined)
 - [`PARTICIPANT_MUTED`](#participant-muted)
 - [`PARTICIPANT_UNMUTED`](#participant-unmuted)
+- [`PARTICIPANT_DISCONNECTED`](#participant-disconnected)
+- [`PARTICIPANT_RECONNECTED`](#participant-reconnected)
 - [`PARTICIPANT_DEAF`](#participant-deaf)
 - [`PARTICIPANT_UNDEAF`](#participant-undeaf)
 - [`PARTICIPANT_STARTED_TALKING`](#participant-started-talking)
@@ -25,6 +27,8 @@
 - [`PARTICIPANT_CAMERA_VIDEO_REMOVED`](#participant-camera-video-removed)
 - [`PARTICIPANT_SCREEN_SHARE_ADDED`](#participant-screen-share-added)
 - [`PARTICIPANT_SCREEN_SHARE_REMOVED`](#participant-screen-share-removed)
+- [`REMOTE_DISCONNECTED`](#remote-disconnected)
+- [`REMOTE_RECONNECTED`](#remote-reconnected)
 - [`REMOTE_MUTED`](#remote-muted)
 - [`REMOTE_UNMUTED`](#remote-unmuted)
 - [`REMOTE_CAMERA_VIDEO_ADDED`](#remote-camera-video-added)
@@ -36,8 +40,6 @@
 - [`PARTICPANT_NETWORK-QUALITY_CHANGED`](#participant-network-quality-changed)
 - [`DIALOG_JOINED`](#dialog-joined)
 - [`DIALOG_LEFT`](#dialog-left)
-- [`ROOM_REJOINING`](#room-rejoining)
-- [`ROOM_REJOINED`](#room-rejoined)
 - [`RECONNECTING`](#reconnecting)
 - [`RECONNECTED`](#reconnected)
 - [`CALL_RECORDING_STARTED`](#call-recording-started)
@@ -355,6 +357,38 @@ event = { participant: Participant }
 
 \
 \
+<a name="participant-disconnected"></a>
+
+## `PARTICIPANT_DISCONNECTED`
+
+### Description
+
+Event triggered when another participant has been disconnected in the conference or room.
+
+### Payload
+
+```javascript
+event = { participant: Participant }
+```
+
+\
+\
+<a name="participant-reconnected"></a>
+
+## `PARTICIPANT_RECONNECTED`
+
+### Description
+
+Event triggered when another participant has been reconnected in the conference or room.
+
+### Payload
+
+```javascript
+event = { participant: Participant }
+```
+
+\
+\
 <a name="participant-deaf"></a>
 
 ## `PARTICIPANT_DEAF`
@@ -479,6 +513,38 @@ Event triggered when another participant has removed their shared screen from th
 
 ```javascript
 event = { participant: Participant }
+```
+
+\
+\
+<a name="remote-disconnected"></a>
+
+## `REMOTE_DISCONNECTED`
+
+### Description
+
+Event triggered when the remote user has been disconnected.
+
+### Payload
+
+```javascript
+event = {}
+```
+
+\
+\
+<a name="remote-reconnected"></a>
+
+## `REMOTE_RECONNECTED`
+
+### Description
+
+Event triggered when the remote user has been reconnected.
+
+### Payload
+
+```javascript
+event = {}
 ```
 
 \
@@ -659,38 +725,6 @@ event = { errorCode: ErrorCode }
 
 \
 \
-<a name="room-rejoining"></a>
-
-## `ROOM_REJOINING`
-
-### Description
-
-Event triggered when the room call initiates rejoining process.
-
-### Payload
-
-```javascript
-event = {}
-```
-
-\
-\
-<a name="room-rejoined"></a>
-
-## `ROOM_REJOINED`
-
-### Description
-
-Event triggered when the room call has been successfully rejoined.
-
-### Payload
-
-```javascript
-event = { id: string, name: string, participants: Participant[], stream: MediaStream }
-```
-
-\
-\
 <a name="reconnecting"></a>
 
 ## `RECONNECTING`
@@ -718,7 +752,7 @@ Event triggered when the call has been successfully reconnected.
 ### Payload
 
 ```javascript
-event = { stream: MediaStream }
+event = {}
 ```
 
 \

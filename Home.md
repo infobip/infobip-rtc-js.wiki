@@ -15,6 +15,7 @@ We have prepared few tutorials for you to get started:
 - [Local video/audio filters](Local-video-and-audio-filters)
 - [Integration with Calls API](Integration-with-Calls-API)
 - [Global Routing](Global-Routing)
+- [Handling call reconnects](Handling-Reconnects)
 
 There is also one-stop [Quick Start Guide](https://github.com/infobip/infobip-rtc-js)
 that will give you everything you need to start building awesome RTC-enabled apps.
@@ -61,6 +62,7 @@ Reference documentation is also available:
 - [AudioOptions](AudioOptions)
 - [AudioOptionsBuilder](AudioOptionsBuilder)
 - [AudioFilter](AudioFilter)
+- [AudioQualityMode](AudioQualityMode)
 
 - [VideoOptions](VideoOptions)
 - [VideoOptionsBuilder](VideoOptionsBuilder)
@@ -121,8 +123,6 @@ Reference documentation is also available:
 - [ServerWebrtcCapturer](ServerWebrtcCapturer)
 - [VideoType](VideoType)
 - [RecordingState](RecordingState)
-
-- [ReconnectHandler](ReconnectHandler)
 
 - [DataChannel](DataChannel)
 - [DataChannelEvent](DataChannelEvent)
