@@ -1,15 +1,14 @@
 # `extends` [`Endpoint`](./Endpoint)
 
-- [`constructor()`](#constructor)
-
-- [`identifier: String`](#identifier)
-- [`displayIdentifier: String`](#display-identifier)
+- [`constructor(identity: string, displatName: string)`](#constructor)
+- [`identifier(): String`](#identifier)
+- [`displayIdentifier(): String`](#display-identifier)
 
 \
 \
 <a name="constructor"></a>
 
-## `constructor()`
+## `constructor(identity, displatName)`
 
 ### Description
 
@@ -17,28 +16,62 @@ Creates a new instance of `WebrtcEndpoint`.
 
 ### Arguments
 
-- `none`
+- `identity`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Identifier of the participant on this endpoint
+- `displatName`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Display name of the participant on this endpoint
 
 ### Example
 
 ```javascript
-let webrtcEndpoint = new WebrtcEndpoint();
-webrtcEndpoint.identifier = "identifier";
-webrtcEndpoint.displayIdentifier = "displayIdentifier";
-console.log(`This endpoints identifier is: ${webrtcEndpoint.identifier} and the display identifier is: ${webrtcEndpoint.displayIdentifier()`);
+let webrtcEndpoint = new WebrtcEndpoint("identity", "displayName");
+console.log(`This endpoints identifier is: ${webrtcEndpoint.identifier} and the display identifier is: ${webrtcEndpoint.displayIdentifier}`);
 ```
 
 \
 \
 <a name="identifier"></a>
 
-## `identifier` : [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)
+## `identifier()`
 
-Identifier of the participant on this endpoint
+### Description
+
+Returns the value of the display identifier on this endpoint represented by the participant's display name.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+  Identifier of the participant on this endpoint
+
+### Example
+
+```javascript
+console.log(`Identifier of the participant on this endpoint: ${endpoint.identifier}`);
+```
+
 \
 \
-<a name="name"></a>
+<a name="display-identifier"></a>
 
-## `displayIdentifier` : [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)
+## `displayIdentifier()`
 
-Display identifier of the participant on this endpoint
+### Description
+
+Returns the value of the participant's display identifier on this endpoint as a [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String).
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+  Display identifier of the participant on this endpoint
+
+### Example
+
+```javascript
+console.log(`Display identifier of the participant on this endpoint: ${endpoint.displayIdentifier}`);
+```
