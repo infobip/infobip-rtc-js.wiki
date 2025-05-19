@@ -1,6 +1,7 @@
 - [`AUDIO`](#audio)
 - [`AUDIO_AND_VIDEO`](#audio-and-video)
 - [`UNDEFINED`](#undefined)
+- [`NO_RECORDING`](#no_recording)
 
 \
 \
@@ -31,3 +32,13 @@ Recording type that preferences recording audio and video media.
 ### Description
 
 Recording type that does not preference recording either media.
+
+\
+\
+<a name="no_recording"></a>
+
+## `NO_RECORDING`
+
+### Description
+
+Recording type that preferences no recording of the media.

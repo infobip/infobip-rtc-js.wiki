@@ -1,3 +1,4 @@
 - [`AUDIO`](./RecordingType#audio)
 - [`AUDIO_AND_VIDEO`](./RecordingType#audio-and-video)
 - [`UNDEFINED`](./RecordingType#undefined)
+- [`NO_RECORDING`](./RecordingType#no_recording)
