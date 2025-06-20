@@ -49,6 +49,8 @@
 - [`DIALOG_RECORDING_STARTED`](#dialog-recording-started)
 - [`DIALOG_RECORDING_STOPPED`](#dialog-recording-stopped)
 - [`ROOM_RECORDING_STARTED`](#room-recording-started)
+- [`ROLE_CHANGED`](#role-changed)
+- [`PARTICIPANT_ROLE_CHANGED`](#participant-role-changed)
 
 \
 \
@@ -866,3 +868,23 @@ Event triggered when a Room recording has been started.
 ```javascript
 event = { recordingType: RecordingType }
 ```
+
+\
+\
+<a name="role-changed"></a>
+
+## `ROLE_CHANGED`
+
+### Description
+
+Event triggered when the role of local participant has been changed.
+
+\
+\
+<a name="participant-role-changed"></a>
+
+## `PARTICIPANT_ROLE_CHANGED`
+
+### Description
+
+Event triggered when another participant's role has been changed.

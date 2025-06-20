@@ -1204,11 +1204,11 @@ Configures the event handler for application call events.
         event = { stream: MediaStream }
         ```
 
-    - [`CAMERA_VIDEO_REMOVED`](./CallsApiEvent#camera-video-removed) - No additional data is provided in the event
-      object.
+    - [`CAMERA_VIDEO_REMOVED`](./CallsApiEvent#camera-video-removed) - A [`VideoRemovalReason`](./VideoRemovalReason)
+      enum value giving additional info on the reason for removing the camera video.
 
         ```javascript
-        event = {}
+        event = { reason: VideoRemovalReason }
         ```
 
     - [`SCREEN_SHARE_ADDED`](./CallsApiEvent#screen-share-added) -
@@ -1423,19 +1423,33 @@ Configures the event handler for application call events.
         event = { }
         ```
 
-  - [`RECONNECTING`](./CallsApiEvent#reconnecting) - No additional data is provided in the
-    event object.
+    - [`RECONNECTING`](./CallsApiEvent#reconnecting) - No additional data is provided in the
+      event object.
 
-      ```javascript
-      event = {}
-      ```
+        ```javascript
+        event = {}
+        ```
 
-  - [`RECONNECTED`](./CallsApiEvent#reconnected) - No additional data is provided in the
-    event object.
+    - [`RECONNECTED`](./CallsApiEvent#reconnected) - No additional data is provided in the
+      event object.
 
-      ```javascript
-      event = {}
-      ```
+        ```javascript
+        event = {}
+        ```
+
+    - [`ROLE_CHANGED`](./CallsApiEvent#role-changed) -
+      A [`Role`](./Role) object representing the new role of the local participant.
+
+        ```javascript
+        event = { role: Role }
+        ```
+
+    - [`PARTICIPANT_ROLE_CHANGED`](./CallsApiEvent#participant-role-changed) -
+      A [`Participant`](./Participant) object representing the participant whose role has changed.
+
+        ```javascript
+        event = { participant: Participant }
+        ```
 
 ### Returns
 
@@ -1541,7 +1555,16 @@ applicationCall.on(CallsApiEvent.DIALOG_RECORDING_STOPPED, (event) => {
 applicationCall.on(CallsApiEvent.DISCONNECTED, (event) => {
   console.log('Call disconnected!');
 });
+
 applicationCall.on(CallsApiEvent.RECONNECTED, (event) => {
   console.log('Call reconnected!');
+});
+
+applicationCall.on(CallsApiEvent.ROLE_CHANGED, (event) => {
+  console.log(`Local participant's role has changed to ${event.role.type}!`);
+});
+
+applicationCall.on(CallsApiEvent.RECONNECTED, (event) => {
+  console.log(`Role of participant: ${event.participant.endpoint.identifier} has changed to ${event.participant.role?.type}!`);
 });
 ```

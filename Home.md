@@ -101,6 +101,14 @@ Reference documentation is also available:
 - [State](State)
 - [Media](Media)
 
+- [Role](./Role)
+- [RoleType](./RoleType)
+- [DefaultRole](./DefaultRole)
+- [ListenerRole](./ListenerRole)
+- [MonitorRole](./MonitorRole)
+- [AdvisorRole](./AdvisorRole)
+- [AuditorRole](./AuditorRole)
+
 - [Endpoint](Endpoint)
 - [EndpointType](EndpointType)
 - [WebrtcEndpoint](WebrtcEndpoint)
