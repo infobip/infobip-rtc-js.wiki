@@ -117,6 +117,7 @@ Reference documentation is also available:
 - [WebsocketEndpoint](WebsocketEndpoint)
 
 - [Audio](Audio)
+- [Video](Video)
 - [CallStatus](CallStatus)
 - [ErrorCode](ErrorCode)
 

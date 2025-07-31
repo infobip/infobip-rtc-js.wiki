@@ -7,7 +7,7 @@
 
 ## `muted` : [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)
 
-Represents if the participant is muted. `true` if the participant is muted, otherwise set to `false`.
+Indicates whether the participant is muted. `true` if the participant is muted, otherwise set to `false`.
 
 \
 \
@@ -15,5 +15,5 @@ Represents if the participant is muted. `true` if the participant is muted, othe
 
 ## `deaf` : [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)
 
-Represents if the participant's audio is deafened. `true` if the participant is deafened,
+Indicates whether the participant's audio is deafened. `true` if the participant is deafened,
 otherwise set to `false`.

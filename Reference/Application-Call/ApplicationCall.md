@@ -1283,6 +1283,20 @@ Configures the event handler for application call events.
         event = { participant: Participant }
         ```
 
+    - [`PARTICIPANT_BLINDED`](./CallsApiEvent#participant-blinded) - A [`Participant`](./Participant) object representing the
+      participant that was blinded.
+
+        ```javascript
+        event = { participant: Participant }
+        ```
+
+    - [`PARTICIPANT_UNBLINDED`](./CallsApiEvent#participant-unblinded) - A [`Participant`](./Participant) object representing
+      the participant that was unblinded.
+
+        ```javascript
+        event = { participant: Participant }
+        ```
+
     - [`PARTICIPANT_STARTED_TALKING`](./CallsApiEvent#participant-started-talking) - A [`Participant`](./Participant)
       object representing the participant that started talking.
 
@@ -1354,7 +1368,7 @@ Configures the event handler for application call events.
         event = {}
         ```
 
-    - [`RECONNECTED`](./CallsApiEvent#reconnected) -
+    - [`RECONNECTED`](./CallsApiEvent#reconnected) - 
       A [`MediaStream`](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream) object representing the media in
       the call is received in the event object.
 

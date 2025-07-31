@@ -20,6 +20,8 @@
 - [`PARTICIPANT_RECONNECTED`](#participant-reconnected)
 - [`PARTICIPANT_DEAF`](#participant-deaf)
 - [`PARTICIPANT_UNDEAF`](#participant-undeaf)
+- [`PARTICIPANT_BLINDED`](#participant-blinded)
+- [`PARTICIPANT_UNBLINDED`](#participant-unblinded)
 - [`PARTICIPANT_STARTED_TALKING`](#participant-started-talking)
 - [`PARTICIPANT_STOPPED_TALKING`](#participant-stopped-talking)
 - [`PARTICIPANT_LEFT`](#participant-left)
@@ -414,6 +416,38 @@ event = { participant: Participant }
 ### Description
 
 Event triggered when another participant has been undeafened in the conference or room.
+
+### Payload
+
+```javascript
+event = { participant: Participant }
+```
+
+\
+\
+<a name="participant-blinded"></a>
+
+## `PARTICIPANT_BLINDED`
+
+### Description
+
+Event triggered when another participant has been blinded in the conference or room.
+
+### Payload
+
+```javascript
+event = { participant: Participant }
+```
+
+\
+\
+<a name="participant-unblinded"></a>
+
+## `PARTICIPANT_UNBLINDED`
+
+### Description
+
+Event triggered when another participant has been unblinded in the conference or room.
 
 ### Payload
 

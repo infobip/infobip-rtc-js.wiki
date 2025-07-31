@@ -108,6 +108,7 @@
 - [WebsocketEndpoint](WebsocketEndpoint)
 
 - [Audio](Audio)
+- [Video](Video)
 - [CallStatus](CallStatus)
 - [ErrorCode](ErrorCode)
 

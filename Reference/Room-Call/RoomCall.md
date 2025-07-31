@@ -1237,6 +1237,20 @@ Configures the event handler for room call events.
       event = { participant: Participant }
       ```
 
+  - [`PARTICIPANT_BLINDED`](./CallsApiEvent#participant-blinded) - A [`Participant`](./Participant)
+    object representing the participant that was blinded.
+
+      ```javascript
+      event = { participant: Participant }
+      ```
+
+  - [`PARTICIPANT_UNBLINDED`](./CallsApiEvent#participant-unblinded) - A [`Participant`](./Participant)
+    object representing the participant that was unblinded.
+
+      ```javascript
+      event = { participant: Participant }
+      ```
+
   - [`PARTICIPANT_STARTED_TALKING`](./CallsApiEvent#participant-started-talking) -
     A [`Participant`](./Participant) object representing the participant that started talking.
 
