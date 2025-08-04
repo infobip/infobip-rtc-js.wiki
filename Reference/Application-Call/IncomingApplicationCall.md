@@ -1,7 +1,7 @@
 # `extends` [`ApplicationCall`](./ApplicationCall)
 
-- [`from(): String`](#from)
-- [`fromDisplayName(): String`](#from-display-name)
+- [`from(): string`](#from)
+- [`fromDisplayName(): string | null`](#from-display-name)
 - [`accept(options?: ApplicationCallOptions): void`](#accept)
 - [`decline(options?: DeclineOptions): void`](#decline)
 

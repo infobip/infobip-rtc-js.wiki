@@ -2,8 +2,9 @@
 
 - [`websocketEndpointConfigId: String`](#websocket-endpoint-config-id)
 - [`constructor(identifier: string, websocketEndpointConfigId: string)`](#constructor)
-- [`identifier(): String`](#identifier)
-- [`displayIdentifier(): String`](#display-identifier)
+- [`type: EndpointType`](#endpoint-type)
+- [`identifier: string`](#identifier)
+- [`displayIdentifier: string`](#display-identifier)
 
 \
 \
@@ -33,11 +34,37 @@ Creates a new instance of `WebsocketEndpoint`.
 let websocketEndpoint = new WebscoketEndpoint("identifier", "websocketEndpoitntConfigId");
 console.log(`This endpoints identifier is: ${webrtcEndpoint.identifier} and the display identifier is: ${webrtcEndpoint.displayIdentifier}`);
 ```
+
+\
+\
+<a name="endpoint-type"></a>
+
+## `type`
+
+### Description
+
+Returns `WEBSOCKET` as the type of this endpoint.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`EndpointType`](./EndpointType)
+  Identifier of the participant on this endpoint
+
+### Example
+
+```javascript
+console.log(`Type of this endpoint: ${endpoint.type}`);
+```
+
 \
 \
 <a name="identifier"></a>
 
-## `identifier()`
+## `identifier`
 
 ### Description
 
@@ -62,7 +89,7 @@ console.log(`Identifier of the participant on this endpoint: ${endpoint.identifi
 \
 <a name="display-identifier"></a>
 
-## `displayIdentifier()`
+## `displayIdentifier`
 
 ### Description
 

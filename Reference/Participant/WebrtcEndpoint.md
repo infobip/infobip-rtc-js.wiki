@@ -1,8 +1,9 @@
 # `extends` [`Endpoint`](./Endpoint)
 
-- [`constructor(identity: string, displatName: string)`](#constructor)
-- [`identifier(): String`](#identifier)
-- [`displayIdentifier(): String`](#display-identifier)
+- [`constructor(identity: string, displayName: string)`](#constructor)
+- [`type: EndpointType`](#endpoint-type)
+- [`identifier: string`](#identifier)
+- [`displayIdentifier: string | null`](#display-identifier)
 
 \
 \
@@ -28,9 +29,34 @@ console.log(`This endpoints identifier is: ${webrtcEndpoint.identifier} and the 
 
 \
 \
+<a name="endpoint-type"></a>
+
+## `type`
+
+### Description
+
+Returns `WEBRTC` as the type of this endpoint.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`EndpointType`](./EndpointType)
+  Identifier of the participant on this endpoint
+
+### Example
+
+```javascript
+console.log(`Type of this endpoint: ${endpoint.type}`);
+```
+
+\
+\
 <a name="identifier"></a>
 
-## `identifier()`
+## `identifier`
 
 ### Description
 
@@ -55,7 +81,7 @@ console.log(`Identifier of the participant on this endpoint: ${endpoint.identifi
 \
 <a name="display-identifier"></a>
 
-## `displayIdentifier()`
+## `displayIdentifier`
 
 ### Description
 

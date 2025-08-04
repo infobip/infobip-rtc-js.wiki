@@ -1,2 +1,3 @@
-- [`abstract identifier(): String`](#identifier)
-- [`abstract displayIdentifier(): String`](#display-identifier)
+- [`type: EndpointType`](#endpoint-type)
+- [`abstract identifier: string`](#identifier)
+- [`abstract displayIdentifier: string | null`](#display-identifier)
