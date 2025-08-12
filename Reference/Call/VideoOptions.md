@@ -4,6 +4,7 @@
 - [`videoMode(): VideoMode`](#video-mode)
 - [`cameraVideoFrameRate(): number`](#camera-video-frame-rate)
 - [`screenShareFrameRate(): number`](#screen-share-frame-rate)
+- [`deviceId(): string`](#device-id)
 
 \
 \
@@ -165,4 +166,32 @@ let videoOptions = VideoOptions.builder()
         .setScreenShareFrameRate(30)
         .build();
 let cameraVideoFrameRate = videoOptions.videoMode.screenShareFrameRate;
+```
+
+\
+\
+<a name="device-id"></a>
+
+## `deviceId()`
+
+### Description
+
+Getter for the `deviceId` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - Value of the 
+  `deviceId` field representing the identifier of the preferred video input device.
+
+### Example
+
+```javascript
+let videoOptions = VideoOptions.builder()
+        .deviceId('my-preferred-device-id')
+        .build();
+let deviceId = videoOptions.deviceId
 ```

@@ -3,6 +3,7 @@
 - [`setVideoMode(videoMode: VideoMode): VideoOptionsBuilder`](#set-video-mode)
 - [`setCameraVideoFrameRate(cameraVideoFrameRate: number): VideoOptionsBuilder`](#set-camera-video-frame-rate)
 - [`setScreenShareFrameRate(screenShareFrameRate: number): VideoOptionsBuilder`](#set-screen-share-frame-rate)
+- [`setDeviceId(deviceId: string): VideoOptionsBuilder`](#set-device-id)
 - [`build(): VideoOptions`](#build)
 
 \
@@ -131,6 +132,32 @@ Setter for the `screenShareFrameRate` field.
 ```javascript
 let videoOptionsBuilder = VideoOptions.builder();
 videoOptionsBuilder.setScreenShareFrameRate(30);
+```
+
+\
+\
+<a name="set-device-id"></a>
+
+## `setDeviceId(deviceId)`
+
+### Description
+
+Setter for the `deviceId` field.
+
+### Arguments
+
+- `deviceId`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - 
+  Identifier of the preferred video input device.
+
+### Returns
+
+- [`VideoOptionsBuilder`](./VideoOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let videoOptionsBuilder = VideoOptions.builder();
+videoOptionsBuilder.setDeviceId('my-preferred-device-id');
 ```
 
 \
