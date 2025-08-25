@@ -1297,6 +1297,13 @@ Configures the event handler for application call events.
         event = { participant: Participant }
         ```
 
+    - [`TALKING_WHILE_MUTED`](./CallsApiEvent#talking-while-muted) - No additional data is provided in the
+      event object.
+
+        ```javascript
+        event = {}
+        ```
+
     - [`PARTICIPANT_STARTED_TALKING`](./CallsApiEvent#participant-started-talking) - A [`Participant`](./Participant)
       object representing the participant that started talking.
 
@@ -1510,6 +1517,10 @@ applicationCall.on(CallsApiEvent.PARTICIPANT_UNMUTED, (event) => _ => {
     console.log(`Participant: ${event.participant.endpoint.identifier} is unmuted`);
 });
 
+applicationCall.on(CallsApiEvent.TALKING_WHILE_MUTED, (event) => {
+    console.log('You are talking while muted. Do you want to unmute?');
+});
+
 applicationCall.on(CallsApiEvent.HANGUP, (event) => {
     console.log(`Call finished. Status: ${event.errorCode.name}`);
 });
@@ -1578,7 +1589,7 @@ applicationCall.on(CallsApiEvent.ROLE_CHANGED, (event) => {
   console.log(`Local participant's role has changed to ${event.role.type}!`);
 });
 
-applicationCall.on(CallsApiEvent.RECONNECTED, (event) => {
+applicationCall.on(CallsApiEvent.PARTICIPANT_ROLE_CHANGED, (event) => {
   console.log(`Role of participant: ${event.participant.endpoint.identifier} has changed to ${event.participant.role?.type}!`);
 });
 ```

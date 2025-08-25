@@ -1,6 +1,7 @@
 - [`static builder(): AudioOptionsBuilder`](#builder)
 - [`audioFilter(): AudioFilter`](#audio-filter)
 - [`audioQualityMode(): AudioQualityMode`](#audio-quality-mode)
+- [`detectTalkingWhileMuted(): boolean`](#detect-talking-while-muted)
 
 \
 \
@@ -75,4 +76,31 @@ Getter for the `audioQualityMode` field.
 ```javascript
 let audioOptions = AudioOptions.builder().setAudioQualityMode(AudioQualityMode.LOW_DATA).build();
 let audioQualityMode = audioOptions.audioQualityMode;
+```
+
+\
+\
+<a name="detect-talking-while-muted"></a>
+
+## `detectTalkingWhileMuted()`
+
+### Description
+
+Getter for the `detectTalkingWhileMuted` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean) - Value of the 
+`detectTalkingWhileMuted` field. If `true`, [`TALKING_WHILE_MUTED`](./CallsApiEvent#talking-while-muted) event will be
+emitted when microphone activity is detected while the call is muted.
+
+### Example
+
+```javascript
+let audioOptions = AudioOptions.builder().detectTalkingWhileMuted(true).build();
+let audioQualityMode = audioOptions.talkingWhileMuted;
 ```

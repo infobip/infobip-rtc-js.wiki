@@ -1251,6 +1251,13 @@ Configures the event handler for room call events.
       event = { participant: Participant }
       ```
 
+  - [`TALKING_WHILE_MUTED`](./CallsApiEvent#talking-while-muted) - No additional data is provided in the
+    event object.
+
+      ```javascript
+      event = {}
+      ```
+
   - [`PARTICIPANT_STARTED_TALKING`](./CallsApiEvent#participant-started-talking) -
     A [`Participant`](./Participant) object representing the participant that started talking.
 
@@ -1398,6 +1405,10 @@ roomCall.on(CallsApiEvent.PARTICIPANT_MUTED, function (event) {
 
 roomCall.on(CallsApiEvent.PARTICIPANT_UNMUTED, function (event) {
   console.log(`${event.participant.endpoint.identifier} unmuted.`);
+});
+
+roomCall.on(CallsApiEvent.TALKING_WHILE_MUTED, function (event) {
+    console.log('You are talking while muted. Do you want to unmute?');
 });
 
 roomCall.on(CallsApiEvent.CAMERA_VIDEO_ADDED, function (event) {

@@ -682,6 +682,13 @@ Configures the event handler for call events.
       event = { errorCode: ErrorCode }
       ```
 
+  - [`TALKING_WHILE_MUTED`](./CallsApiEvent#talking-while-muted) - No additional data is provided in the
+    event object.
+
+      ```javascript
+      event = {}
+      ```
+
   - [`NETWORK_QUALITY_CHANGED`](./CallsApiEvent#network-quality-changed) - An event containing a
     [NetworkQuality](./NetworkQuality) and a [CurrentMediaStats](./CurrentMediaStats) objects provides details on the
     network quality of a local participant and its corresponding media stats.
@@ -738,6 +745,9 @@ phoneCall.on(CallsApiEvent.HANGUP, (event) => {
 });
 phoneCall.on(CallsApiEvent.ERROR, (event) => {
     console.log(`An error has occurred. Error: ${event.errorCode.name}`);
+});
+phoneCall.on(CallsApiEvent.TALKING_WHILE_MUTED, (event) => {
+    console.log(`You are talking while muted. Do you want to unmute?`);
 });
 phoneCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {
   console.log(`Local network quality is: ${NetworkQuality[event.networkQuality]}`);

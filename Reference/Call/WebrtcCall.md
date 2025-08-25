@@ -770,6 +770,13 @@ Configures the event handler for call events.
       event = {}
       ```
 
+  - [`TALKING_WHILE_MUTED`](./CallsApiEvent#talking-while-muted) - No additional data is provided in the
+    event object.
+
+      ```javascript
+      event = {}
+      ```
+
   - [`REMOTE_DISCONNECTED`](./CallsApiEvent#remote-disconnected) - No additional data is provided in the event object.
 
       ```javascript
@@ -919,8 +926,12 @@ webrtcCall.on(CallsApiEvent.REMOTE_MUTED, (event) => {
     console.log(`Remote user is muted`);
 });
 
-webrtcCall.on(CallsApiEvent.REMOTE_UNMUTED, (event) => _ => {
+webrtcCall.on(CallsApiEvent.REMOTE_UNMUTED, (event) => {
     console.log(`Remote user is unmuted`);
+});
+
+webrtcCall.on(CallsApiEvent.TALKING_WHILE_MUTED, (event) => {
+    console.log(`You are talking while muted. Do you want to unmute?`);
 });
 
 webrtcCall.on(CallsApiEvent.NETWORK_QUALITY_CHANGED, (event) => {

@@ -53,6 +53,7 @@
 - [`ROOM_RECORDING_STARTED`](#room-recording-started)
 - [`ROLE_CHANGED`](#role-changed)
 - [`PARTICIPANT_ROLE_CHANGED`](#participant-role-changed)
+- [`TALKING_WHILE_MUTED`](#talking-while-muted)
 
 \
 \
@@ -922,3 +923,13 @@ Event triggered when the role of local participant has been changed.
 ### Description
 
 Event triggered when another participant's role has been changed.
+
+\
+\
+<a name="talking-while-muted"></a>
+
+## `TALKING_WHILE_MUTED`
+
+### Description
+
+Event triggered when microphone activity is detected while muted in the call.
