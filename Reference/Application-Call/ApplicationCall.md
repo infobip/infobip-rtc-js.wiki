@@ -1304,6 +1304,20 @@ Configures the event handler for application call events.
         event = {}
         ```
 
+    - [`STARTED_TALKING`](./CallsApiEvent#started-talking) - No additional data is provided in the
+      event object.
+
+        ```javascript
+        event = {}
+        ```
+
+    - [`STOPPED_TALKING`](./CallsApiEvent#stopped-talking) - No additional data is provided in the
+      event object.
+
+        ```javascript
+        event = {}
+        ```
+
     - [`PARTICIPANT_STARTED_TALKING`](./CallsApiEvent#participant-started-talking) - A [`Participant`](./Participant)
       object representing the participant that started talking.
 
@@ -1519,6 +1533,14 @@ applicationCall.on(CallsApiEvent.PARTICIPANT_UNMUTED, (event) => _ => {
 
 applicationCall.on(CallsApiEvent.TALKING_WHILE_MUTED, (event) => {
     console.log('You are talking while muted. Do you want to unmute?');
+});
+
+applicationCall.on(CallsApiEvent.STARTED_TALKING, (event) => {
+    console.log('You started talking!');
+});
+
+applicationCall.on(CallsApiEvent.STOPPED_TALKING, (event) => {
+    console.log('You stopped talking!');
 });
 
 applicationCall.on(CallsApiEvent.HANGUP, (event) => {

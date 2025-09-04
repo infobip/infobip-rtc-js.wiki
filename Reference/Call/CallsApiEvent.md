@@ -933,3 +933,23 @@ Event triggered when another participant's role has been changed.
 ### Description
 
 Event triggered when microphone activity is detected while muted in the call.
+
+\
+\
+<a name="started-talking"></a>
+
+## `STARTED_TALKING`
+
+### Description
+
+Event triggered when local participant starts talking in a conference or room.
+
+\
+\
+<a name="talking-while-muted"></a>
+
+## `TALKING_WHILE_MUTED`
+
+### Description
+
+Event triggered when local participant stops talking in a conference or room.
