@@ -4,7 +4,7 @@ while you focus on your application's user experience and business logic.
 We currently support audio and video calls between two web or app users, and phone calls between web or app user
 and actual phone device.
 
-We have prepared few tutorials for you to get started:
+We have prepared a few tutorials for you to get started:
 
 - [Prerequisites](Prerequisites)
     - [First-time setup](Setup)

@@ -7,8 +7,8 @@
 
 - [`callApplication(callsConfigurationId: string, options?: ApplicationCallOptions): ApplicationCall`](#call-application)
 - [`callWebrtc(identity: string, options?: WebrtcCallOptions): WebrtcCall`](#call-webrtc)
-- [`callPhone(phoneNumber: string, phoneCallptions?: PhoneCallOptions): PhoneCall`](#call-phone)
-- [`callViber(phoneNumber: string, from: string, viberCallptions?: ViberCallOptions): ViberCall`](#call-viber)
+- [`callPhone(phoneNumber: string, phoneCallOptions?: PhoneCallOptions): PhoneCall`](#call-phone)
+- [`callViber(phoneNumber: string, from: string, viberCallOptions?: ViberCallOptions): ViberCall`](#call-viber)
 - [`getAudioInputDevices(): Promise<MediaDeviceInfo[]>`](#get-audio-input-devices)
 - [`getAudioOutputDevices(): Promise<MediaDeviceInfo[]>`](#get-audio-output-devices)
 - [`getVideoInputDevices(): Promise<MediaDeviceInfo[]>`](#get-video-input-devices)
@@ -135,7 +135,7 @@ Configures the event handler for RTC events, ones that are configured globally, 
 ### Arguments
 
 - `eventName`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
-  Name of the RTC event. Name of RTC event. Allowed values are:
+  Name of the RTC event. Allowed values are:
   `connected`, `disconnected`, `reconnecting`, `reconnected`, `incoming-application-call` and `incoming-webrtc-call`.
 - `eventHandler`: `any` - Function that will be called when specified event occurs, with exactly one parameter being
   passed to the function containing event information. Depending on the event, the passed parameter will contain a set
@@ -346,7 +346,7 @@ Makes an outgoing call to a Viber application associated with the given phone nu
 ```javascript
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
-let viberCall = infobipRTC.callViber('41793026727', '33712345678', PhoneCallOptions.builder().build());
+let viberCall = infobipRTC.callViber('41793026727', '33712345678', ViberCallOptions.builder().build());
 ```
 
 \
