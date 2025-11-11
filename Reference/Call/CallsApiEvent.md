@@ -54,6 +54,9 @@
 - [`ROLE_CHANGED`](#role-changed)
 - [`PARTICIPANT_ROLE_CHANGED`](#participant-role-changed)
 - [`TALKING_WHILE_MUTED`](#talking-while-muted)
+- [`STARTED_TALKING`](#started_talking)
+- [`STOPPED_TALKING`](#stopped_talking)
+- [`MESSAGE_RECEIVED`](#message_received)
 
 \
 \
@@ -946,10 +949,24 @@ Event triggered when local participant starts talking in a conference or room.
 
 \
 \
-<a name="talking-while-muted"></a>
+<a name="stopped-talking"></a>
 
-## `TALKING_WHILE_MUTED`
+## `STOPPED_TALKING`
 
 ### Description
 
 Event triggered when local participant stops talking in a conference or room.
+
+\
+\
+<a name="message-received"></a>
+
+## `MESSAGE_RECEIVED`
+
+### Description
+
+Event triggered when a message is received. A message can be sent to a specific application call by invoking
+the [Calls API endpoint](https://www.infobip.com/docs/api/channels/voice/calls/call-legs/call-send-message). Alternatively, messages can be sent to all
+WebRTC participants in a conference or dialog by using the Calls API methods for sending a message to
+a [conference](https://www.infobip.com/docs/api/channels/voice/calls/conference-calls/conference-send-message) or
+a [dialog](https://www.infobip.com/docs/api/channels/voice/calls/dialog-calls/dialog-send-message).

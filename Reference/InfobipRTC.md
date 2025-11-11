@@ -27,17 +27,16 @@ There are two types of events in Infobip RTC API:
 
 - [`RTC events`](#on) - Ones that are configured globally, per connection basis. Allowed values are: `connected`,
   `disconnected`, `reconnecting`, `reconnected`, `incoming-application-call`, and `incoming-webrtc-call`.
-- [`Calls API events`](./CallsApiEvent) - Ones that are configured per call basis. Allowed values are: `ringing`,
-  `early-media`, `established`, `hangup`, `error`, `camera-video-added`, `camera-video-updated`, `camera-video-removed`
-  `screen-share-added`, `screen-share-removed`, `room-joined`, `room-left`, `conference-joined`, `conference-left`,
-  `participant-joining`, `participant-joined`, `participant-muted`, `participant-unmuted`, `participant-deaf`,
-  `participant-undeaf`, `participant-started-talking`, `participant-stopped-talking`, `participant-left`,
-  `participant-camera-video-added`, `participant-camera-video-removed`, `participant-screen-share-added`,
-  `participant-screen-share-removed`, `reconnecting`, `reconnected`, `participant-disconnected`,`participant-reconnected`,
-  `remote-disconnected`, `remote-reconnected`, `remote-muted`, `remote-unmuted`, `remote-camera-video-added`,
-  `remote-camera-video-removed`, `remote-screen-share-added`, `remote-screen-share-removed`, `network-quality-changed`,
-  `remote-network-quality-changed`, `call-recording-started`, `call-recording-stopped`, `conference-recording-started`,
-  `conference-recording-stopped`, `dialog-recording-started`, `dialog-recording-stopped`, `room-recording-started`.
+- [`Calls API events`](./CallsApiEvent) - Ones that are configured per call basis. Allowed values are: `ringing`, `early-media`, `established`, `hangup`,
+  `error`, `camera-video-added`, `camera-video-updated`, `camera-video-removed`, `screen-share-added`, `screen-share-removed`, `room-joined`, `room-left`,
+  `conference-joined`, `conference-left`, `participant-joining`, `participant-joined`, `participant-muted`, `participant-unmuted`, `participant-deaf`,
+  `participant-undeaf`, `participant-started-talking`, `participant-stopped-talking`, `participant-left`, `participant-camera-video-added`,
+  `participant-camera-video-removed`, `participant-screen-share-added`, `participant-screen-share-removed`, `reconnecting`, `reconnected`,
+  `participant-disconnected`,`participant-reconnected`, `remote-disconnected`, `remote-reconnected`, `remote-muted`, `remote-unmuted`,
+  `remote-camera-video-added`, `remote-camera-video-removed`, `remote-screen-share-added`, `remote-screen-share-removed`, `network-quality-changed`,
+  `remote-network-quality-changed`, `call-recording-started`, `call-recording-stopped`, `conference-recording-started`, `conference-recording-stopped`,
+  `dialog-recording-started`, `dialog-recording-stopped`, `room-recording-started`, `role-changed`, `participant-role-changed`, `talking-while-muted`,
+  `started-talking`, `stopped-talking`, `message-received`.
 
 For details about which type of call can receive which types of events, please consult their respective reference
 documentation.

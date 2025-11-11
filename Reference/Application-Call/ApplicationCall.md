@@ -1485,6 +1485,14 @@ Configures the event handler for application call events.
         ```javascript
         event = { participant: Participant }
         ```
+      
+    - [`MESSAGE_RECEIVD`](./CallsApiEvent#message-received) - A message sent to a WebRTC endpoint using the Calls API.
+
+        ```javascript
+        event = { message: string }
+        ```
+      
+### Arguments 
 
 ### Returns
 
@@ -1613,5 +1621,9 @@ applicationCall.on(CallsApiEvent.ROLE_CHANGED, (event) => {
 
 applicationCall.on(CallsApiEvent.PARTICIPANT_ROLE_CHANGED, (event) => {
   console.log(`Role of participant: ${event.participant.endpoint.identifier} has changed to ${event.participant.role?.type}!`);
+});
+
+applicationCall.on(CallsApiEvent.MESSAGE_RECEIVED, (event) => {
+  console.log(`Message received: ${event.message}`);
 });
 ```
