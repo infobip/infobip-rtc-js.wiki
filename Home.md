@@ -35,6 +35,7 @@ Reference documentation is also available:
 - [Call](Call)
 - [CallOptions](CallOptions)
 - [CallOptionsBuilder](CallOptionsBuilder)
+- [CustomData](CustomData)
 
 - [WebrtcCall](WebrtcCall)
 - [IncomingWebrtcCall](IncomingWebrtcCall)
@@ -44,6 +45,9 @@ Reference documentation is also available:
 - [PhoneCall](PhoneCall)
 - [PhoneCallOptions](PhoneCallOptions)
 - [PhoneCallOptionsBuilder](PhoneCallOptionsBuilder)
+- [MachineDetectionOptions](MachineDetectionOptions)
+- [MachineDetectionOptionsBuilder](MachineDetectionOptionsBuilder)
+- [ConfidenceRating](ConfidenceRating)
 
 - [ViberCall](ViberCall)
 - [ViberCallOptions](ViberCallOptions)

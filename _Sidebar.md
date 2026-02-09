@@ -25,6 +25,7 @@
 - [Call](Call)
 - [CallOptions](CallOptions)
 - [CallOptionsBuilder](CallOptionsBuilder)
+- [CustomData](CustomData)
 
 - [WebrtcCall](WebrtcCall)
 - [IncomingWebrtcCall](IncomingWebrtcCall)
@@ -34,6 +35,9 @@
 - [PhoneCall](PhoneCall)
 - [PhoneCallOptions](PhoneCallOptions)
 - [PhoneCallOptionsBuilder](PhoneCallOptionsBuilder)
+- [MachineDetectionOptions](MachineDetectionOptions)
+- [MachineDetectionOptionsBuilder](MachineDetectionOptionsBuilder)
+- [ConfidenceRating](ConfidenceRating)
 
 - [ViberCall](ViberCall)
 - [ViberCallOptions](ViberCallOptions)

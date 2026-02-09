@@ -39,7 +39,7 @@
 - [`REMOTE_SCREEN_SHARE_REMOVED`](#remote-screen-share-removed)
 - [`NETWORK_QUALITY_CHANGED`](#network-quality-changed)
 - [`REMOTE_NETWORK_QUALITY_CHANGED`](#remote-network-quality-changed)
-- [`PARTICPANT_NETWORK-QUALITY_CHANGED`](#participant-network-quality-changed)
+- [`PARTICIPANT_NETWORK_QUALITY_CHANGED`](#participant-network-quality-changed)
 - [`DIALOG_JOINED`](#dialog-joined)
 - [`DIALOG_LEFT`](#dialog-left)
 - [`RECONNECTING`](#reconnecting)
@@ -54,9 +54,11 @@
 - [`ROLE_CHANGED`](#role-changed)
 - [`PARTICIPANT_ROLE_CHANGED`](#participant-role-changed)
 - [`TALKING_WHILE_MUTED`](#talking-while-muted)
-- [`STARTED_TALKING`](#started_talking)
-- [`STOPPED_TALKING`](#stopped_talking)
-- [`MESSAGE_RECEIVED`](#message_received)
+- [`STARTED_TALKING`](#started-talking)
+- [`STOPPED_TALKING`](#stopped-talking)
+- [`MESSAGE_RECEIVED`](#message-received)
+- [`MACHINE_DETECTION_FINISHED`](#machine-detection-finished)
+- [`MACHINE_DETECTION_FAILED`](#machine-detection-failed)
 
 \
 \
@@ -824,7 +826,7 @@ Event triggered when call recording has been stopped.
 ### Payload
 
 ```javascript
-event = { }
+event = {}
 ```
 
 \
@@ -856,7 +858,7 @@ Event triggered when conference recording has been stopped.
 ### Payload
 
 ```javascript
-event = { }
+event = {}
 ```
 
 \
@@ -888,7 +890,7 @@ Event triggered when dialog recording has been stopped.
 ### Payload
 
 ```javascript
-event = { }
+event = {}
 ```
 
 \
@@ -966,7 +968,45 @@ Event triggered when local participant stops talking in a conference or room.
 ### Description
 
 Event triggered when a message is received. A message can be sent to a specific application call by invoking
-the [Calls API endpoint](https://www.infobip.com/docs/api/channels/voice/calls/call-legs/call-send-message). Alternatively, messages can be sent to all
-WebRTC participants in a conference or dialog by using the Calls API methods for sending a message to
+the [Calls API endpoint](https://www.infobip.com/docs/api/channels/voice/calls/call-legs/call-send-message).
+Alternatively, messages can be sent to all WebRTC participants in a conference or dialog by using the Calls API methods
+for sending a message to
 a [conference](https://www.infobip.com/docs/api/channels/voice/calls/conference-calls/conference-send-message) or
 a [dialog](https://www.infobip.com/docs/api/channels/voice/calls/dialog-calls/dialog-send-message).
+
+\
+\
+<a name="machine-detection-finished"></a>
+
+## `MACHINE_DETECTION_FINISHED`
+
+### Description
+
+Event triggered
+when [Automated Machine Detection (AMD)](https://www.infobip.com/docs/voice-and-video/calls#automated-machine-detection-understanding-calls-api)
+has finished successfully. This event provides the detection result indicating whether a human or a machine answered the
+call and a map of confidence scores for each detection class.
+
+### Payload
+
+```javascript
+event = { detectionResult: string, confidenceRating: ConfidenceRating }
+```
+
+\
+\
+<a name="machine-detection-failed"></a>
+
+## `MACHINE_DETECTION_FAILED`
+
+### Description
+
+Event triggered
+when [Automated Machine Detection (AMD)](https://www.infobip.com/docs/voice-and-video/calls#automated-machine-detection-understanding-calls-api)
+has failed containing the reason for the failure.
+
+### Payload
+
+```javascript
+event = { reason: string }
+```

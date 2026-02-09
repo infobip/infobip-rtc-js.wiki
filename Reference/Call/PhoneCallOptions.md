@@ -2,6 +2,7 @@
 
 - [`static builder(): PhoneCallOptionsBuilder`](#builder)
 - [`from(): string`](#from)
+- [`machineDetectionOptions(): MachineDetectionOptions`](#machine-detection-options)
 
 \
 \
@@ -51,4 +52,31 @@ Getter for the `from` field.
 ```javascript
 let phoneCallOptions = PhoneCallOptions.builder().setFrom('33712345678').build();
 let from = phoneCallOptions.from;
+```
+
+\
+\
+<a name="machine-detection-options"></a>
+
+## `machineDetectionOptions()`
+
+### Description
+
+Getter for the `machineDetectionOptions` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`MachineDetectionOptions`](./MachineDetectionOptions) - Value of the `machineDetectionOptions` field containing
+  configuration for machine detection during the call.
+
+### Example
+
+```javascript
+let machineDetectionOptions = MachineDetectionOptions.builder().setEnabled(true).build();
+let phoneCallOptions = PhoneCallOptions.builder().setMachineDetectionOptions(machineDetectionOptions).build();
+let options = phoneCallOptions.machineDetectionOptions;
 ```

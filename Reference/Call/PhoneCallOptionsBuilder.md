@@ -2,6 +2,7 @@
 - [`setAudio(audio: boolean): PhoneCallOptionsBuilder`](#set-audio)
 - [`setAudioOptions(audioOptions: AudioOptions): PhoneCallOptionsBuilder`](#set-audio-options)
 - [`setRecordingOptions(recordingOptions: PhoneCallRecordingOptions): PhoneCallOptionsBuilder`](#set-recording-options)
+- [`setMachineDetectionOptions(machineDetectionOptions: MachineDetectionOptions): PhoneCallOptionsBuilder`](#set-machine-detection-options)
 - [`setCustomData(customData: CustomData): PhoneCallOptionsBuilder`](#set-custom-data)
 - [`setAutoReconnect(autoReconnect: boolean): PhoneCallOptionsBuilder`](#set-auto-reconnect)
 - [`build(): PhoneCallOptions`](#build)
@@ -110,6 +111,33 @@ Setter for the `recordingOptions` field.
 let recordingOptions = new PhoneCallRecordingOptions("AUDIO");
 let phoneCallOptionsBuilder = PhoneCallOptions.builder();
 phoneCallOptionsBuilder.setRecordingOptions(recordingOptions);
+```
+
+\
+\
+<a name="set-machine-detection-options"></a>
+
+## `setMachineDetectionOptions(machineDetectionOptions)`
+
+### Description
+
+Setter for the `machineDetectionOptions` field.
+
+### Arguments
+
+- `machineDetectionOptions`: [`MachineDetectionOptions`](./MachineDetectionOptions) - Machine detection configuration to
+  be used for the call.
+
+### Returns
+
+- [`PhoneCallOptionsBuilder`](./PhoneCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let machineDetectionOptions = MachineDetectionOptions.builder().setEnabled(true).build();
+let phoneCallOptionsBuilder = PhoneCallOptions.builder();
+phoneCallOptionsBuilder.setMachineDetectionOptions(machineDetectionOptions);
 ```
 
 \

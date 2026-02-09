@@ -1425,7 +1425,7 @@ Configures the event handler for application call events.
       recording stops.
 
         ```javascript
-        event = { }
+        event = {}
         ```
 
     - [`CONFERENCE_RECORDING_STARTED`](./CallsApiEvent#conference-recording-started) - An event that is triggered once a
@@ -1440,7 +1440,7 @@ Configures the event handler for application call events.
       conference recording stops.
 
         ```javascript
-        event = { }
+        event = {}
         ```
 
     - [`DIALOG_RECORDING_STARTED`](./CallsApiEvent#dialog-recording-started) - An event that is triggered once a dialog
@@ -1455,7 +1455,7 @@ Configures the event handler for application call events.
       recording stops.
 
         ```javascript
-        event = { }
+        event = {}
         ```
 
     - [`RECONNECTING`](./CallsApiEvent#reconnecting) - No additional data is provided in the
@@ -1486,12 +1486,26 @@ Configures the event handler for application call events.
         event = { participant: Participant }
         ```
       
-    - [`MESSAGE_RECEIVD`](./CallsApiEvent#message-received) - A message sent to a WebRTC endpoint using the Calls API.
+    - [`MESSAGE_RECEIVED`](./CallsApiEvent#message-received) - A message sent to a WebRTC endpoint using the Calls API.
 
         ```javascript
         event = { message: string }
         ```
-      
+
+    - [`MACHINE_DETECTION_FINISHED`](./CallsApiEvent#machine-detection-finished) - An event containing the detection
+      result and [`ConfidenceRating`](./ConfidenceRating).
+
+        ```javascript
+        event = { detectionResult: string, confidenceRating: ConfidenceRating }
+        ```
+
+    - [`MACHINE_DETECTION_FAILED`](./CallsApiEvent#machine-detection-failed) - An event containing the reason for the
+      failure.
+
+        ```javascript
+        event = { reason: string }
+        ```
+
 ### Arguments 
 
 ### Returns
