@@ -14,6 +14,7 @@
 - [`resumeIncomingVideo(): void;`](#resume-incoming-video)
 - [`cameraVideo(cameraVideo: boolean): Promise<void>`](#camera-video)
 - [`hasCameraVideo(): boolean`](#has-camera-video)
+- [`stopVideo(): Promise<void>`](#stop-video)
 - [`screenShare(screenShare: boolean): Promise<void>`](#screen-share)
 - [`startScreenShare(displayOptions?: DisplayOptions): Promise<void>`](#start-screen-share)
 - [`stopScreenShare(): Promise<void>`](#stop-screen-share)
@@ -516,6 +517,47 @@ let applicationCallOptions = ApplicationCallOptions.builder().setVideo(true).bui
 let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', applicationCallOptions);
 let callType = applicationCall.hasLocalVideo() ? 'video' : 'audio';
 console.log(`Making ${callType} application call.`);
+```
+
+\
+\
+<a name="stop-video"></a>
+
+## `stopVideo()`
+
+### Description
+
+Turns off all currently opened local video streams, including camera and screen share. If only one of these is currently active, only the active stream is closed. If no video streams are active, nothing happens.
+
+After the local video streams are stopped, the call will emit [`camera-video-removed`](./CallsApiEvent#camera-video-removed) and/or [`screen-share-removed`](./CallsApiEvent#screen-share-removed) events so the UI can react accordingly.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise that resolves to `void`.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628', ApplicationCallOptions.builder().setVideo(true).build());
+
+applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
+    // Stop all local video streams (camera and screen share)
+    applicationCall.stopVideo()
+        .catch(error => console.log(`Error: ${error}`));
+});
+
+applicationCall.on(CallsApiEvent.CAMERA_VIDEO_REMOVED, _ => {
+    console.log('Local camera video stopped');
+});
+
+applicationCall.on(CallsApiEvent.SCREEN_SHARE_REMOVED, _ => {
+    console.log('Local screen share stopped');
+});
 ```
 
 \

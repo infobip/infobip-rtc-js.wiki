@@ -13,6 +13,7 @@
 - [`sendDTMF(dtmf: string): Promise<void>`](#send-dtmf)
 - [`cameraVideo(cameraVideo: boolean): Promise<void>`](#camera-video)
 - [`hasCameraVideo(): boolean`](#has-camera-video)
+- [`stopVideo(): Promise<void>`](#stop-video)
 - [`screenShare(screenShare: boolean): Promise<void>`](#screen-share)
 - [`startScreenShare(displayOptions?: DisplayOptions): Promise<void>`](#start-screen-share)
 - [`stopScreenShare(): Promise<void>`](#stop-screen-share)
@@ -479,6 +480,47 @@ let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug
 let roomCallOptions = RoomCallOptions.builder().setVideo(true).build();
 let roomCall = infobipRTC.joinRoom('test_room', roomCallOptions);
 console.log(`Joining room ${roomCall.hasLocalVideo() ? 'with' : 'without'} video.`);
+```
+
+\
+\
+<a name="stop-video"></a>
+
+## `stopVideo()`
+
+### Description
+
+Turns off all currently opened local video streams, including camera and screen share. If only one of these is currently active, only the active stream is closed. If no video streams are active, nothing happens.
+
+After the local video streams are stopped, the call will emit [`camera-video-removed`](./CallsApiEvent#camera-video-removed) and/or [`screen-share-removed`](./CallsApiEvent#screen-share-removed) events so the UI can react accordingly.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`Promise<void>`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) - Promise that resolves to `void`.
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().setVideo(true).build());
+
+roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
+    // Stop all local video streams (camera and screen share)
+    roomCall.stopVideo()
+        .catch(error => console.log(`Error: ${error}`));
+});
+
+roomCall.on(CallsApiEvent.CAMERA_VIDEO_REMOVED, _ => {
+    console.log('Local camera video stopped');
+});
+
+roomCall.on(CallsApiEvent.SCREEN_SHARE_REMOVED, _ => {
+    console.log('Local screen share stopped');
+});
 ```
 
 \
