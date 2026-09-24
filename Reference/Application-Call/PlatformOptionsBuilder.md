@@ -4,7 +4,7 @@
 
 \
 \
-<a name="set-application-id"></a>
+<a id="set-application-id"></a>
 
 ## `setApplicationId(applicationId)`
 
@@ -31,7 +31,7 @@ platformOptionsBuilder.setApplicationId("my-application-id");
 
 \
 \
-<a name="set-entity-id"></a>
+<a id="set-entity-id"></a>
 
 ## `setEntityId(entityId)`
 
@@ -58,7 +58,7 @@ platformOptionsBuilder.setEntityId("my-entity-id");
 
 \
 \
-<a name="build"></a>
+<a id="build"></a>
 
 ## `build()`
 

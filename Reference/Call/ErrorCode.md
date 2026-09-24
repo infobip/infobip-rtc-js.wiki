@@ -4,7 +4,7 @@
 
 \
 \
-<a name="id"></a>
+<a id="id"></a>
 
 ## `id`
 
@@ -16,7 +16,7 @@ For a list of possible values, take a look at our [Voice and WebRTC error codes]
 
 \
 \
-<a name="name"></a>
+<a id="name"></a>
 
 ## `name`
 
@@ -26,7 +26,7 @@ Name of this code.
 
 \
 \
-<a name="description"></a>
+<a id="description"></a>
 
 ## `description`
 

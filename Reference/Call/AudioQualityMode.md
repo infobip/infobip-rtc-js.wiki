@@ -4,7 +4,7 @@
 
 \
 \
-<a name="auto"></a>
+<a id="auto"></a>
 
 ## `AUTO`
 
@@ -14,7 +14,7 @@ This mode balances between conserving data and providing acceptable audio qualit
 
 \
 \
-<a name="low-data"></a>
+<a id="low-data"></a>
 
 ## `LOW_DATA`
 
@@ -25,7 +25,7 @@ where conserving bandwidth is a primary concern.
 
 \
 \
-<a name="high-quality"></a>
+<a id="high-quality"></a>
 
 ## `HIGH_QUALITY`
 

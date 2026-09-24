@@ -3,7 +3,7 @@
 
 \
 \
-<a name="identity"></a>
+<a id="identity"></a>
 
 ## `identity()`
 
@@ -28,7 +28,7 @@ let currentUserIdentity = currentUser.identity;
 
 \
 \
-<a name="display-name"></a>
+<a id="display-name"></a>
 
 ## `displayName()`
 

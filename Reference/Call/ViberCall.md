@@ -4,7 +4,7 @@
 
 \
 \
-<a name="options"></a>
+<a id="options"></a>
 
 ## `options()`
 

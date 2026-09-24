@@ -2,7 +2,7 @@
 
 \
 \
-<a name="type"></a>
+<a id="type"></a>
 
 ## `type` : [`RoleType`](./RoleType)
 

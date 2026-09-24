@@ -2,7 +2,7 @@
 
 \
 \
-<a name="total-audio-stats"></a>
+<a id="total-audio-stats"></a>
 
 ## `totalAudioStats`
 

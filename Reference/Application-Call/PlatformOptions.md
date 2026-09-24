@@ -4,7 +4,7 @@
 
 \
 \
-<a name="builder"></a>
+<a id="builder"></a>
 
 ## `static builder()`
 
@@ -28,7 +28,7 @@ let platformOptionsBuilder = PlatformOptions.builder();
 
 \
 \
-<a name="application-id"></a>
+<a id="application-id"></a>
 
 ## `applicationId()`
 
@@ -54,7 +54,7 @@ let applicationId = platformOptions.applicationId;
 
 \
 \
-<a name="entity-id"></a>
+<a id="entity-id"></a>
 
 ## `entityId()`
 

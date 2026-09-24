@@ -7,7 +7,7 @@
 
 \
 \
-<a name="start"></a>
+<a id="start"></a>
 
 ## `start(inputTrack)`
 
@@ -27,7 +27,7 @@ Applies the audio filter on a given input track.
 
 \
 \
-<a name="stop"></a>
+<a id="stop"></a>
 
 ## `stop()`
 

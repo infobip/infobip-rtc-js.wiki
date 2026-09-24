@@ -2,7 +2,7 @@
 
 \
 \
-<a name="allowed-display-options"></a>
+<a id="allowed-display-options"></a>
 
 ## `allowedDisplayOptions`
 

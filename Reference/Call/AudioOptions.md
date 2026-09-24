@@ -5,7 +5,7 @@
 
 \
 \
-<a name="builder"></a>
+<a id="builder"></a>
 
 ## `static builder()`
 
@@ -29,7 +29,7 @@ let audioOptionsBuilder = AudioOptions.builder();
 
 \
 \
-<a name="audio-filter"></a>
+<a id="audio-filter"></a>
 
 ## `audioFilter()`
 
@@ -54,7 +54,7 @@ let audioFilter = audioOptions.audioFilter;
 
 \
 \
-<a name="audio-quality-mode"></a>
+<a id="audio-quality-mode"></a>
 
 ## `audioQualityMode()`
 
@@ -80,7 +80,7 @@ let audioQualityMode = audioOptions.audioQualityMode;
 
 \
 \
-<a name="detect-talking-while-muted"></a>
+<a id="detect-talking-while-muted"></a>
 
 ## `detectTalkingWhileMuted()`
 

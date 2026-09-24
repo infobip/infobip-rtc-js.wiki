@@ -7,7 +7,7 @@
 
 \
 \
-<a name="state"></a>
+<a id="state"></a>
 
 ## `state` : [`State`](./State)
 
@@ -15,7 +15,7 @@ Represents the state of the participant in the call.
 
 \
 \
-<a name="media"></a>
+<a id="media"></a>
 
 ## `media` : [`Media`](./Media)
 
@@ -23,7 +23,7 @@ Represents the media the participant has in the call.
 
 \
 \
-<a name="endpoint"></a>
+<a id="endpoint"></a>
 
 ## `endpoint` : [`Endpoint`](./Endpoint)
 
@@ -31,7 +31,7 @@ Represents the endpoint the participant is using to participate in the call.
 
 \
 \
-<a name="disconnected"></a>
+<a id="disconnected"></a>
 
 ## `disconnected` : [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)
 
@@ -39,7 +39,7 @@ Indicates whether the participant is currently disconnected.
 
 \
 \
-<a name="call-id"></a>
+<a id="call-id"></a>
 
 ## `callId` : [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)
 
@@ -47,7 +47,7 @@ Represents the call ID of the participant.
 
 \
 \
-<a name="role"></a>
+<a id="role"></a>
 
 ## `role` : [`Role`](./Role)
 

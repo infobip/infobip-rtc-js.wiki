@@ -7,7 +7,7 @@
 
 \
 \
-<a name="set-audio"></a>
+<a id="set-audio"></a>
 
 ## `setAudio(audio)`
 
@@ -34,7 +34,7 @@ viberCallOptionsBuilder.setAudio(false);
 
 \
 \
-<a name="set-audio-options"></a>
+<a id="set-audio-options"></a>
 
 ## `setAudioOptions(audioOptions)`
 
@@ -60,7 +60,7 @@ viberCallOptionsBuilder.setAudioOptions(audioOptions);
 
 \
 \
-<a name="set-recording-options"></a>
+<a id="set-recording-options"></a>
 
 ## `setRecordingOptions(recordingOptions)`
 
@@ -87,7 +87,7 @@ viberCallOptionsBuilder.setRecordingOptions(recordingOptions);
 
 \
 \
-<a name="set-custom-data"></a>
+<a id="set-custom-data"></a>
 
 ## `setCustomData(customData)`
 
@@ -113,7 +113,7 @@ viberCallOptionsBuilder.setCustomData({"city": "New York"});
 
 \
 \
-<a name="set-auto-reconnect"></a>
+<a id="set-auto-reconnect"></a>
 
 ## `setAutoReconnect(autoReconnect)`
 
@@ -139,7 +139,7 @@ viberCallOptionsBuilder.setAutoReconnect(true);
 
 \
 \
-<a name="build"></a>
+<a id="build"></a>
 
 ## `build()`
 

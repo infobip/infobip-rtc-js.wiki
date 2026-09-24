@@ -234,7 +234,7 @@ Note that [`incomingCall`](./IncomingWebrtcCallEvent#incoming-call) method now r
 [`IncomingWebrtcCall`](./IncomingWebrtcCall), instead of the previously used
 [`Call`](https://github.com/infobip/infobip-rtc-js-1.x-deprecated/wiki/Call).
 
-<a name="recording"></a>
+<a id="recording"></a>
 ## Recording
 
 If you already have [Recording add-on](https://www.infobip.com/docs/voice-and-video/add-ons#recording) enabled on account

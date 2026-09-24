@@ -4,7 +4,7 @@
 
 \
 \
-<a name="builder"></a>
+<a id="builder"></a>
 
 ## `static builder()`
 

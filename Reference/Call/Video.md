@@ -2,7 +2,7 @@
 
 \
 \
-<a name="blind"></a>
+<a id="blind"></a>
 
 ## `blind` : [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)
 

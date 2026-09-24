@@ -35,10 +35,11 @@
 - [`hangup(): void`](#hangup)
 - [`recordingState(): RecordingState`](#recording-state)
 - [`on(applicationCallApiEvent: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
+- [`removeListener(applicationCallApiEvent: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#remove-listener-call)
 
 \
 \
-<a name="id"></a>
+<a id="id"></a>
 
 ## `id()`
 
@@ -64,7 +65,7 @@ console.log(`Call ID: ${applicationCall.id()}`);
 
 \
 \
-<a name="options"></a>
+<a id="options"></a>
 
 ## `options()`
 
@@ -90,7 +91,7 @@ console.log(`Call options: ${JSON.stringify(applicationCall.options())}`);
 
 \
 \
-<a name="custom-data"></a>
+<a id="custom-data"></a>
 
 ## `customData()`
 
@@ -118,7 +119,7 @@ console.log(`Custom data: ${JSON.stringify(applicationCall.customData())}`);
 
 \
 \
-<a name="status"></a>
+<a id="status"></a>
 
 ## `status()`
 
@@ -144,7 +145,7 @@ console.log(`Call status: ${applicationCall.status()}`);
 
 \
 \
-<a name="duration"></a>
+<a id="duration"></a>
 
 ## `duration()`
 
@@ -178,7 +179,7 @@ applicationCall.on(CallsApiEvent.HANGUP, _ => {
 
 \
 \
-<a name="start-time"></a>
+<a id="start-time"></a>
 
 ## `startTime()`
 
@@ -205,7 +206,7 @@ console.log(`Start time: ${applicationCall.startTime()}`);
 
 \
 \
-<a name="establish-time"></a>
+<a id="establish-time"></a>
 
 ## `establishTime()`
 
@@ -234,7 +235,7 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="end-time"></a>
+<a id="end-time"></a>
 
 ## `endTime()`
 
@@ -268,7 +269,7 @@ applicationCall.on(CallsApiEvent.HANGUP, _ => {
 
 \
 \
-<a name="calls-configuration-id"></a>
+<a id="calls-configuration-id"></a>
 
 ## `callsConfigurationId()`
 
@@ -297,7 +298,7 @@ console.log(`Calls Configuration ID: ${applicationCall.callsConfigurationId()}`)
 
 \
 \
-<a name="mute"></a>
+<a id="mute"></a>
 
 ## `mute(shouldMute)`
 
@@ -328,7 +329,7 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="muted"></a>
+<a id="muted"></a>
 
 ## `muted()`
 
@@ -359,7 +360,7 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="send-dtmf"></a>
+<a id="send-dtmf"></a>
 
 ## `sendDTMF(dtmf)`
 
@@ -393,7 +394,7 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="pause-incoming-video"></a>
+<a id="pause-incoming-video"></a>
 
 ## `pauseIncomingVideo()`
 
@@ -427,7 +428,7 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="resume-incoming-video"></a>
+<a id="resume-incoming-video"></a>
 
 ## `resumeIncomingVideo()`
 
@@ -461,7 +462,7 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="camera-video"></a>
+<a id="camera-video"></a>
 
 ## `cameraVideo(cameraVideo)`
 
@@ -492,7 +493,7 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="has-camera-video"></a>
+<a id="has-camera-video"></a>
 
 ## `hasCameraVideo()`
 
@@ -521,7 +522,7 @@ console.log(`Making ${callType} application call.`);
 
 \
 \
-<a name="stop-video"></a>
+<a id="stop-video"></a>
 
 ## `stopVideo()`
 
@@ -562,7 +563,7 @@ applicationCall.on(CallsApiEvent.SCREEN_SHARE_REMOVED, _ => {
 
 \
 \
-<a name="screen-share"></a>
+<a id="screen-share"></a>
 
 ## `screenShare(screenShare)`
 
@@ -606,7 +607,7 @@ applicationCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
 
 \
 \
-<a name="start-screen-share"></a>
+<a id="start-screen-share"></a>
 
 ## `startScreenShare(displayOptions)`
 
@@ -650,7 +651,7 @@ applicationCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
 
 \
 \
-<a name="stop-screen-share"></a>
+<a id="stop-screen-share"></a>
 
 ## `stopScreenShare()`
 
@@ -688,7 +689,7 @@ applicationCall.on(CallsApiEvent.SCREEN_SHARE_REMOVED, _ => {
 
 \
 \
-<a name="has-screen-share"></a>
+<a id="has-screen-share"></a>
 
 ## `hasScreenShare()`
 
@@ -722,7 +723,7 @@ applicationCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
 
 \
 \
-<a name="set-audio-input-device"></a>
+<a id="set-audio-input-device"></a>
 
 ## `setAudioInputDevice(deviceId)`
 
@@ -753,7 +754,7 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="set-video-input-device"></a>
+<a id="set-video-input-device"></a>
 
 ## `setVideoInputDevice(deviceId)`
 
@@ -784,7 +785,7 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="set-audio-filter"></a>
+<a id="set-audio-filter"></a>
 
 ## `setAudioFilter(audioFilter)`
 
@@ -813,7 +814,7 @@ applicationCall.setAudioFilter(audioFilter);
 
 \
 \
-<a name="clear-audio-filter"></a>
+<a id="clear-audio-filter"></a>
 
 ## `clearAudioFilter()`
 
@@ -843,7 +844,7 @@ applicationCall.clearAudioFilter();
 
 \
 \
-<a name="set-video-filter"></a>
+<a id="set-video-filter"></a>
 
 ## `setVideoFilter(videoFilter)`
 
@@ -872,7 +873,7 @@ applicationCall.setVideoFilter(videoFilter);
 
 \
 \
-<a name="clear-video-filter"></a>
+<a id="clear-video-filter"></a>
 
 ## `clearVideoFilter()`
 
@@ -902,7 +903,7 @@ applicationCall.clearVideoFilter();
 
 \
 \
-<a name="local-capturer"></a>
+<a id="local-capturer"></a>
 
 ## `localCapturer()`
 
@@ -940,7 +941,7 @@ applicationCall.localCapturer().takeScreenshot(identity, videoType)
 
 \
 \
-<a name="server-capturer"></a>
+<a id="server-capturer"></a>
 
 ## `serverCapturer()`
 
@@ -977,7 +978,7 @@ applicationCall.serverCapturer().takeScreenshot(identity, videoType)
 
 \
 \
-<a name="data-channel"></a>
+<a id="data-channel"></a>
 
 ## `dataChannel()`
 
@@ -1008,7 +1009,7 @@ applicationCall.dataChannel().send("Hello world!")
 
 \
 \
-<a name="camera-orientation"></a>
+<a id="camera-orientation"></a>
 
 ## `cameraOrientation()`
 
@@ -1036,7 +1037,7 @@ console.log(`Camera orientation is: ${applicationCall.cameraOrientation()}`);
 
 \
 \
-<a name="set-camera-orientation"></a>
+<a id="set-camera-orientation"></a>
 
 ## `setCameraOrientation(cameraOrientation)`
 
@@ -1066,7 +1067,7 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="set-audio-quality-mode"></a>
+<a id="set-audio-quality-mode"></a>
 
 ## `setAudioQualityMode(audioQualityMode)`
 
@@ -1094,7 +1095,7 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="audio-quality-mode"></a>
+<a id="audio-quality-mode"></a>
 
 ## `audioQualityMode()`
 
@@ -1120,7 +1121,7 @@ console.log(`Audio quality mode: ${applicationCall.audioQualityMode()}`);
 
 \
 \
-<a name="hangup"></a>
+<a id="hangup"></a>
 
 ## `hangup()`
 
@@ -1150,7 +1151,7 @@ applicationCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="recording-state"></a>
+<a id="recording-state"></a>
 
 ## `recordingState()`
 
@@ -1177,7 +1178,7 @@ console.log(`Recording state: ${applicationCall.recordingState()}`);
 
 \
 \
-<a name="on-call"></a>
+<a id="on-call"></a>
 
 ## `on(eventName, eventHandler)`
 
@@ -1683,3 +1684,38 @@ applicationCall.on(CallsApiEvent.MESSAGE_RECEIVED, (event) => {
   console.log(`Message received: ${event.message}`);
 });
 ```
+
+\
+\
+<a id="remove-listener-call"></a>
+
+## `removeListener(eventName, eventHandler)`
+
+### Description
+
+Removes a previously registered application call event handler. Pass the exact same handler function reference that was used with `on(...)`.
+
+### Arguments
+
+- `eventName`: [`CallsApiEvent`](./CallsApiEvent) -
+  Name of the application call event.
+- `eventHandler`: `CallsEventHandlers` - The same function reference that was previously registered with `on(...)`.
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let applicationCall = infobipRTC.callApplication('45g2gql9ay4a2blu55uk1628');
+
+const handleEstablished = (event) => {
+    console.log('Application call established.');
+};
+
+applicationCall.on(CallsApiEvent.ESTABLISHED, handleEstablished);
+
+// later
+applicationCall.removeListener(CallsApiEvent.ESTABLISHED, handleEstablished);

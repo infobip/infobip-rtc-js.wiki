@@ -2,10 +2,11 @@
 
 - [`options(): PhoneCallOptions`](#options)
 - [`on(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
+- [`removeListener(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#remove-listener-call)
 
 \
 \
-<a name="options"></a>
+<a id="options"></a>
 
 ## `options()`
 
@@ -34,7 +35,7 @@ console.log(`Call options: ${JSON.stringify(phoneCall.options())}`);
 
 \
 \
-<a name="on-call"></a>
+<a id="on-call"></a>
 
 ## `on(eventName, eventHandler)`
 
@@ -205,3 +206,38 @@ phoneCall.on(CallsApiEvent.MACHINE_DETECTION_FAILED, (event) => {
     console.log(`Machine detection failed. Reason: ${event.reason}`);
 });
 ```
+
+\
+\
+<a id="remove-listener-call"></a>
+
+## `removeListener(eventName, eventHandler)`
+
+### Description
+
+Removes a previously registered phone call event handler. Pass the exact same handler function reference that was used with [`on(...)`](#on-call).
+
+### Arguments
+
+- `eventName`: [`CallsApiEvent`](./CallsApiEvent) -
+  Name of the phone call event.
+- `eventHandler`: `CallsEventHandlers` - The same function reference that was previously registered with [`on(...)`](#on-call).
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let phoneCall = infobipRTC.callPhone('41793026727');
+
+const handleHangup = (event) => {
+    console.log(`Call finished. Status: ${event.errorCode.name}`);
+};
+
+phoneCall.on(CallsApiEvent.HANGUP, handleHangup);
+
+// later
+phoneCall.removeListener(CallsApiEvent.HANGUP, handleHangup);

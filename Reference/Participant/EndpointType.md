@@ -4,7 +4,7 @@
 - [`WEBSOCKET`](#websocket)
 \
 \
-<a name="webrtc"></a>
+<a id="webrtc"></a>
 
 ## `WEBRTC`
 
@@ -14,7 +14,7 @@ Endpoint type value for [`WebrtcEndpoint`](./WebrtcEndpoint).
 Represents a participant joining the conference from a WebRTC application (on the web or mobile).
 \
 \
-<a name="sip"></a>
+<a id="sip"></a>
 
 ## `SIP`
 
@@ -24,7 +24,7 @@ Endpoint type value for [`SipEndpoint`](./SipEndpoint).
 Represents a participant joining the conference through a SIP server.
 \
 \
-<a name="phone"></a>
+<a id="phone"></a>
 
 ## `PHONE`
 
@@ -35,7 +35,7 @@ Represents a participant joining the conference from a physical device, connecte
 or landline.
 \
 \
-<a name="websocket"></a>
+<a id="websocket"></a>
 
 ## `WEBSOCKET`
 

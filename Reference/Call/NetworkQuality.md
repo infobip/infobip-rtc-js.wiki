@@ -6,7 +6,7 @@
 
 \
 \
-<a name="bad"></a>
+<a id="bad"></a>
 
 ## `BAD`
 
@@ -16,7 +16,7 @@ The lowest value network quality can have. The numerical value of this enum memb
 
 \
 \
-<a name="poor"></a>
+<a id="poor"></a>
 
 ## `POOR`
 
@@ -26,7 +26,7 @@ The numerical value of this enum member is 2.
 
 \
 \
-<a name="fair"></a>
+<a id="fair"></a>
 
 ## `FAIR`
 
@@ -36,7 +36,7 @@ The numerical value of this enum member is 3.
 
 \
 \
-<a name="good"></a>
+<a id="good"></a>
 
 ## `GOOD`
 
@@ -46,7 +46,7 @@ The numerical value of this enum member is 4.
 
 \
 \
-<a name="excellent"></a>
+<a id="excellent"></a>
 
 ## `EXCELLENT`
 

@@ -3,7 +3,7 @@
 
 \
 \
-<a name="builder"></a>
+<a id="builder"></a>
 
 ## `static builder()`
 
@@ -28,7 +28,7 @@ let declineOptions = declineOptionsBuilder.build();
 
 \
 \
-<a name="decline-on-all-devices"></a>
+<a id="decline-on-all-devices"></a>
 
 ## `declineOnAllDevices()`
 

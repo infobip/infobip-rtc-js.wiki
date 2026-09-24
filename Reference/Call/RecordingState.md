@@ -4,7 +4,7 @@
 
 \
 \
-<a name="call-recording"></a>
+<a id="call-recording"></a>
 
 ## `callRecording`
 
@@ -16,7 +16,7 @@ The value is updated on [`CALL_RECORDING_STARTED`](./CallsApiEvent#call-recordin
 
 \
 \
-<a name="dialog-recording"></a>
+<a id="dialog-recording"></a>
 
 ## `dialogRecording`
 
@@ -28,7 +28,7 @@ The value is updated on [`DIALOG_RECORDING_STARTED`](./CallsApiEvent#dialog-reco
 
 \
 \
-<a name="conference-recording"></a>
+<a id="conference-recording"></a>
 
 ## `conferenceRecording`
 

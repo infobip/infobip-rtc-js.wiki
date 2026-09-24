@@ -3,7 +3,7 @@
 
 \
 \
-<a name="set-decline-on-all-devices"></a>
+<a id="set-decline-on-all-devices"></a>
 
 ## `setDeclineOnAllDevices(declineOnAllDevices)`
 
@@ -29,7 +29,7 @@ declineOptionsBuilder.setDeclineOnAllDevices(true);
 
 \
 \
-<a name="build"></a>
+<a id="build"></a>
 
 ## `build()`
 

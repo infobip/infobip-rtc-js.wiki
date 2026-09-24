@@ -8,7 +8,7 @@ frames.
 
 \
 \
-<a name="get-current-framerate"></a>
+<a id="get-current-framerate"></a>
 
 ## `getCurrentFramerate()`
 
@@ -26,7 +26,7 @@ Returns the effective framerate at which the currently active video filter produ
 
 \
 \
-<a name="get-video-filter"></a>
+<a id="get-video-filter"></a>
 
 ## `getVideoFilter()`
 
@@ -44,7 +44,7 @@ Returns the inner video filter performing the filtering logic.
 
 \
 \
-<a name="configure-framerate"></a>
+<a id="configure-framerate"></a>
 
 ## `configureFramerate(filterFps)`
 

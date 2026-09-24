@@ -62,7 +62,7 @@
 
 \
 \
-<a name="ringing"></a>
+<a id="ringing"></a>
 
 ## `RINGING`
 
@@ -78,7 +78,7 @@ event = {}
 
 \
 \
-<a name="early-media"></a>
+<a id="early-media"></a>
 
 ## `EARLY_MEDIA`
 
@@ -94,7 +94,7 @@ event = { stream: MediaStream }
 
 \
 \
-<a name="established"></a>
+<a id="established"></a>
 
 ## `ESTABLISHED`
 
@@ -110,7 +110,7 @@ event = { stream: MediaStream }
 
 \
 \
-<a name="hangup"></a>
+<a id="hangup"></a>
 
 ## `HANGUP`
 
@@ -127,7 +127,7 @@ event = { errorCode: ErrorCode, totalMediaStats: TotalMediaStats }
 
 \
 \
-<a name="error"></a>
+<a id="error"></a>
 
 ## `ERROR`
 
@@ -143,7 +143,7 @@ event = { errorCode: ErrorCode }
 
 \
 \
-<a name="camera-video-added"></a>
+<a id="camera-video-added"></a>
 
 ## `CAMERA_VIDEO_ADDED`
 
@@ -159,7 +159,7 @@ event = { stream: MediaStream }
 
 \
 \
-<a name="camera-video-updated"></a>
+<a id="camera-video-updated"></a>
 
 ## `CAMERA_VIDEO_UPDATED`
 
@@ -175,7 +175,7 @@ event = { stream: MediaStream }
 
 \
 \
-<a name="camera-video-removed"></a>
+<a id="camera-video-removed"></a>
 
 ## `CAMERA_VIDEO_REMOVED`
 
@@ -191,7 +191,7 @@ event = {}
 
 \
 \
-<a name="screen-share-added"></a>
+<a id="screen-share-added"></a>
 
 ## `SCREEN_SHARE_ADDED`
 
@@ -207,7 +207,7 @@ event = { stream: MediaStream }
 
 \
 \
-<a name="screen-share-removed"></a>
+<a id="screen-share-removed"></a>
 
 ## `SCREEN_SHARE_REMOVED`
 
@@ -223,7 +223,7 @@ event = { reason: VideoRemovalReason }
 
 \
 \
-<a name="room-joined"></a>
+<a id="room-joined"></a>
 
 ## `ROOM_JOINED`
 
@@ -239,7 +239,7 @@ event = { id: string, name: string, participants: Participant[], stream: MediaSt
 
 \
 \
-<a name="room-left"></a>
+<a id="room-left"></a>
 
 ## `ROOM_LEFT`
 
@@ -255,7 +255,7 @@ event = { errorCode: ErrorCode, totalMediaStats: TotalMediaStats }
 
 \
 \
-<a name="conference-joined"></a>
+<a id="conference-joined"></a>
 
 ## `CONFERENCE_JOINED`
 
@@ -271,7 +271,7 @@ event = { id: string, name: string, participants: Participant[], recordingType: 
 
 \
 \
-<a name="conference-left"></a>
+<a id="conference-left"></a>
 
 ## `CONFERENCE_LEFT`
 
@@ -287,7 +287,7 @@ event = { errorCode: ErrorCode }
 
 \
 \
-<a name="participant-joining"></a>
+<a id="participant-joining"></a>
 
 ## `PARTICIPANT_JOINING`
 
@@ -303,7 +303,7 @@ event = { participant: Participant }
 
 \
 \
-<a name="participant-joined"></a>
+<a id="participant-joined"></a>
 
 ## `PARTICIPANT_JOINED`
 
@@ -319,7 +319,7 @@ event = { participant: Participant }
 
 \
 \
-<a name="participant-left"></a>
+<a id="participant-left"></a>
 
 ## `PARTICIPANT_LEFT`
 
@@ -335,7 +335,7 @@ event = { participant: Participant }
 
 \
 \
-<a name="participant-muted"></a>
+<a id="participant-muted"></a>
 
 ## `PARTICIPANT_MUTED`
 
@@ -351,7 +351,7 @@ event = { participant: Participant }
 
 \
 \
-<a name="participant-unmuted"></a>
+<a id="participant-unmuted"></a>
 
 ## `PARTICIPANT_UNMUTED`
 
@@ -367,7 +367,7 @@ event = { participant: Participant }
 
 \
 \
-<a name="participant-disconnected"></a>
+<a id="participant-disconnected"></a>
 
 ## `PARTICIPANT_DISCONNECTED`
 
@@ -383,7 +383,7 @@ event = { participant: Participant }
 
 \
 \
-<a name="participant-reconnected"></a>
+<a id="participant-reconnected"></a>
 
 ## `PARTICIPANT_RECONNECTED`
 
@@ -399,7 +399,7 @@ event = { participant: Participant }
 
 \
 \
-<a name="participant-deaf"></a>
+<a id="participant-deaf"></a>
 
 ## `PARTICIPANT_DEAF`
 
@@ -415,7 +415,7 @@ event = { participant: Participant }
 
 \
 \
-<a name="participant-undeaf"></a>
+<a id="participant-undeaf"></a>
 
 ## `PARTICIPANT_UNDEAF`
 
@@ -431,7 +431,7 @@ event = { participant: Participant }
 
 \
 \
-<a name="participant-blinded"></a>
+<a id="participant-blinded"></a>
 
 ## `PARTICIPANT_BLINDED`
 
@@ -447,7 +447,7 @@ event = { participant: Participant }
 
 \
 \
-<a name="participant-unblinded"></a>
+<a id="participant-unblinded"></a>
 
 ## `PARTICIPANT_UNBLINDED`
 
@@ -463,7 +463,7 @@ event = { participant: Participant }
 
 \
 \
-<a name="participant-started-talking"></a>
+<a id="participant-started-talking"></a>
 
 ## `PARTICIPANT_STARTED_TALKING`
 
@@ -479,7 +479,7 @@ event = { participant: Participant }
 
 \
 \
-<a name="participant-stopped-talking"></a>
+<a id="participant-stopped-talking"></a>
 
 ## `PARTICIPANT_STOPPED_TALKING`
 
@@ -495,7 +495,7 @@ event = { participant: Participant }
 
 \
 \
-<a name="participant-camera-video-added"></a>
+<a id="participant-camera-video-added"></a>
 
 ## `PARTICIPANT_CAMERA_VIDEO_ADDED`
 
@@ -511,7 +511,7 @@ event = { participant: Participant, stream: MediaStream }
 
 \
 \
-<a name="participant-camera-video-removed"></a>
+<a id="participant-camera-video-removed"></a>
 
 ## `PARTICIPANT_CAMERA_VIDEO_REMOVED`
 
@@ -527,7 +527,7 @@ event = { participant: Participant }
 
 \
 \
-<a name="participant-screen-share-added"></a>
+<a id="participant-screen-share-added"></a>
 
 ## `PARTICIPANT_SCREEN_SHARE_ADDED`
 
@@ -543,7 +543,7 @@ event = { participant: Participant, stream: MediaStream }
 
 \
 \
-<a name="participant-screen-share-removed"></a>
+<a id="participant-screen-share-removed"></a>
 
 ## `PARTICIPANT_SCREEN_SHARE_REMOVED`
 
@@ -559,7 +559,7 @@ event = { participant: Participant }
 
 \
 \
-<a name="remote-disconnected"></a>
+<a id="remote-disconnected"></a>
 
 ## `REMOTE_DISCONNECTED`
 
@@ -575,7 +575,7 @@ event = {}
 
 \
 \
-<a name="remote-reconnected"></a>
+<a id="remote-reconnected"></a>
 
 ## `REMOTE_RECONNECTED`
 
@@ -591,7 +591,7 @@ event = {}
 
 \
 \
-<a name="remote-muted"></a>
+<a id="remote-muted"></a>
 
 ## `REMOTE_MUTED`
 
@@ -607,7 +607,7 @@ event = {}
 
 \
 \
-<a name="remote-unmuted"></a>
+<a id="remote-unmuted"></a>
 
 ## `REMOTE_UNMUTED`
 
@@ -623,7 +623,7 @@ event = {}
 
 \
 \
-<a name="remote-camera-video-added"></a>
+<a id="remote-camera-video-added"></a>
 
 ## `REMOTE_CAMERA_VIDEO_ADDED`
 
@@ -639,7 +639,7 @@ event = { stream: MediaStream }
 
 \
 \
-<a name="remote-camera-video-removed"></a>
+<a id="remote-camera-video-removed"></a>
 
 ## `REMOTE_CAMERA_VIDEO_REMOVED`
 
@@ -655,7 +655,7 @@ event = {}
 
 \
 \
-<a name="remote-screen-share-added"></a>
+<a id="remote-screen-share-added"></a>
 
 ## `REMOTE_SCREEN_SHARE_ADDED`
 
@@ -671,7 +671,7 @@ event = { stream: MediaStream }
 
 \
 \
-<a name="remote-screen-share-removed"></a>
+<a id="remote-screen-share-removed"></a>
 
 ## `REMOTE_SCREEN_SHARE_REMOVED`
 
@@ -687,7 +687,7 @@ event = {}
 
 \
 \
-<a name="network-quality-changed"></a>
+<a id="network-quality-changed"></a>
 
 ## `NETWORK_QUALITY_CHANGED`
 
@@ -703,7 +703,7 @@ event = { networkQuality: NetworkQuality, currentMediaStats: CurrentMediaStats }
 
 \
 \
-<a name="remote-network-quality-changed"></a>
+<a id="remote-network-quality-changed"></a>
 
 ## `REMOTE_NETWORK_QUALITY_CHANGED`
 
@@ -719,7 +719,7 @@ event = { networkQuality: NetworkQuality };
 
 \
 \
-<a name="participant-network-quality-changed"></a>
+<a id="participant-network-quality-changed"></a>
 
 ## `PARTICIPANT_NETWORK_QUALITY_CHANGED`
 
@@ -735,7 +735,7 @@ event = { participant: Participant, networkQuality: NetworkQuality };
 
 \
 \
-<a name="dialog-joined"></a>
+<a id="dialog-joined"></a>
 
 ## `DIALOG_JOINED`
 
@@ -751,7 +751,7 @@ event = { id: string, remote: Participant, recordingType: RecordingType }
 
 \
 \
-<a name="dialog-left"></a>
+<a id="dialog-left"></a>
 
 ## `DIALOG_LEFT`
 
@@ -767,7 +767,7 @@ event = { errorCode: ErrorCode }
 
 \
 \
-<a name="reconnecting"></a>
+<a id="reconnecting"></a>
 
 ## `RECONNECTING`
 
@@ -783,7 +783,7 @@ event = {}
 
 \
 \
-<a name="reconnected"></a>
+<a id="reconnected"></a>
 
 ## `RECONNECTED`
 
@@ -799,7 +799,7 @@ event = {}
 
 \
 \
-<a name="call-recording-started"></a>
+<a id="call-recording-started"></a>
 
 ## `CALL_RECORDING_STARTED`
 
@@ -815,7 +815,7 @@ event = { recordingType: RecordingType }
 
 \
 \
-<a name="call-recording-stopped"></a>
+<a id="call-recording-stopped"></a>
 
 ## `CALL_RECORDING_STOPPED`
 
@@ -831,7 +831,7 @@ event = {}
 
 \
 \
-<a name="conference-recording-started"></a>
+<a id="conference-recording-started"></a>
 
 ## `CONFERENCE_RECORDING_STARTED`
 
@@ -847,7 +847,7 @@ event = { recordingType: RecordingType }
 
 \
 \
-<a name="conference-recording-stopped"></a>
+<a id="conference-recording-stopped"></a>
 
 ## `CONFERENCE_RECORDING_STOPPED`
 
@@ -863,7 +863,7 @@ event = {}
 
 \
 \
-<a name="dialog-recording-started"></a>
+<a id="dialog-recording-started"></a>
 
 ## `DIALOG_RECORDING_STARTED`
 
@@ -879,7 +879,7 @@ event = { recordingType: RecordingType }
 
 \
 \
-<a name="dialog-recording-stopped"></a>
+<a id="dialog-recording-stopped"></a>
 
 ## `DIALOG_RECORDING_STOPPED`
 
@@ -895,7 +895,7 @@ event = {}
 
 \
 \
-<a name="room-recording-started"></a>
+<a id="room-recording-started"></a>
 
 ## `ROOM_RECORDING_STARTED`
 
@@ -911,7 +911,7 @@ event = { recordingType: RecordingType }
 
 \
 \
-<a name="role-changed"></a>
+<a id="role-changed"></a>
 
 ## `ROLE_CHANGED`
 
@@ -921,7 +921,7 @@ Event triggered when the role of local participant has been changed.
 
 \
 \
-<a name="participant-role-changed"></a>
+<a id="participant-role-changed"></a>
 
 ## `PARTICIPANT_ROLE_CHANGED`
 
@@ -931,7 +931,7 @@ Event triggered when another participant's role has been changed.
 
 \
 \
-<a name="talking-while-muted"></a>
+<a id="talking-while-muted"></a>
 
 ## `TALKING_WHILE_MUTED`
 
@@ -941,7 +941,7 @@ Event triggered when microphone activity is detected while muted in the call.
 
 \
 \
-<a name="started-talking"></a>
+<a id="started-talking"></a>
 
 ## `STARTED_TALKING`
 
@@ -951,7 +951,7 @@ Event triggered when local participant starts talking in a conference or room.
 
 \
 \
-<a name="stopped-talking"></a>
+<a id="stopped-talking"></a>
 
 ## `STOPPED_TALKING`
 
@@ -961,7 +961,7 @@ Event triggered when local participant stops talking in a conference or room.
 
 \
 \
-<a name="message-received"></a>
+<a id="message-received"></a>
 
 ## `MESSAGE_RECEIVED`
 
@@ -976,7 +976,7 @@ a [dialog](https://www.infobip.com/docs/api/channels/voice/calls/dialog-calls/di
 
 \
 \
-<a name="machine-detection-finished"></a>
+<a id="machine-detection-finished"></a>
 
 ## `MACHINE_DETECTION_FINISHED`
 
@@ -995,7 +995,7 @@ event = { detectionResult: string, confidenceRating: ConfidenceRating }
 
 \
 \
-<a name="machine-detection-failed"></a>
+<a id="machine-detection-failed"></a>
 
 ## `MACHINE_DETECTION_FAILED`
 

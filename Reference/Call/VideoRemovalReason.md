@@ -4,7 +4,7 @@
 
 \
 \
-<a name="user-request"></a>
+<a id="user-request"></a>
 
 ## `USER_REQUEST`
 
@@ -14,7 +14,7 @@ Camera or screen share was removed upon the user's request.
 
 \
 \
-<a name="active-participant-changed"></a>
+<a id="active-participant-changed"></a>
 
 ## `ACTIVE_PRESENTER_CHANGED`
 
@@ -24,7 +24,7 @@ Screen share was removed due to video distribution configuration. There can only
 
 \
 \
-<a name="role-changed"></a>
+<a id="role-changed"></a>
 
 ## `ROLE_CHANGED`
 

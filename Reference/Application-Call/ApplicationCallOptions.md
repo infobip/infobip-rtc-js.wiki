@@ -10,7 +10,7 @@
 
 \
 \
-<a name="builder"></a>
+<a id="builder"></a>
 
 ## `static builder()`
 
@@ -34,7 +34,7 @@ let applicationCallOptionsBuilder = ApplicationCallOptions.builder();
 
 \
 \
-<a name="audio"></a>
+<a id="audio"></a>
 
 ## `audio()`
 
@@ -60,7 +60,7 @@ let audio = applicationCallOptions.audio;
 
 \
 \
-<a name="video"></a>
+<a id="video"></a>
 
 ## `video()`
 
@@ -86,7 +86,7 @@ let video = applicationCallOptions.video;
 
 \
 \
-<a name="audio-options"></a>
+<a id="audio-options"></a>
 
 ## `audioOptions()`
 
@@ -114,7 +114,7 @@ let audioOptions = applicationCallOptions.audioOptions;
 
 \
 \
-<a name="video-options"></a>
+<a id="video-options"></a>
 
 ## `videoOptions()`
 
@@ -143,7 +143,7 @@ let videoOptions = applicationCallOptions.videoOptions;
 
 \
 \
-<a name="custom-data"></a>
+<a id="custom-data"></a>
 
 ## `customData()`
 
@@ -169,7 +169,7 @@ let customData = applicationCallOptions.customData;
 
 \
 \
-<a name="data-channel"></a>
+<a id="data-channel"></a>
 
 ## `dataChannel()`
 
@@ -195,7 +195,7 @@ let dataChannel = applicationCallOptions.dataChannel
 
 \
 \
-<a name="platform-options"></a>
+<a id="platform-options"></a>
 
 ## `platformOptions()`
 
@@ -226,7 +226,7 @@ let platformOptions = applicationCallOptions.platformOptions
 
 \
 \
-<a name="auto-reconnect"></a>
+<a id="auto-reconnect"></a>
 
 ## `autoReconnect()`
 

@@ -5,7 +5,7 @@
 
 \
 \
-<a name="audio"></a>
+<a id="audio"></a>
 
 ## `AUDIO`
 
@@ -15,7 +15,7 @@ Recording type that preferences recording audio media.
 
 \
 \
-<a name="audio-and-video"></a>
+<a id="audio-and-video"></a>
 
 ## `AUDIO_AND_VIDEO`
 
@@ -25,7 +25,7 @@ Recording type that preferences recording audio and video media.
 
 \
 \
-<a name="undefined"></a>
+<a id="undefined"></a>
 
 ## `UNDEFINED`
 
@@ -35,7 +35,7 @@ Recording type that does not preference recording either media.
 
 \
 \
-<a name="no_recording"></a>
+<a id="no_recording"></a>
 
 ## `NO_RECORDING`
 

@@ -3,7 +3,7 @@
 
 \
 \
-<a name="png"></a>
+<a id="png"></a>
 
 ## `PNG`
 
@@ -13,7 +13,7 @@ Represents the `.png` image format.
 
 \
 \
-<a name="jpeg"></a>
+<a id="jpeg"></a>
 
 ## `JPEG`
 

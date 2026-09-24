@@ -3,7 +3,7 @@
 
 \
 \
-<a name="camera"></a>
+<a id="camera"></a>
 
 ## `CAMERA`
 
@@ -13,7 +13,7 @@ Represents the camera video type.
 
 \
 \
-<a name="screen-share"></a>
+<a id="screen-share"></a>
 
 ## `SCREENSHARE`
 

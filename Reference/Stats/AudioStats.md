@@ -11,7 +11,7 @@
 
 \
 \
-<a name="codec"></a>
+<a id="codec"></a>
 
 ## `codec`
 
@@ -22,7 +22,7 @@ representing the codec being used for encoding and decoding media streams in the
 
 \
 \
-<a name="round-trip-time"></a>
+<a id="round-trip-time"></a>
 
 ## `roundTripTime`
 
@@ -34,7 +34,7 @@ and back.
 
 \
 \
-<a name="packets-sent"></a>
+<a id="packets-sent"></a>
 
 ## `packetsSent`
 
@@ -45,7 +45,7 @@ representing the number of network packets transmitted from the sender's end dur
 
 \
 \
-<a name="bytes-sent"></a>
+<a id="bytes-sent"></a>
 
 ## `bytesSent`
 
@@ -57,7 +57,7 @@ interval.
 
 \
 \
-<a name="retransmitted-bytes-sent"></a>
+<a id="retransmitted-bytes-sent"></a>
 
 ## `retransmittedBytesSent`
 
@@ -69,7 +69,7 @@ interval.
 
 \
 \
-<a name="retransmitted-packets-sent"></a>
+<a id="retransmitted-packets-sent"></a>
 
 ## `retransmittedPacketsSent`
 
@@ -80,7 +80,7 @@ representing the number of network packets retransmitted from the sender's end d
 
 \
 \
-<a name="packets-received"></a>
+<a id="packets-received"></a>
 
 ## `packetsReceived`
 
@@ -91,7 +91,7 @@ representing the number of network packets received at the receiver's end during
 
 \
 \
-<a name="bytes-received"></a>
+<a id="bytes-received"></a>
 
 ## `bytesReceived`
 
@@ -102,7 +102,7 @@ representing the amount of data, measured in bytes, that is received at the rece
 
 \
 \
-<a name="packets-lost"></a>
+<a id="packets-lost"></a>
 
 ## `packetsLost`
 
@@ -113,7 +113,7 @@ representing the number of network packets that are lost during transmission fro
 
 \
 \
-<a name="jitter"></a>
+<a id="jitter"></a>
 
 ## `jitter`
 

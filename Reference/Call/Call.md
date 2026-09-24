@@ -20,10 +20,11 @@
 - [`setAudioQualityMode(audioQualityMode: AudioQualityMode): void`](#set-audio-quality-mode)
 - [`audioQualityMode(): AudioQualityMode`](#audio-quality-mode)
 - [`on(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
+- [`removeListener(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#remove-listener-call)
 
 \
 \
-<a name="id"></a>
+<a id="id"></a>
 
 ## `id()`
 
@@ -49,7 +50,7 @@ console.log(`Call ID: ${call.id()}`);
 
 \
 \
-<a name="options"></a>
+<a id="options"></a>
 
 ## `options()`
 
@@ -75,7 +76,7 @@ console.log(`Call options: ${JSON.stringify(webrtcCall.options())}`);
 
 \
 \
-<a name="custom-data"></a>
+<a id="custom-data"></a>
 
 ## `customData()`
 
@@ -102,7 +103,7 @@ console.log(`Custom data: ${JSON.stringify(webrtcCall.customData())}`);
 
 \
 \
-<a name="status"></a>
+<a id="status"></a>
 
 ## `status()`
 
@@ -128,7 +129,7 @@ console.log(`Call status: ${webrtcCall.status()}`);
 
 \
 \
-<a name="duration"></a>
+<a id="duration"></a>
 
 ## `duration()`
 
@@ -162,7 +163,7 @@ webrtcCall.on(CallsApiEvent.HANGUP, _ => {
 
 \
 \
-<a name="start-time"></a>
+<a id="start-time"></a>
 
 ## `startTime()`
 
@@ -189,7 +190,7 @@ console.log(`Start time: ${webrtcCall.startTime()}`);
 
 \
 \
-<a name="establish-time"></a>
+<a id="establish-time"></a>
 
 ## `establishTime()`
 
@@ -218,7 +219,7 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="end-time"></a>
+<a id="end-time"></a>
 
 ## `endTime()`
 
@@ -252,7 +253,7 @@ webrtcCall.on(CallsApiEvent.HANGUP, _ => {
 
 \
 \
-<a name="mute"></a>
+<a id="mute"></a>
 
 ## `mute(shouldMute)`
 
@@ -283,7 +284,7 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="muted"></a>
+<a id="muted"></a>
 
 ## `muted()`
 
@@ -314,7 +315,7 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="send-dtmf"></a>
+<a id="send-dtmf"></a>
 
 ## `sendDTMF(dtmf)`
 
@@ -346,7 +347,7 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="source"></a>
+<a id="source"></a>
 
 ## `source()`
 
@@ -374,7 +375,7 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="destination"></a>
+<a id="destination"></a>
 
 ## `destination()`
 
@@ -402,7 +403,7 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="counterpart"></a>
+<a id="counterpart"></a>
 
 ## `counterpart()`
 
@@ -430,7 +431,7 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="hangup"></a>
+<a id="hangup"></a>
 
 ## `hangup()`
 
@@ -459,7 +460,7 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="set-audio-input-device"></a>
+<a id="set-audio-input-device"></a>
 
 ## `setAudioInputDevice(deviceId)`
 
@@ -490,7 +491,7 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="set-audio-filter"></a>
+<a id="set-audio-filter"></a>
 
 ## `setAudioFilter(audioFilter)`
 
@@ -519,7 +520,7 @@ webrtcCall.setAudioFilter(audioFilter);
 
 \
 \
-<a name="audio-filter"></a>
+<a id="audio-filter"></a>
 
 ## `audioFilter()`
 
@@ -546,7 +547,7 @@ let audioFilter = webrtcCall.audioFilter();
 
 \
 \
-<a name="clear-audio-filter"></a>
+<a id="clear-audio-filter"></a>
 
 ## `clearAudioFilter()`
 
@@ -575,7 +576,7 @@ webrtcCall.clearAudioFilter();
 
 \
 \
-<a name="set-audio-quality-mode"></a>
+<a id="set-audio-quality-mode"></a>
 
 ## `setAudioQualityMode(audioQualityMode)`
 
@@ -603,7 +604,7 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="audio-quality-mode"></a>
+<a id="audio-quality-mode"></a>
 
 ## `audioQualityMode()`
 
@@ -629,7 +630,7 @@ console.log(`Audio quality mode: ${webrtcCall.audioQualityMode()}`);
 
 \
 \
-<a name="on-call"></a>
+<a id="on-call"></a>
 
 ## `on(eventName, eventHandler)`
 
@@ -762,3 +763,38 @@ phoneCall.on(CallsApiEvent.RECONNECTED, (event) => {
     console.log('Call reconnected!');
 });
 ```
+
+\
+\
+<a id="remove-listener-call"></a>
+
+## `removeListener(eventName, eventHandler)`
+
+### Description
+
+Removes a previously registered call event handler. Pass the exact same handler function reference that was used with [`on(...)`](#on-call).
+
+### Arguments
+
+- `eventName`: [`CallsApiEvent`](./CallsApiEvent) -
+  Name of the call event.
+- `eventHandler`: `CallsEventHandlers` - The same function reference that was previously registered with [`on(...)`](#on-call).
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+
+const onEstablished = (event) => {
+    console.log('Call established.');
+};
+
+webrtcCall.on(CallsApiEvent.ESTABLISHED, onEstablished);
+
+// later
+webrtcCall.removeListener(CallsApiEvent.ESTABLISHED, onEstablished);

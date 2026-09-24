@@ -22,10 +22,11 @@
 - [`serverCapturer(): ServerWebrtcCapturer`](#server-capturer)
 - [`dataChannel(): DataChannel`](#data-channel)
 - [`on(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on-call)
+- [`removeListener(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#remove-listener-call)
 
 \
 \
-<a name="options"></a>
+<a id="options"></a>
 
 ## `options()`
 
@@ -51,7 +52,7 @@ console.log(`Call options: ${JSON.stringify(webrtcCall.options())}`);
 
 \
 \
-<a name="pause-incoming-video"></a>
+<a id="pause-incoming-video"></a>
 
 ## `pauseIncomingVideo()`
 
@@ -85,7 +86,7 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="resume-incoming-video"></a>
+<a id="resume-incoming-video"></a>
 
 ## `resumeIncomingVideo()`
 
@@ -119,7 +120,7 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="camera-video"></a>
+<a id="camera-video"></a>
 
 ## `cameraVideo(cameraVideo)`
 
@@ -150,7 +151,7 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="has-camera-video"></a>
+<a id="has-camera-video"></a>
 
 ## `hasCameraVideo()`
 
@@ -179,7 +180,7 @@ console.log(`Making ${callType} WebRTC call.`);
 
 \
 \
-<a name="has-remote-camera-video"></a>
+<a id="has-remote-camera-video"></a>
 
 ## `hasRemoteCameraVideo()`
 
@@ -209,7 +210,7 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="stop-video"></a>
+<a id="stop-video"></a>
 
 ## `stopVideo()`
 
@@ -250,7 +251,7 @@ webrtcCall.on(CallsApiEvent.SCREEN_SHARE_REMOVED, _ => {
 
 \
 \
-<a name="screen-share"></a>
+<a id="screen-share"></a>
 
 ## `screenShare(screenShare)`
 
@@ -288,7 +289,7 @@ webrtcCall.on('screen-share-added', _ => {
 
 \
 \
-<a name="start-screen-share"></a>
+<a id="start-screen-share"></a>
 
 ## `startScreenShare(displayOptions)`
 
@@ -328,7 +329,7 @@ webrtcCall.on('screen-share-added', _ => {
 
 \
 \
-<a name="stop-screen-share"></a>
+<a id="stop-screen-share"></a>
 
 ## `stopScreenShare()`
 
@@ -367,7 +368,7 @@ webrtcCall.on('screen-share-removed', _ => {
 
 \
 \
-<a name="has-screen-share"></a>
+<a id="has-screen-share"></a>
 
 ## `hasScreenShare()`
 
@@ -402,7 +403,7 @@ webrtcCall.on('screen-share-added', _ => {
 
 \
 \
-<a name="has-remote-screen-share"></a>
+<a id="has-remote-screen-share"></a>
 
 ## `hasRemoteScreenShare()`
 
@@ -433,7 +434,7 @@ webrtcCall.on('remote-screen-share-added', _ => {
 
 \
 \
-<a name="set-video-input-device"></a>
+<a id="set-video-input-device"></a>
 
 ## `setVideoInputDevice(deviceId)`
 
@@ -464,7 +465,7 @@ webrtcCall.on('established', _ => {
 
 \
 \
-<a name="camera-orientation"></a>
+<a id="camera-orientation"></a>
 
 ## `cameraOrientation()`
 
@@ -491,7 +492,7 @@ console.log(`Camera orientation is: ${webrtcCall.cameraOrientation()}`);
 
 \
 \
-<a name="set-camera-orientation"></a>
+<a id="set-camera-orientation"></a>
 
 ## `setCameraOrientation(cameraOrientation)`
 
@@ -520,7 +521,7 @@ webrtcCall.on('established', _ => {
 
 \
 \
-<a name="set-video-filter"></a>
+<a id="set-video-filter"></a>
 
 ## `setVideoFilter(videoFilter)`
 
@@ -549,7 +550,7 @@ webrtcCall.setVideoFilter(videoFilter);
 
 \
 \
-<a name="video-filter"></a>
+<a id="video-filter"></a>
 
 ## `videoFilter()`
 
@@ -577,7 +578,7 @@ let currentVideoFilter = webrtcCall.videoFilter();
 
 \
 \
-<a name="clear-video-filter"></a>
+<a id="clear-video-filter"></a>
 
 ## `clearVideoFilter()`
 
@@ -607,7 +608,7 @@ webrtcCall.clearVideoFilter();
 
 \
 \
-<a name="local-capturer"></a>
+<a id="local-capturer"></a>
 
 ## `localCapturer()`
 
@@ -643,7 +644,7 @@ webrtcCall.localCapturer().takeLocalScreenshot(videoType)
 
 \
 \
-<a name="server-capturer"></a>
+<a id="server-capturer"></a>
 
 ## `serverCapturer()`
 
@@ -678,7 +679,7 @@ webrtcCall.serverlCapturer().takeRemoteScreenshot(videoType)
 
 \
 \
-<a name="data-channel"></a>
+<a id="data-channel"></a>
 
 ## `dataChannel()`
 
@@ -709,7 +710,7 @@ webrtcCall.dataChannel().send('Hello world!', webrtcCall.counterpart())
 
 \
 \
-<a name="on-call"></a>
+<a id="on-call"></a>
 
 ## `on(eventName, eventHandler)`
 
@@ -988,3 +989,38 @@ webrtcCall.on(CallsApiEvent.CALL_RECORDING_STARTED, (event) => {
   console.log(`Call recording started with type ${event.recordingType}`);
 });
 ```
+
+\
+\
+<a id="remove-listener-call"></a>
+
+## `removeListener(eventName, eventHandler)`
+
+### Description
+
+Removes a previously registered call event handler. Pass the exact same handler function reference that was used with [`on(...)`](#on-call).
+
+### Arguments
+
+- `eventName`: [`CallsApiEvent`](./CallsApiEvent) -
+  Name of the call event.
+- `eventHandler`: `CallsEventHandlers` - The same function reference that was previously registered with [`on(...)`](#on-call).
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let webrtcCall = infobipRTC.callWebrtc('alice');
+
+const handleEstablished = (event) => {
+    console.log('WebRTC call established.');
+};
+
+webrtcCall.on(CallsApiEvent.ESTABLISHED, handleEstablished);
+
+// later
+webrtcCall.removeListener(CallsApiEvent.ESTABLISHED, handleEstablished);

@@ -9,7 +9,7 @@
 
 \
 \
-<a name="set-from"></a>
+<a id="set-from"></a>
 
 ## `setFrom(from)`
 
@@ -35,7 +35,7 @@ phoneCallOptionsBuilder.setFrom("33712345678");
 
 \
 \
-<a name="set-audio"></a>
+<a id="set-audio"></a>
 
 ## `setAudio(audio)`
 
@@ -62,7 +62,7 @@ phoneCallOptionsBuilder.setAudio(false);
 
 \
 \
-<a name="set-audio-options"></a>
+<a id="set-audio-options"></a>
 
 ## `setAudioOptions(audioOptions)`
 
@@ -88,7 +88,7 @@ phoneCallOptionsBuilder.setAudioOptions(audioOptions);
 
 \
 \
-<a name="set-recording-options"></a>
+<a id="set-recording-options"></a>
 
 ## `setRecordingOptions(recordingOptions)`
 
@@ -115,7 +115,7 @@ phoneCallOptionsBuilder.setRecordingOptions(recordingOptions);
 
 \
 \
-<a name="set-machine-detection-options"></a>
+<a id="set-machine-detection-options"></a>
 
 ## `setMachineDetectionOptions(machineDetectionOptions)`
 
@@ -142,7 +142,7 @@ phoneCallOptionsBuilder.setMachineDetectionOptions(machineDetectionOptions);
 
 \
 \
-<a name="set-custom-data"></a>
+<a id="set-custom-data"></a>
 
 ## `setCustomData(customData)`
 
@@ -168,7 +168,7 @@ phoneCallOptionsBuilder.setCustomData({"city": "New York"});
 
 \
 \
-<a name="set-auto-reconnect"></a>
+<a id="set-auto-reconnect"></a>
 
 ## `setAutoReconnect(autoReconnect)`
 
@@ -194,7 +194,7 @@ phoneCallOptionsBuilder.setAutoReconnect(true);
 
 \
 \
-<a name="build"></a>
+<a id="build"></a>
 
 ## `build()`
 

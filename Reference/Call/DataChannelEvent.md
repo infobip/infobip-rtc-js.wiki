@@ -4,7 +4,7 @@
 
 \
 \
-<a name="text-delivered"></a>
+<a id="text-delivered"></a>
 
 ## `TEXT_DELIVERED_EVENT`
 
@@ -20,7 +20,7 @@ event = { id: string, date: Date, delivered: boolean }
 
 \
 \
-<a name="text-received"></a>
+<a id="text-received"></a>
 
 ## `TEXT_RECEIVED_EVENT`
 
@@ -36,7 +36,7 @@ event = { text: string, from: Endpoint, isDirect: boolean, date: Date }
 
 \
 \
-<a name="broadcast-text-received"></a>
+<a id="broadcast-text-received"></a>
 
 ## `BROADCAST_TEXT_RECEIVED_EVENT`
 

@@ -3,7 +3,7 @@
 
 \
 \
-<a name="joining"></a>
+<a id="joining"></a>
 
 ## `JOINING`
 
@@ -13,7 +13,7 @@ Represents the state when participant is joining the conference.
 
 \
 \
-<a name="joined"></a>
+<a id="joined"></a>
 
 ## `JOINED`
 

@@ -3,7 +3,7 @@
 
 \
 \
-<a name="muted"></a>
+<a id="muted"></a>
 
 ## `muted` : [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)
 
@@ -11,7 +11,7 @@ Indicates whether the participant is muted. `true` if the participant is muted, 
 
 \
 \
-<a name="deaf"></a>
+<a id="deaf"></a>
 
 ## `deaf` : [`boolean`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)
 

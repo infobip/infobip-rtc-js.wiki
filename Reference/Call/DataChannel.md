@@ -1,9 +1,10 @@
 - [`send(text: string, to?: Endpoint): Promise<string>`](#send)
 - [`on(event: DataChannelEvent, handler: DataChannelEventHandlers): void`](#on-datachannel)
+- [`removeListener(event: DataChannelEvent, handler: DataChannelEventHandlers): void`](#remove-listener-datachannel)
 
 \
 \
-<a name="send"></a>
+<a id="send"></a>
 
 ## `send(text, to)`
 
@@ -39,7 +40,7 @@ roomCall.dataChannel()
 
 \
 \
-<a name="on-datachannel"></a>
+<a id="on-datachannel"></a>
 
 ## `on(event, handler)`
 
@@ -99,3 +100,40 @@ dataChannel.on(DataChannelEvent.BROADCAST_TEXT_RECEIVED_EVENT, (event) => {
     console.log(`Received broadcast: ${event.text}`)
 })
 ```
+
+\
+\
+<a id="remove-listener-datachannel"></a>
+
+## `removeListener(event, handler)`
+
+### Description
+
+Removes a previously registered data channel event handler. Pass the exact same handler function reference that was used with [`on(...)`](#on-datachannel).
+
+### Arguments
+
+- `event`: [`DataChannelEvent`](./DataChannelEvent) - Name of the data channel event.
+- `handler`: `DataChannelEventHandlers` - The same function reference that was previously registered with [`on(...)`](#on-datachannel).
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+
+let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().setDataChannel(true).build());
+let dataChannel = roomCall.dataChannel();
+
+const handleTextReceived = (event) => {
+    console.log(`Received text ${event.text} from ${event.from.identifier}.`);
+};
+
+dataChannel.on(DataChannelEvent.TEXT_RECEIVED_EVENT, handleTextReceived);
+
+// later
+dataChannel.removeListener(DataChannelEvent.TEXT_RECEIVED_EVENT, handleTextReceived);

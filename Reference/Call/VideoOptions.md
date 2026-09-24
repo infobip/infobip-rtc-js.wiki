@@ -8,7 +8,7 @@
 
 \
 \
-<a name="builder"></a>
+<a id="builder"></a>
 
 ## `static builder()`
 
@@ -32,7 +32,7 @@ let videoOptionsBuilder = VideoOptions.builder();
 
 \
 \
-<a name="camera-orientation"></a>
+<a id="camera-orientation"></a>
 
 ## `cameraOrientation()`
 
@@ -59,7 +59,7 @@ let cameraOrientation = videoOptions.cameraOrientation;
 
 \
 \
-<a name="video-filter"></a>
+<a id="video-filter"></a>
 
 ## `videoFilter()`
 
@@ -88,7 +88,7 @@ let videoFilter = videoOptions.videoFilter;
 
 \
 \
-<a name="video-mode"></a>
+<a id="video-mode"></a>
 
 ## `videoMode()`
 
@@ -116,7 +116,7 @@ let videoMode = videoOptions.videoMode;
 
 \
 \
-<a name="camera-video-frame-rate"></a>
+<a id="camera-video-frame-rate"></a>
 
 ## `cameraVideoFrameRate()`
 
@@ -143,7 +143,7 @@ let cameraVideoFrameRate = videoOptions.videoMode.cameraVideoFrameRate;
 
 \
 \
-<a name="screen-share-frame-rate"></a>
+<a id="screen-share-frame-rate"></a>
 
 ## `screenShareFrameRate()`
 
@@ -170,7 +170,7 @@ let cameraVideoFrameRate = videoOptions.videoMode.screenShareFrameRate;
 
 \
 \
-<a name="device-id"></a>
+<a id="device-id"></a>
 
 ## `deviceId()`
 

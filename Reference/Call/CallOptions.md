@@ -6,7 +6,7 @@
 
 \
 \
-<a name="audio"></a>
+<a id="audio"></a>
 
 ## `audio()`
 
@@ -32,7 +32,7 @@ let audio = phoneCallOptionsBuilder.audio;
 
 \
 \
-<a name="audio-options"></a>
+<a id="audio-options"></a>
 
 ## `audioOptions()`
 
@@ -60,7 +60,7 @@ let audioOptions = phoneCallOptionsBuilder.audioOptions;
 
 \
 \
-<a name="recording-options"></a>
+<a id="recording-options"></a>
 
 ## `recordingOptions()`
 
@@ -88,7 +88,7 @@ let recordingOptions = phoneCallOptionsBuilder.recordingOptions;
 
 \
 \
-<a name="custom-data"></a>
+<a id="custom-data"></a>
 
 ## `customData()`
 
@@ -114,7 +114,7 @@ let customData = phoneCallOptionsBuilder.customData;
 
 \
 \
-<a name="auto-reconnect"></a>
+<a id="auto-reconnect"></a>
 
 ## `autoReconnect()`
 

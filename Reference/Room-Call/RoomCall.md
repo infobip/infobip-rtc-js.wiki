@@ -35,10 +35,11 @@
 - [`audioQualityMode(): AudioQualityMode`](#audio-quality-mode)
 - [`leave(): void`](#leave)
 - [`on(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#on)
+- [`removeListener(event: CallsApiEvent, eventHandler: CallsEventHandlers): void`](#remove-listener)
 
 \
 \
-<a name="id"></a>
+<a id="id"></a>
 
 ## `id()`
 
@@ -64,7 +65,7 @@ console.log(`Room call ID: ${roomCall.id()}`);
 
 \
 \
-<a name="options"></a>
+<a id="options"></a>
 
 ## `options()`
 
@@ -90,7 +91,7 @@ console.log(`Room call options: ${JSON.stringify(roomCall.options())}`);
 
 \
 \
-<a name="custom-data"></a>
+<a id="custom-data"></a>
 
 ## `customData()`
 
@@ -117,7 +118,7 @@ console.log(`Custom data: ${JSON.stringify(roomCall.customData())}`);
 
 \
 \
-<a name="name"></a>
+<a id="name"></a>
 
 ## `name()`
 
@@ -143,7 +144,7 @@ console.log(`Room name: ${roomCall.name()}`)
 
 \
 \
-<a name="status"></a>
+<a id="status"></a>
 
 ## `status()`
 
@@ -169,7 +170,7 @@ console.log(`Status: ${roomCall.status()}`);
 
 \
 \
-<a name="duration"></a>
+<a id="duration"></a>
 
 ## `duration()`
 
@@ -203,7 +204,7 @@ roomCall.on('hangup', _ => {
 
 \
 \
-<a name="join-time"></a>
+<a id="join-time"></a>
 
 ## `joinTime()`
 
@@ -232,7 +233,7 @@ roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
 
 \
 \
-<a name="leave-time"></a>
+<a id="leave-time"></a>
 
 ## `leaveTime()`
 
@@ -261,7 +262,7 @@ roomCall.on(CallsApiEvent.ROOM_LEFT, _ => {
 
 \
 \
-<a name="mute"></a>
+<a id="mute"></a>
 
 ## `mute(shouldMute)`
 
@@ -292,7 +293,7 @@ roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
 
 \
 \
-<a name="muted"></a>
+<a id="muted"></a>
 
 ## `muted()`
 
@@ -323,7 +324,7 @@ roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
 
 \
 \
-<a name="pause-incoming-video"></a>
+<a id="pause-incoming-video"></a>
 
 ## `pauseIncomingVideo()`
 
@@ -357,7 +358,7 @@ roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
 
 \
 \
-<a name="resume-incoming-video"></a>
+<a id="resume-incoming-video"></a>
 
 ## `resumeIncomingVideo()`
 
@@ -391,7 +392,7 @@ roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
 
 \
 \
-<a name="send-dtmf"></a>
+<a id="send-dtmf"></a>
 
 ## `sendDTMF(dtmf)`
 
@@ -425,7 +426,7 @@ roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
 
 \
 \
-<a name="camera-video"></a>
+<a id="camera-video"></a>
 
 ## `cameraVideo(cameraVideo)`
 
@@ -456,7 +457,7 @@ roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
 
 \
 \
-<a name="has-camera-video"></a>
+<a id="has-camera-video"></a>
 
 ## `hasCameraVideo()`
 
@@ -484,7 +485,7 @@ console.log(`Joining room ${roomCall.hasLocalVideo() ? 'with' : 'without'} video
 
 \
 \
-<a name="stop-video"></a>
+<a id="stop-video"></a>
 
 ## `stopVideo()`
 
@@ -525,7 +526,7 @@ roomCall.on(CallsApiEvent.SCREEN_SHARE_REMOVED, _ => {
 
 \
 \
-<a name="screen-share"></a>
+<a id="screen-share"></a>
 
 ## `screenShare(screenShare)`
 
@@ -566,7 +567,7 @@ roomCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
 
 \
 \
-<a name="start-screen-share"></a>
+<a id="start-screen-share"></a>
 
 ## `startScreenShare(displayOptions)`
 
@@ -608,7 +609,7 @@ roomCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
 
 \
 \
-<a name="stop-screen-share"></a>
+<a id="stop-screen-share"></a>
 
 ## `stopScreenShare()`
 
@@ -645,7 +646,7 @@ roomCall.on(CallsApiEvent.SCREEN_SHARE_REMOVED, _ => {
 
 \
 \
-<a name="has-screen-share"></a>
+<a id="has-screen-share"></a>
 
 ## `hasScreenShare()`
 
@@ -680,7 +681,7 @@ roomCall.on(CallsApiEvent.SCREEN_SHARE_ADDED, _ => {
 
 \
 \
-<a name="set-audio-input-device"></a>
+<a id="set-audio-input-device"></a>
 
 ## `setAudioInputDevice(deviceId)`
 
@@ -711,7 +712,7 @@ roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
 
 \
 \
-<a name="set-video-input-device"></a>
+<a id="set-video-input-device"></a>
 
 ## `setVideoInputDevice(deviceId)`
 
@@ -742,7 +743,7 @@ roomCall.on(CallsApiEvent.ESTABLISHED, _ => {
 
 \
 \
-<a name="audio-filter"></a>
+<a id="audio-filter"></a>
 
 ## `audioFilter()`
 
@@ -769,7 +770,7 @@ let audioFilter = roomCall.audioFilter();
 
 \
 \
-<a name="set-audio-filter"></a>
+<a id="set-audio-filter"></a>
 
 ## `setAudioFilter(audioFilter)`
 
@@ -798,7 +799,7 @@ roomCall.setAudioFilter(audioFilter);
 
 \
 \
-<a name="clear-audio-filter"></a>
+<a id="clear-audio-filter"></a>
 
 ## `clearAudioFilter()`
 
@@ -828,7 +829,7 @@ roomCall.clearAudioFilter();
 
 \
 \
-<a name="video-filter"></a>
+<a id="video-filter"></a>
 
 ## `videoFilter()`
 
@@ -855,7 +856,7 @@ let videoFilter = roomCall.videoFilter();
 
 \
 \
-<a name="set-video-filter"></a>
+<a id="set-video-filter"></a>
 
 ## `setVideoFilter(videoFilter)`
 
@@ -884,7 +885,7 @@ roomCall.setVideoFilter(videoFilter);
 
 \
 \
-<a name="clear-video-filter"></a>
+<a id="clear-video-filter"></a>
 
 ## `clearVideoFilter()`
 
@@ -914,7 +915,7 @@ roomCall.clearVideoFilter();
 
 \
 \
-<a name="local-capturer"></a>
+<a id="local-capturer"></a>
 
 ## `localCapturer()`
 
@@ -952,7 +953,7 @@ roomCall.localCapturer().takeScreenshot(identity, videoType)
 
 \
 \
-<a name="server-capturer"></a>
+<a id="server-capturer"></a>
 
 ## `serverCapturer()`
 
@@ -988,7 +989,7 @@ applicationCall.serverCapturer().takeScreenshot(identity, videoType)
 
 \
 \
-<a name="data-channel"></a>
+<a id="data-channel"></a>
 
 ## `dataChannel()`
 
@@ -1019,7 +1020,7 @@ roomCall.dataChannel().send("Hello world!")
 
 \
 \
-<a name="camera-orientation"></a>
+<a id="camera-orientation"></a>
 
 ## `cameraOrientation()`
 
@@ -1046,7 +1047,7 @@ console.log(`Camera orientation is: ${roomCall.cameraOrientation()}`);
 
 \
 \
-<a name="set-camera-orientation"></a>
+<a id="set-camera-orientation"></a>
 
 ## `setCameraOrientation(cameraOrientation)`
 
@@ -1075,7 +1076,7 @@ roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
 
 \
 \
-<a name="set-audio-quality-mode"></a>
+<a id="set-audio-quality-mode"></a>
 
 ## `setAudioQualityMode(audioQualityMode)`
 
@@ -1103,7 +1104,7 @@ roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
 
 \
 \
-<a name="audio-quality-mode"></a>
+<a id="audio-quality-mode"></a>
 
 ## `audioQualityMode()`
 
@@ -1129,7 +1130,7 @@ console.log(`Audio quality mode: ${roomCall.audioQualityMode()}`);
 
 \
 \
-<a name="leave"></a>
+<a id="leave"></a>
 
 ## `leave()`
 
@@ -1158,7 +1159,7 @@ roomCall.on(CallsApiEvent.ROOM_JOINED, _ => {
 
 \
 \
-<a name="on"></a>
+<a id="on"></a>
 
 ## `on(eventName, eventHandler)`
 
@@ -1523,3 +1524,38 @@ roomCall.on(CallsApiEvent.ROOM_RECORDING_STARTED, (event) => {
   console.log(`Room recording started with type ${event.recordingType}`);
 });
 ```
+
+\
+\
+<a id="remove-listener"></a>
+
+## `removeListener(eventName, eventHandler)`
+
+### Description
+
+Removes a previously registered room call event handler. Pass the exact same handler function reference that was used with [`on(...)`](#on).
+
+### Arguments
+
+- `eventName`: [`CallsApiEvent`](./CallsApiEvent) -
+  Name of the room call event.
+- `eventHandler`: `CallsEventHandlers` - The same function reference that was previously registered with [`on(...)`](#on).
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+let roomCall = infobipRTC.joinRoom('test_room');
+
+const handleJoined = (event) => {
+    console.log(`Joined room ${event.name}.`);
+};
+
+roomCall.on(CallsApiEvent.ROOM_JOINED, handleJoined);
+
+// later
+roomCall.removeListener(CallsApiEvent.ROOM_JOINED, handleJoined);

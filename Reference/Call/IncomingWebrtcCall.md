@@ -4,7 +4,7 @@
 
 \
 \
-<a name="accept"></a>
+<a id="accept"></a>
 
 ## `accept(options)`
 

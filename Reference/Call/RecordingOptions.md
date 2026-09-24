@@ -3,7 +3,7 @@
 
 \
 \
-<a name="constructor"></a>
+<a id="constructor"></a>
 
 ## `constructor(recordingType)`
 
@@ -24,7 +24,7 @@ let recordingOptions = new RecordingOptions("AUDIO_AND_VIDEO");
 
 \
 \
-<a name="recording-type"></a>
+<a id="recording-type"></a>
 
 ## `recordingType()`
 

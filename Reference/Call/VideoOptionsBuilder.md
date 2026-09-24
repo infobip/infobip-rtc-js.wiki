@@ -8,7 +8,7 @@
 
 \
 \
-<a name="set-camera-orientation"></a>
+<a id="set-camera-orientation"></a>
 
 ## `setCameraOrientation(cameraOrientation)`
 
@@ -34,7 +34,7 @@ videoOptionsBuilder.setCameraOrientation(CameraOrientation.BACK);
 
 \
 \
-<a name="set-video-filter"></a>
+<a id="set-video-filter"></a>
 
 ## `setVideoFilter(videoFilter)`
 
@@ -60,7 +60,7 @@ videoOptionsBuilder.setVideoFilter(videoFilter);
 
 \
 \
-<a name="set-video-mode"></a>
+<a id="set-video-mode"></a>
 
 ## `setVideoMode(videoMode)`
 
@@ -86,7 +86,7 @@ videoOptionsBuilder.setVideoMode(VideoMode.GRID);
 
 \
 \
-<a name="set-camera-video-frame-rate"></a>
+<a id="set-camera-video-frame-rate"></a>
 
 ## `setCameraVideoFrameRate(cameraVideoFrameRate)`
 
@@ -111,7 +111,7 @@ videoOptionsBuilder.setCameraVideoFrameRate(30);
 
 \
 \
-<a name="set-screen-share-frame-rate"></a>
+<a id="set-screen-share-frame-rate"></a>
 
 ## `setScreenShareFrameRate(screenShareFrameRate)`
 
@@ -136,7 +136,7 @@ videoOptionsBuilder.setScreenShareFrameRate(30);
 
 \
 \
-<a name="set-device-id"></a>
+<a id="set-device-id"></a>
 
 ## `setDeviceId(deviceId)`
 
@@ -162,7 +162,7 @@ videoOptionsBuilder.setDeviceId('my-preferred-device-id');
 
 \
 \
-<a name="build"></a>
+<a id="build"></a>
 
 ## `build()`
 

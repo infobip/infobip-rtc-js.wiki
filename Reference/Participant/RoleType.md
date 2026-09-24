@@ -6,7 +6,7 @@
 
 \
 \
-<a name="default"></a>
+<a id="default"></a>
 
 ## `DEFAULT`
 
@@ -18,7 +18,7 @@ joining a participant into conference, this role type will be assigned to them.
 
 \
 \
-<a name="listener"></a>
+<a id="listener"></a>
 
 ## `LISTENER`
 
@@ -30,7 +30,7 @@ share their screen, unmute their microphone, or send DTMF. However, they can sti
 
 \
 \
-<a name="monitor"></a>
+<a id="monitor"></a>
 
 ## `MONITOR`
 
@@ -50,7 +50,7 @@ receive corresponding [`CAMERA_VIDEO_REMOVED`](./CallsApiEvent#camera-video-remo
 
 \
 \
-<a name="advisor"></a>
+<a id="advisor"></a>
 
 ## `ADVISOR`
 
@@ -67,7 +67,7 @@ Advisor, all participants to whom they should no longer be visible will receive 
 
 \
 \
-<a name="auditor"></a>
+<a id="auditor"></a>
 
 ## `AUDITOR`
 

@@ -3,7 +3,7 @@
 
 \
 \
-<a name="take-local-screenshot"></a>
+<a id="take-local-screenshot"></a>
 
 ## `takeLocalScreenshot(videoType)`
 
@@ -39,7 +39,7 @@ webrtcCall.localCapturer().takeLocalScreenshot(videoType)
 
 \
 \
-<a name="take-remote-screenshot"></a>
+<a id="take-remote-screenshot"></a>
 
 ## `takeRemoteScreenshot(videoType)`
 

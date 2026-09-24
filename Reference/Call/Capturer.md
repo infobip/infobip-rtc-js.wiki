@@ -2,7 +2,7 @@
 
 \
 \
-<a name="take-screenshot"></a>
+<a id="take-screenshot"></a>
 
 ## `takeScreenshot(identity, videoType)`
 

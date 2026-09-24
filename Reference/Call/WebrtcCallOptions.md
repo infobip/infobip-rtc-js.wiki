@@ -7,7 +7,7 @@
 
 \
 \
-<a name="builder"></a>
+<a id="builder"></a>
 
 ## `static builder()`
 
@@ -31,7 +31,7 @@ let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
 
 \
 \
-<a name="video"></a>
+<a id="video"></a>
 
 ## `video()`
 
@@ -57,7 +57,7 @@ let video = webrtcCallOptions.video;
 
 \
 \
-<a name="video-options"></a>
+<a id="video-options"></a>
 
 ## `videoOptions()`
 
@@ -86,7 +86,7 @@ let videoOptions = webrtcCallOptions.videoOptions;
 
 \
 \
-<a name="data-channel"></a>
+<a id="data-channel"></a>
 
 ## `dataChannel()`
 

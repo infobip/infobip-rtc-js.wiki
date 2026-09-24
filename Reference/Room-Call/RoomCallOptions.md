@@ -10,7 +10,7 @@
 
 \
 \
-<a name="builder"></a>
+<a id="builder"></a>
 
 ## `static builder()`
 
@@ -34,7 +34,7 @@ let roomCallOptionsBuilder = RoomCallOptions.builder();
 
 \
 \
-<a name="audio"></a>
+<a id="audio"></a>
 
 ## `audio()`
 
@@ -60,7 +60,7 @@ let audio = roomCallOptions.audio;
 
 \
 \
-<a name="audio-options"></a>
+<a id="audio-options"></a>
 
 ## `audioOptions()`
 
@@ -88,7 +88,7 @@ let audioOptions = roomCallOptions.audioOptions;
 
 \
 \
-<a name="video"></a>
+<a id="video"></a>
 
 ## `video()`
 
@@ -114,7 +114,7 @@ let video = roomCallOptions.video;
 
 \
 \
-<a name="video-options"></a>
+<a id="video-options"></a>
 
 ## `videoOptions()`
 
@@ -143,7 +143,7 @@ let videoOptions = roomCallOptions.videoOptions;
 
 \
 \
-<a name="recording-options"></a>
+<a id="recording-options"></a>
 
 ## `recordingOptions()`
 
@@ -170,7 +170,7 @@ let roomCallRecordingOptions = roomCallOptions.recordingOptions;
 
 \
 \
-<a name="custom-data"></a>
+<a id="custom-data"></a>
 
 ## `customData()`
 
@@ -196,7 +196,7 @@ let customData = roomCallOptions.customData;
 
 \
 \
-<a name="auto-reconnect"></a>
+<a id="auto-reconnect"></a>
 
 ## `autoReconnect()`
 
@@ -223,7 +223,7 @@ let isAutoReconnect = roomCallOptions.autoReconnect;
 
 \
 \
-<a name="data-channel"></a>
+<a id="data-channel"></a>
 
 ## `dataChannel()`
 

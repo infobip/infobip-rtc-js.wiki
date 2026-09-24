@@ -8,7 +8,7 @@
 
 \
 \
-<a name="get-audio-input-devices"></a>
+<a id="get-audio-input-devices"></a>
 
 ## `getAudioInputDevices()`
 
@@ -37,7 +37,7 @@ RTCMediaDevice.getAudioInputDevices().then(
 
 \
 \
-<a name="get-audio-output-devices"></a>
+<a id="get-audio-output-devices"></a>
 
 ## `getAudioOutputDevices()`
 
@@ -66,7 +66,7 @@ RTCMediaDevice.getAudioOutputDevices().then(
 
 \
 \
-<a name="get-video-input-devices"></a>
+<a id="get-video-input-devices"></a>
 
 ## `getVideoInputDevices()`
 
@@ -95,7 +95,7 @@ RTCMediaDevice.getVideoInputDevices().then(
 
 \
 \
-<a name="get-media-stream"></a>
+<a id="get-media-stream"></a>
 
 ## `getMediaStream(deviceId)`
 
@@ -126,7 +126,7 @@ RTCMediaDevice.getAudioInputDevices().then(mediaDevices => {
 
 \
 \
-<a name="get-audio-media-stream"></a>
+<a id="get-audio-media-stream"></a>
 
 ## `getAudioMediaStream(deviceId)`
 
@@ -154,7 +154,7 @@ RTCMediaDevice.getAudioMediaStream(null)
 
 \
 \
-<a name="get-video-media-stream"></a>
+<a id="get-video-media-stream"></a>
 
 ## `getVideoMediaStream(deviceId, cameraOrientation)`
 
@@ -184,7 +184,7 @@ RTCMediaDevice.getVideoMediaStream(null)
 
 \
 \
-<a name="close-media-stream"></a>
+<a id="close-media-stream"></a>
 
 ## `closeMediaStream(mediaStream)`
 

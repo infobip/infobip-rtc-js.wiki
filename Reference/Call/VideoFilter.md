@@ -8,7 +8,7 @@
 
 \
 \
-<a name="start"></a>
+<a id="start"></a>
 
 ## `start(width, height, sourceFps, videoFilterManager)`
 
@@ -34,7 +34,7 @@ Initializes the video filter with the specified parameters and prepares to proce
 
 \
 \
-<a name="apply-filter"></a>
+<a id="apply-filter"></a>
 
 ## `applyFilter(frame)`
 
@@ -54,7 +54,7 @@ Applies the video filter on a given input video frame.
 
 \
 \
-<a name="stop"></a>
+<a id="stop"></a>
 
 ## `stop()`
 

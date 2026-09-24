@@ -7,7 +7,7 @@
 
 \
 \
-<a name="from"></a>
+<a id="from"></a>
 
 ## `from()`
 
@@ -36,7 +36,7 @@ infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
 
 \
 \
-<a name="from-display-name"></a>
+<a id="from-display-name"></a>
 
 ## `fromDisplayName()`
 
@@ -65,7 +65,7 @@ infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
 
 \
 \
-<a name="accept"></a>
+<a id="accept"></a>
 
 ## `accept(options)`
 
@@ -92,7 +92,7 @@ infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
 
 \
 \
-<a name="decline"></a>
+<a id="decline"></a>
 
 ## `decline(options)`
 

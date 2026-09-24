@@ -6,7 +6,7 @@
 
 \
 \
-<a name="builder"></a>
+<a id="builder"></a>
 
 ## `static builder()`
 
@@ -30,7 +30,7 @@ let phoneCallOptionsBuilder = PhoneCallOptions.builder();
 
 \
 \
-<a name="from"></a>
+<a id="from"></a>
 
 ## `from()`
 
@@ -56,7 +56,7 @@ let from = phoneCallOptions.from;
 
 \
 \
-<a name="machine-detection-options"></a>
+<a id="machine-detection-options"></a>
 
 ## `machineDetectionOptions()`
 

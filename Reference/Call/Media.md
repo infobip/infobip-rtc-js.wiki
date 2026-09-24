@@ -3,7 +3,7 @@
 
 \
 \
-<a name="audio"></a>
+<a id="audio"></a>
 
 ## `audio` : [`Audio`](./Audio)
 
@@ -11,7 +11,7 @@ Represents audio information about the participant.
 
 \
 \
-<a name="video"></a>
+<a id="video"></a>
 
 ## `video` : [`Video`](./Video)
 

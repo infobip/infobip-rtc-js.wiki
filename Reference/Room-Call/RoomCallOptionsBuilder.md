@@ -10,7 +10,7 @@
 
 \
 \
-<a name="set-audio"></a>
+<a id="set-audio"></a>
 
 ## `setAudio(audio)`
 
@@ -37,7 +37,7 @@ roomCallOptionsBuilder.setAudio(false);
 
 \
 \
-<a name="set-audio-options"></a>
+<a id="set-audio-options"></a>
 
 ## `setAudioOptions(audioOptions)`
 
@@ -63,7 +63,7 @@ roomCallOptionsBuilder.setAudioOptions(audioOptions);
 
 \
 \
-<a name="set-video"></a>
+<a id="set-video"></a>
 
 ## `setVideo(video)`
 
@@ -89,7 +89,7 @@ roomCallOptionsBuilder.setVideo(true);
 
 \
 \
-<a name="set-video-options"></a>
+<a id="set-video-options"></a>
 
 ## `setVideoOptions(videoOptions)`
 
@@ -115,7 +115,7 @@ roomCallOptionsBuilder.setVideoOptions(videoOptions);
 
 \
 \
-<a name="set-recording-options"></a>
+<a id="set-recording-options"></a>
 
 ## `setRecordingOptions(recordingOptions)`
 
@@ -142,7 +142,7 @@ roomCallOptionsBuilder.setRecordingOptions(recordingOptions);
 
 \
 \
-<a name="set-custom-data"></a>
+<a id="set-custom-data"></a>
 
 ## `setCustomData(customData)`
 
@@ -168,7 +168,7 @@ roomCallOptionsBuilder.setCustomData({"city": "New York"});
 
 \
 \
-<a name="set-auto-reconnect"></a>
+<a id="set-auto-reconnect"></a>
 
 ## `setAutoReconnect(autoReconnect)`
 
@@ -194,7 +194,7 @@ roomCallOptionsBuilder.setAutoReconnect(true);
 
 \
 \
-<a name="set-data-channel"></a>
+<a id="set-data-channel"></a>
 
 ## `setDataChannel(dataChannel)`
 
@@ -220,7 +220,7 @@ roomCallOptionsBuilder.setDataChannel(true);
 
 \
 \
-<a name="build"></a>
+<a id="build"></a>
 
 ## `build()`
 

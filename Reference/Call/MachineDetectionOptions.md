@@ -4,7 +4,7 @@
 
 \
 \
-<a name="builder"></a>
+<a id="builder"></a>
 
 ## `static builder()`
 
@@ -28,7 +28,7 @@ let machineDetectionOptionsBuilder = MachineDetectionOptions.builder();
 
 \
 \
-<a name="enabled"></a>
+<a id="enabled"></a>
 
 ## `enabled()`
 
@@ -54,7 +54,7 @@ let enabled = machineDetectionOptions.enabled;
 
 \
 \
-<a name="detection-time"></a>
+<a id="detection-time"></a>
 
 ## `detectionTime()`
 

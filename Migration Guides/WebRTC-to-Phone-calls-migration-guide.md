@@ -149,7 +149,7 @@ phoneCall.on(CallsApiEvent.ERROR, (event) => {
 });
 ```
 
-<a name="recording"></a>
+<a id="recording"></a>
 ## Recording
 
 If you already have [Recording add-on](https://www.infobip.com/docs/voice-and-video/add-ons#recording) enabled on account

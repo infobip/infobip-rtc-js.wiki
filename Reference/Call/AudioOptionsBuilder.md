@@ -4,7 +4,7 @@
 
 \
 \
-<a name="set-audio-filter"></a>
+<a id="set-audio-filter"></a>
 
 ## `setAudioFilter(audioFilter)`
 
@@ -29,7 +29,7 @@ audioOptionsBuilder.setAudioFilter(createAudioFilterImplementation());
 
 \
 \
-<a name="set-detect-talking-while-muted"></a>
+<a id="set-detect-talking-while-muted"></a>
 
 ## `setDetectTalkingWhileMuted(shouldDetect)`
 
@@ -56,7 +56,7 @@ audioOptionsBuilder.setDetectTalkingWhileMuted(true);
 
 \
 \
-<a name="build"></a>
+<a id="build"></a>
 
 ## `build()`
 

@@ -3,7 +3,7 @@
 
 \
 \
-<a name="current-audio-stats"></a>
+<a id="current-audio-stats"></a>
 
 ## `currentAudioStats`
 
@@ -13,7 +13,7 @@ Writable [`AudioStats`](./AudioStats) property representing the current audio st
 
 \
 \
-<a name="mos"></a>
+<a id="mos"></a>
 
 ## `mos`
 

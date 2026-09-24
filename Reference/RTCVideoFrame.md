@@ -1,4 +1,4 @@
-<a name="rtc-video-frame"></a>
+<a id="rtc-video-frame"></a>
 
 ## `type RTCVideoFrame = HTMLVideoElement | HTMLImageElement | HTMLCanvasElement | ImageBitmap`
 

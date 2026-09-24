@@ -3,7 +3,7 @@
 
 \
 \
-<a name="accept"></a>
+<a id="accept"></a>
 
 ## `accept(options)`
 
@@ -30,7 +30,7 @@ infobipRTC.on('incoming-webrtc-call', (incomingWebrtcCallEvent) => {
 
 \
 \
-<a name="decline"></a>
+<a id="decline"></a>
 
 ## `decline(options)`
 

@@ -4,7 +4,7 @@
 
 \
 \
-<a name="set-enabled"></a>
+<a id="set-enabled"></a>
 
 ## `setEnabled(enabled)`
 
@@ -30,7 +30,7 @@ machineDetectionOptionsBuilder.setEnabled(true);
 
 \
 \
-<a name="set-detection-time"></a>
+<a id="set-detection-time"></a>
 
 ## `setDetectionTime(detectionTime)`
 
@@ -58,7 +58,7 @@ machineDetectionOptionsBuilder.setDetectionTime(5);
 
 \
 \
-<a name="build"></a>
+<a id="build"></a>
 
 ## `build()`
 

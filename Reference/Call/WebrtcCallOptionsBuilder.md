@@ -10,7 +10,7 @@
 
 \
 \
-<a name="set-audio"></a>
+<a id="set-audio"></a>
 
 ## `setAudio(audio)`
 
@@ -37,7 +37,7 @@ webrtcCallOptionsBuilder.setAudio(false);
 
 \
 \
-<a name="set-audio-options"></a>
+<a id="set-audio-options"></a>
 
 ## `setAudioOptions(audioOptions)`
 
@@ -63,7 +63,7 @@ webrtcCallOptionsBuilder.setAudioOptions(audioOptions);
 
 \
 \
-<a name="set-video"></a>
+<a id="set-video"></a>
 
 ## `setVideo(video)`
 
@@ -89,7 +89,7 @@ webrtcCallOptionsBuilder.setVideo(true);
 
 \
 \
-<a name="set-video-options"></a>
+<a id="set-video-options"></a>
 
 ## `setVideoOptions(videoOptions)`
 
@@ -115,7 +115,7 @@ webrtcCallOptionsBuilder.setVideoOptions(videoOptions);
 
 \
 \
-<a name="set-recording-options"></a>
+<a id="set-recording-options"></a>
 
 ## `setRecordingOptions(recordingOptions)`
 
@@ -142,7 +142,7 @@ webrtcCallOptionsBuilder.setRecordingOptions(recordingOptions);
 
 \
 \
-<a name="set-custom-data"></a>
+<a id="set-custom-data"></a>
 
 ## `setCustomData(customData)`
 
@@ -168,7 +168,7 @@ webrtcCallOptionsBuilder.setCustomData({"city": "New York"});
 
 \
 \
-<a name="set-data-channel"></a>
+<a id="set-data-channel"></a>
 
 ## `setDataChannel(dataChannel)`
 
@@ -194,7 +194,7 @@ webrtcCallOptionsBuilder.setDataChannel(true);
 
 \
 \
-<a name="set-auto-reconnect"></a>
+<a id="set-auto-reconnect"></a>
 
 ## `setAutoReconnect(autoReconnect)`
 
@@ -220,7 +220,7 @@ webrtcCallOptionsBuilder.setAutoReconnect(true);
 
 \
 \
-<a name="build"></a>
+<a id="build"></a>
 
 ## `build()`
 

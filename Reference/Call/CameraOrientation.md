@@ -3,7 +3,7 @@
 
 \
 \
-<a name="front"></a>
+<a id="front"></a>
 
 ## `FRONT`
 
@@ -13,7 +13,7 @@ Front facing camera.
 
 \
 \
-<a name="back"></a>
+<a id="back"></a>
 
 ## `BACK`
 

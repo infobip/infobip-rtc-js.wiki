@@ -4,7 +4,7 @@
 
 \
 \
-<a name="constructor"></a>
+<a id="constructor"></a>
 
 ## `constructor(incomingCall, customData)`
 
@@ -26,7 +26,7 @@ let incomingApplicationCallEvent = new IncomingApplicationCallEvent(incomingCall
 
 \
 \
-<a name="incoming-call"></a>
+<a id="incoming-call"></a>
 
 ## `incomingCall()`
 
@@ -53,7 +53,7 @@ infobipRTC.on('incoming-application-call', (incomingApplicationCallEvent) => {
 
 \
 \
-<a name="custom-data"></a>
+<a id="custom-data"></a>
 
 ## `customData()`
 

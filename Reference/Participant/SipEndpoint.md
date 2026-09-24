@@ -7,7 +7,7 @@
 
 \
 \
-<a name="constructor"></a>
+<a id="constructor"></a>
 
 ## `constructor(username)`
 
@@ -28,7 +28,7 @@ console.log(`This endpoints identifier is: ${sipEndpoint.identifier} and the dis
 
 \
 \
-<a name="endpoint-type"></a>
+<a id="endpoint-type"></a>
 
 ## `type`
 
@@ -53,7 +53,7 @@ console.log(`Type of this endpoint: ${endpoint.type}`);
 
 \
 \
-<a name="identifier"></a>
+<a id="identifier"></a>
 
 ## `identifier`
 
@@ -78,7 +78,7 @@ console.log(`Identifier of the participant on this endpoint: ${endpoint.identifi
 
 \
 \
-<a name="display-identifier"></a>
+<a id="display-identifier"></a>
 
 ## `displayIdentifier`
 

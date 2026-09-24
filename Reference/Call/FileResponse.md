@@ -6,7 +6,7 @@
 
 \
 \
-<a name="id"></a>
+<a id="id"></a>
 
 ## `id` : [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)
 
@@ -14,7 +14,7 @@ A unique file identifier used to download or delete the file from the cloud usin
 
 \
 \
-<a name="name"></a>
+<a id="name"></a>
 
 ## `name` : [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)
 
@@ -22,7 +22,7 @@ The name of the uploaded file.
 
 \
 \
-<a name="size"></a>
+<a id="size"></a>
 
 ## `size` : [`number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)
 
@@ -30,7 +30,7 @@ The size of the uploaded file (in bytes).
 
 \
 \
-<a name="file-format"></a>
+<a id="file-format"></a>
 
 ## `fileFormat` : [`FileFormat`](./FileFormat)
 
@@ -38,7 +38,7 @@ The format of the uploaded file (currently supported formats are `PNG` and `JPEG
 
 \
 \
-<a name="creation-time"></a>
+<a id="creation-time"></a>
 
 ## `creationTime` : [`Date`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)
 

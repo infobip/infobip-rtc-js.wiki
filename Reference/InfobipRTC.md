@@ -2,6 +2,7 @@
 - [`disconnect()`](#disconnect)
 - [`connectedUser()`](#connected-user)
 - [`on(eventName: string, eventHandler: any)`](#on)
+- [`removeListener(eventName: string, eventHandler: any)`](#remove-listener)
 
 ### Calls
 
@@ -43,7 +44,7 @@ documentation.
 
 \
 \
-<a name="connect"></a>
+<a id="connect"></a>
 
 ## `connect()`
 
@@ -71,7 +72,7 @@ infobipRTC.connect();
 
 \
 \
-<a name="disconnect"></a>
+<a id="disconnect"></a>
 
 ## `disconnect()`
 
@@ -97,7 +98,7 @@ infobipRTC.disconnect();
 
 \
 \
-<a name="connected-user"></a>
+<a id="connected-user"></a>
 
 ## `connectedUser()`
 
@@ -123,7 +124,7 @@ let user = infobipRTC.connectedUser();
 
 \
 \
-<a name="on"></a>
+<a id="on"></a>
 
 ## `on(eventName, eventHandler)`
 
@@ -202,7 +203,45 @@ infobipRTC.on('incoming-webrtc-call', function (event) {
 
 \
 \
-<a name="call-application"></a>
+<a id="remove-listener"></a>
+
+## `removeListener(eventName, eventHandler)`
+
+### Description
+
+Removes a previously registered RTC event handler. Pass the exact same handler function reference that was used with
+[`on(...)`](#on).
+
+### Arguments
+
+- `eventName`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) -
+  Name of the RTC event. Allowed values are:
+  `connected`, `disconnected`, `reconnecting`, `reconnected`, `incoming-application-call` and `incoming-webrtc-call`.
+- `eventHandler`: `any` - The same function reference that was previously registered with [`on(...)`](#on).
+
+### Returns
+
+- `N/A`
+
+### Example
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-da44556dab5', {debug: true});
+infobipRTC.connect();
+
+const onConnected = (event) => {
+    console.log(`Connected with identity: ${event.identity}`);
+};
+
+infobipRTC.on('connected', onConnected);
+
+// later
+infobipRTC.removeListener('connected', onConnected);
+```
+
+\
+\
+<a id="call-application"></a>
 
 ## `callApplication(callsConfigurationId, options)`
 
@@ -250,7 +289,7 @@ let applicationCall = infobipRTC.callApplication(InfobipCallsConfiguration.CONVE
 
 \
 \
-<a name="call-webrtc"></a>
+<a id="call-webrtc"></a>
 
 ## `callWebrtc(identity, options)`
 
@@ -289,7 +328,7 @@ let webrtcCall = infobipRTC.callWebrtc('Bob', WebrtcCallOptions.builder().setVid
 
 \
 \
-<a name="call-phone"></a>
+<a id="call-phone"></a>
 
 ## `callPhone(phoneNumber, phoneCallOptions)`
 
@@ -319,7 +358,7 @@ let phoneCall = infobipRTC.callPhone('41793026727', PhoneCallOptions.builder().s
 
 \
 \
-<a name="call-viber"></a>
+<a id="call-viber"></a>
 
 ## `callViber(phoneNumber, from, viberCallOptions)`
 
@@ -350,7 +389,7 @@ let viberCall = infobipRTC.callViber('41793026727', '33712345678', ViberCallOpti
 
 \
 \
-<a name="join-room"></a>
+<a id="join-room"></a>
 
 ## `joinRoom(roomName, options)`
 
@@ -388,7 +427,7 @@ let roomCall = infobipRTC.joinRoom('test_room', RoomCallOptions.builder().setVid
 
 \
 \
-<a name="get-audio-input-devices"></a>
+<a id="get-audio-input-devices"></a>
 
 ## `getAudioInputDevices()`
 
@@ -419,7 +458,7 @@ infobipRTC.getAudioInputDevices()
 
 \
 \
-<a name="get-audio-output-devices"></a>
+<a id="get-audio-output-devices"></a>
 
 ## `getAudioOutputDevices()`
 
@@ -450,7 +489,7 @@ infobipRTC.getAudioOutputDevices()
 
 \
 \
-<a name="get-video-input-devices"></a>
+<a id="get-video-input-devices"></a>
 
 ## `getVideoInputDevices()`
 
@@ -481,7 +520,7 @@ infobipRTC.getVideoInputDevices()
 
 \
 \
-<a name="set-audio-input-device"></a>
+<a id="set-audio-input-device"></a>
 
 ## `setAudioInputDevice(deviceId)`
 
@@ -508,7 +547,7 @@ infobipRTC.setAudioInputDevice('audioDeviceId');
 
 \
 \
-<a name="set-video-input-device"></a>
+<a id="set-video-input-device"></a>
 
 ## `setVideoInputDevice(deviceId)`
 
@@ -535,7 +574,7 @@ infobipRTC.setVideoInputDevice('videoDeviceId');
 
 \
 \
-<a name="unset-audio-input-device"></a>
+<a id="unset-audio-input-device"></a>
 
 ## `unsetAudioInputDevice(deviceId)`
 
@@ -563,7 +602,7 @@ infobipRTC.unsetAudioInputDevice('audioDeviceId');
 
 \
 \
-<a name="unset-video-input-device"></a>
+<a id="unset-video-input-device"></a>
 
 ## `unsetVideoInputDevice(deviceId)`
 

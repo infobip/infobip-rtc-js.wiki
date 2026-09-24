@@ -3,7 +3,7 @@
 
 \
 \
-<a name="grid"></a>
+<a id="grid"></a>
 
 ## `GRID`
 
@@ -14,7 +14,7 @@ is explained in the `Video distribution`(./Video-distribution) section.
 
 \
 \
-<a name="presentation"></a>
+<a id="presentation"></a>
 
 ## `PRESENTATION`
 
