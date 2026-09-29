@@ -1693,13 +1693,13 @@ applicationCall.on(CallsApiEvent.MESSAGE_RECEIVED, (event) => {
 
 ### Description
 
-Removes a previously registered application call event handler. Pass the exact same handler function reference that was used with `on(...)`.
+Removes a previously registered application call event handler. Pass the exact same handler function reference that was used with [`on(...)`](#on-call).
 
 ### Arguments
 
 - `eventName`: [`CallsApiEvent`](./CallsApiEvent) -
   Name of the application call event.
-- `eventHandler`: `CallsEventHandlers` - The same function reference that was previously registered with `on(...)`.
+- `eventHandler`: `CallsEventHandlers` - The same function reference that was previously registered with [`on(...)`](#on-call).
 
 ### Returns
 

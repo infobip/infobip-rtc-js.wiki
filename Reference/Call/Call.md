@@ -247,7 +247,7 @@ webrtcCall.on(CallsApiEvent.ESTABLISHED, _ => {
 });
 
 webrtcCall.on(CallsApiEvent.HANGUP, _ => {
-    console.log(`End time: ${calwebrtcCalll.endTime()}`);
+    console.log(`End time: ${webrtcCall.endTime()}`);
 });
 ```
 
