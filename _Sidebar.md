@@ -43,6 +43,10 @@
 - [ViberCallOptions](ViberCallOptions)
 - [ViberCallOptionsBuilder](ViberCallOptionsBuilder)
 
+- [WhatsAppCall](WhatsAppCall)
+- [WhatsAppCallOptions](WhatsAppCallOptions)
+- [WhatsAppCallOptionsBuilder](WhatsAppCallOptionsBuilder)
+
 - [RoomCall](RoomCall)
 - [RoomCallOptions](RoomCallOptions)
 - [RoomCallOptionsBuilder](RoomCallOptionsBuilder)
@@ -70,11 +74,13 @@
 - [WebrtcCallRecordingOptions](WebrtcCallRecordingOptions)
 - [PhoneCallRecordingOptions](PhoneCallRecordingOptions)
 - [ViberCallRecordingOptions](ViberCallRecordingOptions)
+- [WhatsAppCallRecordingOptions](WhatsAppCallRecordingOptions)
 - [RecordingType](RecordingType)
 - [RoomCallRecordingType](RoomCallRecordingType)
 - [WebrtcCallRecordingType](WebrtcCallRecordingType)
 - [PhoneCallRecordingType](PhoneCallRecordingType)
 - [ViberCallRecordingType](ViberCallRecordingType)
+- [WhatsAppCallRecordingType](WhatsAppCallRecordingType)
 
 - [DisplayOptions](DisplayOptions)
 - [DisplaySurface](DisplaySurface)
@@ -110,6 +116,8 @@
 - [PhoneEndpoint](PhoneEndpoint)
 - [SipEndpoint](SipEndpoint)
 - [WebsocketEndpoint](WebsocketEndpoint)
+- [WhatsAppEndpoint](WhatsAppEndpoint)
+- [WhatsAppDestination](WhatsAppDestination)
 
 - [Audio](Audio)
 - [Video](Video)

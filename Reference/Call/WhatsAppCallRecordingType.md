@@ -1,0 +1,3 @@
+- [`AUDIO`](./RecordingType#audio)
+- [`UNDEFINED`](./RecordingType#undefined)
+- [`NO_RECORDING`](./RecordingType#no_recording)

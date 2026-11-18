@@ -35,8 +35,8 @@ webrtCall.on(CallsApiEvent.REMOTE_NETWORK_QUALITY_CHANGED, event =>
 );
 ```
 
-Additionally, the local network quality events are available for both the [`PhoneCall`](./PhoneCall) and the
-[`ViberCall`](./ViberCall).
+Additionally, the local network quality events are available for the [`PhoneCall`](./PhoneCall), the
+[`ViberCall`](./ViberCall) and the [`WhatsAppCall`](./WhatsAppCall).
 
 Each of these events includes a [`NetworkQuality`](./NetworkQuality) object which is an enum that describes the network
 quality in five levels, ranging from [`BAD`](./NetworkQuality#bad) to [`EXCELLENT`](./NetworkQuality#excellent). The 

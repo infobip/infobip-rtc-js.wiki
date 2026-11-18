@@ -10,6 +10,7 @@
 - [`callWebrtc(identity: string, options?: WebrtcCallOptions): WebrtcCall`](#call-webrtc)
 - [`callPhone(phoneNumber: string, phoneCallOptions?: PhoneCallOptions): PhoneCall`](#call-phone)
 - [`callViber(phoneNumber: string, from: string, viberCallOptions?: ViberCallOptions): ViberCall`](#call-viber)
+- [`callWhatsApp(destination: WhatsAppDestination, from: string, whatsAppCallOptions?: WhatsAppCallOptions): WhatsAppCall`](#call-whatsapp)
 - [`getAudioInputDevices(): Promise<MediaDeviceInfo[]>`](#get-audio-input-devices)
 - [`getAudioOutputDevices(): Promise<MediaDeviceInfo[]>`](#get-audio-output-devices)
 - [`getVideoInputDevices(): Promise<MediaDeviceInfo[]>`](#get-video-input-devices)
@@ -385,6 +386,50 @@ Makes an outgoing call to a Viber application associated with the given phone nu
 let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
 infobipRTC.connect();
 let viberCall = infobipRTC.callViber('41793026727', '33712345678', ViberCallOptions.builder().build());
+```
+
+\
+\
+<a id="call-whatsapp"></a>
+
+## `callWhatsApp(destination, from, whatsAppCallOptions)`
+
+### Description
+
+Makes an outgoing call to a WhatsApp user identified either by a phone number or by a WhatsApp Business-Scoped User ID
+(BSUID). Throws an error if the destination contains neither `phoneNumber` nor `bsuid`, or if any of the provided values
+or `from` is in an invalid format.
+
+### Arguments
+
+- `destination`: [`WhatsAppDestination`](./WhatsAppDestination) - Destination to call. Must contain either `phoneNumber`
+  or `bsuid`.
+- `from`: [`string`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) - The
+  field indicating what phone number should be used when making the call. May contain only digits, with an optional
+  leading `+`.
+- `whatsAppCallOptions`: [`WhatsAppCallOptions`](./WhatsAppCallOptions) - Optional additional options used to configure
+  a WhatsApp call.
+
+### Returns
+
+- [`WhatsAppCall`](./WhatsAppCall) - Instance of the `WhatsAppCall`.
+
+### Examples
+
+- Example of calling a WhatsApp user by phone number:
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+let whatsAppCall = infobipRTC.callWhatsApp({phoneNumber: '41793026727'}, '33712345678', WhatsAppCallOptions.builder().build());
+```
+
+- Example of calling a WhatsApp user by BSUID:
+
+```javascript
+let infobipRTC = createInfobipRtc('2e29c3a0-730a-4526-93ce-cda44556dab5', {debug: true});
+infobipRTC.connect();
+let whatsAppCall = infobipRTC.callWhatsApp({bsuid: 'US.13491208655302741918'}, '33712345678');
 ```
 
 \

@@ -2,6 +2,7 @@
 - [`SIP`](#sip)
 - [`PHONE`](#phone)
 - [`WEBSOCKET`](#websocket)
+- [`WHATSAPP`](#whatsapp)
 \
 \
 <a id="webrtc"></a>
@@ -43,3 +44,13 @@ or landline.
 
 Endpoint type value for [`WebsocketEndpoint`](./WebsocketEndpoint). Represents a participant joining the conference via
 an external websocket server (e.g. a voice bot or an AI agent).
+\
+\
+<a id="whatsapp"></a>
+
+## `WHATSAPP`
+
+### Description
+
+Endpoint type value for [`WhatsAppEndpoint`](./WhatsAppEndpoint). Represents a participant reachable through the WhatsApp
+application, identified by a phone number or a WhatsApp Business-Scoped User ID (BSUID).

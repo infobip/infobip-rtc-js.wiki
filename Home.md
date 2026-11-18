@@ -53,6 +53,10 @@ Reference documentation is also available:
 - [ViberCallOptions](ViberCallOptions)
 - [ViberCallOptionsBuilder](ViberCallOptionsBuilder)
 
+- [WhatsAppCall](WhatsAppCall)
+- [WhatsAppCallOptions](WhatsAppCallOptions)
+- [WhatsAppCallOptionsBuilder](WhatsAppCallOptionsBuilder)
+
 - [RoomCall](RoomCall)
 - [RoomCallOptions](RoomCallOptions)
 - [RoomCallOptionsBuilder](RoomCallOptionsBuilder)
@@ -79,11 +83,13 @@ Reference documentation is also available:
 - [WebrtcCallRecordingOptions](WebrtcCallRecordingOptions)
 - [PhoneCallRecordingOptions](PhoneCallRecordingOptions)
 - [ViberCallRecordingOptions](ViberCallRecordingOptions)
+- [WhatsAppCallRecordingOptions](WhatsAppCallRecordingOptions)
 - [RecordingType](RecordingType)
 - [RoomCallRecordingType](RoomCallRecordingType)
 - [WebrtcCallRecordingType](WebrtcCallRecordingType)
 - [PhoneCallRecordingType](PhoneCallRecordingType)
 - [ViberCallRecordingType](ViberCallRecordingType)
+- [WhatsAppCallRecordingType](WhatsAppCallRecordingType)
 
 - [DisplayOptions](DisplayOptions)
 - [DisplaySurface](DisplaySurface)
@@ -119,6 +125,8 @@ Reference documentation is also available:
 - [PhoneEndpoint](PhoneEndpoint)
 - [SipEndpoint](SipEndpoint)
 - [WebsocketEndpoint](WebsocketEndpoint)
+- [WhatsAppEndpoint](WhatsAppEndpoint)
+- [WhatsAppDestination](WhatsAppDestination)
 
 - [Audio](Audio)
 - [Video](Video)
