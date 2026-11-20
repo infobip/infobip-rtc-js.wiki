@@ -1,5 +1,6 @@
 - [`constructor(recordingType: RecordingType)`](#constructor)
 - [`recordingType(): RecordingType`](#recording-type)
+- [`videoRecordingQuality?: VideoRecordingQuality`](#video-recording-quality)
 
 \
 \
@@ -46,3 +47,14 @@ Getter for the `recordingType` field.
 let recordingOptions = new RecordingOptions("AUDIO_AND_VIDEO");
 let recordingType = recordingOptions.recordingType;
 ```
+
+\
+\
+<a id="video-recording-quality"></a>
+
+## Video Recording Quality
+
+The optional `videoRecordingQuality` argument selects video recording quality. If omitted, the SDK
+sends no quality override; the platform uses its configured or default quality. Set it with
+[`WebrtcCallRecordingOptions`](./WebrtcCallRecordingOptions) or
+[`RoomCallRecordingOptions`](./RoomCallRecordingOptions).
