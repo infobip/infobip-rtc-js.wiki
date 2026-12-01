@@ -3,6 +3,7 @@
 - [`recordingOptions(): RecordingOptions`](#recording-options)
 - [`customData(): CustomData`](#custom-data)
 - [`autoReconnect(): boolean`](#auto-reconnect)
+- [`platformOptions(): PlatformOptions`](#platform-options)
 
 \
 \
@@ -136,4 +137,35 @@ Value of the `autoReconnect` field indicating whether reconnect is enabled for t
 ```javascript
 let phoneCallOptionsBuilder = PhoneCallOptions.builder().setAutoReconnect(true).build();
 let isReconnectEnabled = phoneCallOptionsBuilder.autoReconnect;
+```
+
+\
+\
+<a id="platform-options"></a>
+
+## `platformOptions()`
+
+### Description
+
+Getter for the `platformOptions` field.
+
+### Arguments
+
+- `none`
+
+### Returns
+
+- [`PlatformOptions`](./PlatformOptions) - Value of the `platformOptions` field. For more details,
+  see [documentation](https://www.infobip.com/docs/cpaas-x/application-and-entity-management).
+
+### Example
+
+```javascript
+let phoneCallOptions = PhoneCallOptions.builder()
+    .setPlatformOptions(PlatformOptions.builder()
+        .setApplicationId("my-application-id")
+        .setEntityId("my-entity-id")
+        .build())
+    .build();
+let platformOptions = phoneCallOptions.platformOptions;
 ```

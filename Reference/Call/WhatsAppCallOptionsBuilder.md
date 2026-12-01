@@ -3,6 +3,7 @@
 - [`setRecordingOptions(recordingOptions: WhatsAppCallRecordingOptions): WhatsAppCallOptionsBuilder`](#set-recording-options)
 - [`setCustomData(customData: CustomData): WhatsAppCallOptionsBuilder`](#set-custom-data)
 - [`setAutoReconnect(autoReconnect): WhatsAppCallOptionsBuilder`](#set-auto-reconnect)
+- [`setPlatformOptions(platformOptions: PlatformOptions): WhatsAppCallOptionsBuilder`](#set-platform-options)
 - [`build(): WhatsAppCallOptions`](#build)
 
 \
@@ -135,6 +136,36 @@ Setter for the `autoReconnect` field.
 ```javascript
 let whatsAppCallOptionsBuilder = WhatsAppCallOptions.builder();
 whatsAppCallOptionsBuilder.setAutoReconnect(true);
+```
+
+\
+\
+<a id="set-platform-options"></a>
+
+## `setPlatformOptions(platformOptions)`
+
+### Description
+
+Setter for the `platformOptions` field.
+
+### Arguments
+
+- `platformOptions`: [`PlatformOptions`](./PlatformOptions) - Configuration of
+  the [application and entity](https://www.infobip.com/docs/cpaas-x/application-and-entity-management) that the call
+  should be associated with.
+
+### Returns
+
+- [`WhatsAppCallOptionsBuilder`](./WhatsAppCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let whatsAppCallOptionsBuilder = WhatsAppCallOptions.builder();
+whatsAppCallOptionsBuilder.setPlatformOptions(PlatformOptions.builder()
+        .setApplicationId("my-application-id")
+        .setEntityId("my-entity-id")
+        .build());
 ```
 
 \

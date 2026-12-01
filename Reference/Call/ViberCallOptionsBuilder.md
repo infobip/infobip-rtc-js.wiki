@@ -3,6 +3,7 @@
 - [`setRecordingOptions(recordingOptions: ViberCallRecordingOptions): ViberCallOptionsBuilder`](#set-recording-options)
 - [`setCustomData(customData: CustomData): ViberCallOptionsBuilder`](#set-custom-data)
 - [`setAutoReconnect(autoReconnect): ViberCallOptionsBuilder`](#set-auto-reconnect)
+- [`setPlatformOptions(platformOptions: PlatformOptions): ViberCallOptionsBuilder`](#set-platform-options)
 - [`build(): ViberCallOptions`](#build)
 
 \
@@ -135,6 +136,36 @@ Setter for the `autoReconnect` field.
 ```javascript
 let viberCallOptionsBuilder = ViberCallOptions.builder();
 viberCallOptionsBuilder.setAutoReconnect(true);
+```
+
+\
+\
+<a id="set-platform-options"></a>
+
+## `setPlatformOptions(platformOptions)`
+
+### Description
+
+Setter for the `platformOptions` field.
+
+### Arguments
+
+- `platformOptions`: [`PlatformOptions`](./PlatformOptions) - Configuration of
+  the [application and entity](https://www.infobip.com/docs/cpaas-x/application-and-entity-management) that the call
+  should be associated with.
+
+### Returns
+
+- [`ViberCallOptionsBuilder`](./ViberCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let viberCallOptionsBuilder = ViberCallOptions.builder();
+viberCallOptionsBuilder.setPlatformOptions(PlatformOptions.builder()
+        .setApplicationId("my-application-id")
+        .setEntityId("my-entity-id")
+        .build());
 ```
 
 \

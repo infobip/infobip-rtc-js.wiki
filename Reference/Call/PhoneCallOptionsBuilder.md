@@ -5,6 +5,7 @@
 - [`setMachineDetectionOptions(machineDetectionOptions: MachineDetectionOptions): PhoneCallOptionsBuilder`](#set-machine-detection-options)
 - [`setCustomData(customData: CustomData): PhoneCallOptionsBuilder`](#set-custom-data)
 - [`setAutoReconnect(autoReconnect: boolean): PhoneCallOptionsBuilder`](#set-auto-reconnect)
+- [`setPlatformOptions(platformOptions: PlatformOptions): PhoneCallOptionsBuilder`](#set-platform-options)
 - [`build(): PhoneCallOptions`](#build)
 
 \
@@ -190,6 +191,36 @@ Setter for the `autoReconnect` field.
 ```javascript
 let phoneCallOptionsBuilder = PhoneCallOptions.builder();
 phoneCallOptionsBuilder.setAutoReconnect(true);
+```
+
+\
+\
+<a id="set-platform-options"></a>
+
+## `setPlatformOptions(platformOptions)`
+
+### Description
+
+Setter for the `platformOptions` field.
+
+### Arguments
+
+- `platformOptions`: [`PlatformOptions`](./PlatformOptions) - Configuration of
+  the [application and entity](https://www.infobip.com/docs/cpaas-x/application-and-entity-management) that the call
+  should be associated with.
+
+### Returns
+
+- [`PhoneCallOptionsBuilder`](./PhoneCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let phoneCallOptionsBuilder = PhoneCallOptions.builder();
+phoneCallOptionsBuilder.setPlatformOptions(PlatformOptions.builder()
+        .setApplicationId("my-application-id")
+        .setEntityId("my-entity-id")
+        .build());
 ```
 
 \

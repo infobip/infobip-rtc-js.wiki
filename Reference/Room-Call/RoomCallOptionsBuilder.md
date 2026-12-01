@@ -6,6 +6,7 @@
 - [`setCustomData(customData: CustomData): RoomCallOptionsBuilder`](#set-custom-data)
 - [`setAutoReconnect(autoReconnect: boolean): RoomCallOptionsBuilder`](#set-auto-reconnect)
 - [`setDataChannel(dataChannel: boolean): RoomCallOptionsBuilder`](#set-data-channel)
+- [`setPlatformOptions(platformOptions: PlatformOptions): RoomCallOptionsBuilder`](#set-platform-options)
 - [`build(): RoomCallOptions`](#build)
 
 \
@@ -216,6 +217,36 @@ Setter for the `dataChannel` field.
 ```javascript
 let roomCallOptionsBuilder = RoomCallOptions.builder();
 roomCallOptionsBuilder.setDataChannel(true);
+```
+
+\
+\
+<a id="set-platform-options"></a>
+
+## `setPlatformOptions(platformOptions)`
+
+### Description
+
+Setter for the `platformOptions` field.
+
+### Arguments
+
+- `platformOptions`: [`PlatformOptions`](./PlatformOptions) - Configuration of
+  the [application and entity](https://www.infobip.com/docs/cpaas-x/application-and-entity-management) that the call
+  should be associated with.
+
+### Returns
+
+- [`RoomCallOptionsBuilder`](./RoomCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let roomCallOptionsBuilder = RoomCallOptions.builder();
+roomCallOptionsBuilder.setPlatformOptions(PlatformOptions.builder()
+        .setApplicationId("my-application-id")
+        .setEntityId("my-entity-id")
+        .build());
 ```
 
 \

@@ -6,6 +6,7 @@
 - [`setCustomData(customData: CustomData): WebrtcCallOptionsBuilder`](#set-custom-data)
 - [`setDataChannel(dataChannel: boolean): WebrtcCallOptionsBuilder`](#set-data-channel)
 - [`setAutoReconnect(autoReconnect: boolean): WebrtcCallOptionsBuilder`](#set-auto-reconnect)
+- [`setPlatformOptions(platformOptions: PlatformOptions): WebrtcCallOptionsBuilder`](#set-platform-options)
 - [`build(): WebrtcCallOptions`](#build)
 
 \
@@ -216,6 +217,36 @@ Setter for the `autoReconnect` field.
 ```javascript
 let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
 webrtcCallOptionsBuilder.setAutoReconnect(true);
+```
+
+\
+\
+<a id="set-platform-options"></a>
+
+## `setPlatformOptions(platformOptions)`
+
+### Description
+
+Setter for the `platformOptions` field.
+
+### Arguments
+
+- `platformOptions`: [`PlatformOptions`](./PlatformOptions) - Configuration of
+  the [application and entity](https://www.infobip.com/docs/cpaas-x/application-and-entity-management) that the call
+  should be associated with.
+
+### Returns
+
+- [`WebrtcCallOptionsBuilder`](./WebrtcCallOptionsBuilder) - Instance of the builder.
+
+### Example
+
+```javascript
+let webrtcCallOptionsBuilder = WebrtcCallOptions.builder();
+webrtcCallOptionsBuilder.setPlatformOptions(PlatformOptions.builder()
+        .setApplicationId("my-application-id")
+        .setEntityId("my-entity-id")
+        .build());
 ```
 
 \
